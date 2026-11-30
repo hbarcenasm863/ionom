@@ -366,6 +366,16 @@ footer a{color:var(--an-t);text-decoration:none;font-weight:600}
       <button class="btn ghost" id="tl-next">Siguiente →</button>
     </div>
     <div class="info-box" style="margin-top:16px">💡 <strong>Idea clave:</strong> un modelo atómico no es una "foto" del átomo, sino una explicación que funciona mientras los experimentos la respalden. Cuando aparece un resultado que el modelo no puede explicar, se propone uno nuevo.</div>
+    <div class="sect" id="modelos3d">
+      <h2>🔭 Los modelos atómicos en 3D</h2>
+      <div class="meta">Al terminar podrás comparar los modelos de Dalton, Thomson, Rutherford, Bohr y el cuántico, y reconocer la forma real de los orbitales.</div>
+      <p>Cambia entre los modelos y compara. En <b>Bohr</b> los radios de las órbitas están <b>a escala</b> (r = n² · a₀). En <b>Orbitales exactos</b> cada forma es la superficie que encierra el <b>90 %</b> de la probabilidad de encontrar al electrón en el átomo de hidrógeno, calculada con las funciones de onda de Schrödinger.</p>
+      <div id="atomo3d-box" data-pantalla="Modelos atómicos 3D"></div>
+      <div id="atomo3d-msg" class="info-box" hidden></div>
+      <h3>Así son los orbitales (superficies del 90 % de probabilidad)</h3>
+<div class="orb-fig" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:12px 0"><figure style="margin:0;text-align:center;background:#fff;border:1px solid #cbd5e1;border-radius:12px;padding:8px"><img src="assets/orbitales/orb-1s.png" width="210" height="210" loading="lazy" alt="Orbital 1s: Esfera sin nodos: la probabilidad más alta está cerca del núcleo y baja hacia afuera." style="max-width:100%;height:auto"><figcaption style="font-size:.85rem"><b>Orbital 1s</b><br>Esfera sin nodos: la probabilidad más alta está cerca del núcleo y baja hacia afuera.</figcaption></figure><figure style="margin:0;text-align:center;background:#fff;border:1px solid #cbd5e1;border-radius:12px;padding:8px"><img src="assets/orbitales/orb-2s.png" width="210" height="210" loading="lazy" alt="Orbital 2s: Esfera con un nodo radial: una esfera interior azul y una cáscara roja de signo opuesto (el nodo es la superficie entre ambas)." style="max-width:100%;height:auto"><figcaption style="font-size:.85rem"><b>Orbital 2s</b><br>Esfera con un <b>nodo radial</b>: una esfera interior azul y una cáscara roja de signo opuesto (el nodo es la superficie entre ambas).</figcaption></figure><figure style="margin:0;text-align:center;background:#fff;border:1px solid #cbd5e1;border-radius:12px;padding:8px"><img src="assets/orbitales/orb-2pz.png" width="210" height="210" loading="lazy" alt="Orbital 2p (pz): Dos lóbulos de signo opuesto, separados por un plano nodal. Hay tres 2p (px, py, pz)." style="max-width:100%;height:auto"><figcaption style="font-size:.85rem"><b>Orbital 2p (pz)</b><br>Dos lóbulos de signo opuesto, separados por un plano nodal. Hay tres 2p (px, py, pz).</figcaption></figure><figure style="margin:0;text-align:center;background:#fff;border:1px solid #cbd5e1;border-radius:12px;padding:8px"><img src="assets/orbitales/orb-3dz2.png" width="210" height="210" loading="lazy" alt="Orbital 3d (dz²): Dos lóbulos en el eje z y un anillo en el plano xy, de signo opuesto. Hay cinco orbitales d." style="max-width:100%;height:auto"><figcaption style="font-size:.85rem"><b>Orbital 3d (dz²)</b><br>Dos lóbulos en el eje z y un anillo en el plano xy, de signo opuesto. Hay cinco orbitales d.</figcaption></figure><figure style="margin:0;text-align:center;background:#fff;border:1px solid #cbd5e1;border-radius:12px;padding:8px"><img src="assets/orbitales/orb-3dxy.png" width="210" height="210" loading="lazy" alt="Orbital 3d (dxy): Cuatro lóbulos entre los ejes x e y, con signos alternados." style="max-width:100%;height:auto"><figcaption style="font-size:.85rem"><b>Orbital 3d (dxy)</b><br>Cuatro lóbulos entre los ejes x e y, con signos alternados.</figcaption></figure><figure style="margin:0;text-align:center;background:#fff;border:1px solid #cbd5e1;border-radius:12px;padding:8px"><img src="assets/orbitales/orb-4fz3.png" width="210" height="210" loading="lazy" alt="Orbital 4f (fz³): Dos lóbulos sobre el eje z y dos anillos (arriba y abajo del plano xy), de signos alternos. Hay siete orbitales f." style="max-width:100%;height:auto"><figcaption style="font-size:.85rem"><b>Orbital 4f (fz³)</b><br>Seis lóbulos: dos en el eje z y dos anillos de signos alternos. Hay siete orbitales f.</figcaption></figure></div>
+      <p style="font-size:.85rem;opacity:.85">Modelos 3D de elaboración propia (Blender), calculados con las funciones de onda exactas del hidrógeno. Azul y rojo son el <b>signo de la función de onda</b> (fase), no cargas eléctricas. Para átomos con varios electrones las formas son parecidas, pero los tamaños y las energías cambian.</p>
+    </div>
   </section>
 
   <!-- ═══════════ EXPERIMENTOS ═══════════ -->
@@ -380,7 +390,7 @@ footer a{color:var(--an-t);text-decoration:none;font-weight:600}
     <div class="sim on" id="sim-thomson">
       <div class="sect">
         <h2>⚡ Tubo de rayos catódicos — J. J. Thomson (1897)</h2>
-        <p>Un cátodo caliente emite un haz invisible que viaja hasta una pantalla fluorescente. Entre medio hay dos <strong>placas con carga eléctrica</strong> y un <strong>imán</strong>. Mueve los controles y observa hacia dónde se desvía el haz.</p>
+        <p>Del cátodo sale un haz invisible (los «rayos catódicos») que viaja por un tubo casi sin aire hasta una pantalla fluorescente. Entre medio hay dos <strong>placas con carga eléctrica</strong> y un <strong>imán</strong>. Mueve los controles y observa hacia dónde se desvía el haz.</p>
         <div class="predict" id="th-predict">
           <p>🤔 Predice antes de mover nada: si la placa de arriba es positiva (+), ¿hacia dónde irá el haz?</p>
           <div class="btn-row">
@@ -465,7 +475,7 @@ footer a{color:var(--an-t);text-decoration:none;font-weight:600}
         <div class="canvas-wrap"><canvas id="cv-bohr" width="800" height="440" aria-label="Simulación del modelo de Bohr"></canvas></div>
         <div class="ctrls">
           <div class="ctrl"><label>Mover el electrón al nivel n =</label><div class="lvl-btns" id="bo-lvls"></div></div>
-          <div class="ctrl"><label>Tubo de descarga</label><div class="btn-row" style="margin:0"><button class="btn" id="bo-auto">⚡ Encender tubo</button><button class="btn ghost" id="bo-clear">↺ Borrar espectro</button></div></div>
+          <div class="ctrl"><label>Tubo de descarga</label><div class="btn-row" style="margin:0"><button class="btn" id="bo-auto">⚡ Encender tubo</button><button class="btn ghost" id="bo-clear">↺ Borrar espectro</button><button class="btn ghost" id="bo-scale">Radios: parejos</button></div></div>
         </div>
         <div class="readout">
           <div class="ro"><div class="k">Nivel actual</div><div class="v" id="bo-n">n = 1</div></div>
@@ -485,11 +495,6 @@ footer a{color:var(--an-t);text-decoration:none;font-weight:600}
 
   <!-- ═══════════ CONSTRUCTOR ═══════════ -->
   <section class="panel" id="p-constructor" role="tabpanel">
-    <div class="sect">
-      <h2>☁️ La forma de los orbitales</h2>
-      <div class="meta">Al terminar podrás reconocer la forma de los orbitales s, p y d.</div>
-<div class="orb-fig" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:12px 0"><figure style="margin:0;text-align:center;background:#fff;border:1px solid #cbd5e1;border-radius:12px;padding:8px"><img src="assets/orbitales/orbital-s.png" width="210" height="210" loading="lazy" alt="Orbital s: Forma esférica. Hay uno en cada nivel (1s, 2s…)." style="max-width:100%;height:auto"><figcaption style="font-size:.85rem"><b>Orbital s</b><br>Forma esférica. Hay uno en cada nivel (1s, 2s…).</figcaption></figure><figure style="margin:0;text-align:center;background:#fff;border:1px solid #cbd5e1;border-radius:12px;padding:8px"><img src="assets/orbitales/orbital-px.png" width="210" height="210" loading="lazy" alt="Orbital p: Dos lóbulos opuestos. Hay tres (px, py, pz), uno por eje." style="max-width:100%;height:auto"><figcaption style="font-size:.85rem"><b>Orbital p</b><br>Dos lóbulos opuestos. Hay tres (px, py, pz), uno por eje.</figcaption></figure><figure style="margin:0;text-align:center;background:#fff;border:1px solid #cbd5e1;border-radius:12px;padding:8px"><img src="assets/orbitales/orbital-pz.png" width="210" height="210" loading="lazy" alt="Orbital p (eje z): Los lóbulos de un mismo orbital tienen fase opuesta: azul y rosado." style="max-width:100%;height:auto"><figcaption style="font-size:.85rem"><b>Orbital p (eje z)</b><br>Los lóbulos de un mismo orbital tienen fase opuesta: azul y rosado.</figcaption></figure><figure style="margin:0;text-align:center;background:#fff;border:1px solid #cbd5e1;border-radius:12px;padding:8px"><img src="assets/orbitales/orbital-dz2.png" width="210" height="210" loading="lazy" alt="Orbital d (dz²): Dos lóbulos y un anillo central. Hay cinco orbitales d desde el nivel 3." style="max-width:100%;height:auto"><figcaption style="font-size:.85rem"><b>Orbital d (dz²)</b><br>Dos lóbulos y un anillo central. Hay cinco orbitales d desde el nivel 3.</figcaption></figure><figure style="margin:0;text-align:center;background:#fff;border:1px solid #cbd5e1;border-radius:12px;padding:8px"><img src="assets/orbitales/orbital-dxy.png" width="210" height="210" loading="lazy" alt="Orbital d (dxy): Cuatro lóbulos entre los ejes, con fases alternas." style="max-width:100%;height:auto"><figcaption style="font-size:.85rem"><b>Orbital d (dxy)</b><br>Cuatro lóbulos entre los ejes, con fases alternas.</figcaption></figure></div><p style="font-size:.85rem;opacity:.85">Modelos 3D de elaboración propia (Blender). Los colores no son cargas: indican el <b>signo de la función de onda</b> (fase) en cada lóbulo. Muestran la región donde es más probable encontrar al electrón; no una órbita.</p>
-    </div>
     <div class="sect">
       <h2>🧱 Constructor de átomos</h2>
       <p>Agrega o quita <strong>protones</strong>, <strong>neutrones</strong> y <strong>electrones</strong>. Observa qué cambia: el número de protones decide el <strong>elemento</strong>, los neutrones el <strong>isótopo</strong> y los electrones la <strong>carga</strong> (ion).</p>
@@ -1099,7 +1104,9 @@ setupPredict('ru-predict','no','Con el modelo de Thomson elegido, dispara una r�
   refitters.push(S.fit);
   var NMAX=6, RH=1.0968e7, n=1, anim=null, lines=[], auto=false, autoT=0;
   var AX=190, AY=175;
-  function rad(k){ return 16+(k-1)*26; }          // radios no a escala (en Bohr crecen como n²)
+  var aEscala=false;
+  // Por defecto los radios se dibujan parejos (no a escala) para que quepan; con el botón «Radios a escala» crecen como n² (r = n²·a₀)
+  function rad(k){ return aEscala? k*k*4.7 : 16+(k-1)*26; }
   function En(k){ return -13.6/(k*k); }
   function lambda(ni,nf){ return 1e9/(RH*Math.abs(1/(nf*nf)-1/(ni*ni))); }
   function wlColor(l){
@@ -1124,8 +1131,8 @@ setupPredict('ru-predict','no','Con el modelo de Thomson elegido, dispara una r�
       ctx.fillStyle='rgba(203,213,225,.6)'; ctx.font='10px monospace'; ctx.textAlign='left';
       ctx.fillText('n='+k,AX+rad(k)*.72+2,AY-rad(k)*.72);
     }
-    ctx.fillStyle='#ef4444'; ctx.beginPath(); ctx.arc(AX,AY,6,0,7); ctx.fill();
-    var r=rad(n), ang=ts/700/Math.sqrt(n);
+    ctx.fillStyle='#ef4444'; ctx.beginPath(); ctx.arc(AX,AY,aEscala?2:6,0,7); ctx.fill();
+    var r=rad(n), ang=aEscala? ts/700/(n*n*n)*4 : ts/700/Math.sqrt(n);   // a escala: ω ∝ 1/n³
     if(anim){
       var p=Math.min(1,(ts-anim.t0)/700);
       r=rad(anim.from)+(rad(anim.to)-rad(anim.from))*p;
@@ -1145,7 +1152,7 @@ setupPredict('ru-predict','no','Con el modelo de Thomson elegido, dispara una r�
     }
     ctx.fillStyle='#60a5fa'; ctx.beginPath(); ctx.arc(AX+Math.cos(ang)*r,AY+Math.sin(ang)*r,5.5,0,7); ctx.fill();
     ctx.fillStyle='rgba(226,232,240,.75)'; ctx.font='bold 11px sans-serif'; ctx.textAlign='center';
-    ctx.fillText('Átomo de hidrógeno (radios no a escala)',AX,AY+rad(NMAX)+18);
+    ctx.fillText(aEscala?'Átomo de hidrógeno (radios a escala: r = n²·a₀)':'Átomo de hidrógeno (radios no a escala)',AX,AY+rad(NMAX)+18);
     // niveles de energía
     ctx.textAlign='left';
     for(k=1;k<=NMAX;k++){
@@ -1211,6 +1218,7 @@ setupPredict('ru-predict','no','Con el modelo de Thomson elegido, dispara una r�
     if(auto) $('bo-msg').innerHTML='⚡ El tubo excita los átomos una y otra vez. Al regresar a niveles bajos aparecen siempre las <strong>mismas líneas</strong>: el "código de barras" del hidrógeno.';
   });
   $('bo-clear').addEventListener('click',function(){ lines=[]; });
+  $('bo-scale').addEventListener('click',function(){ aEscala=!aEscala; this.classList.toggle('on',aEscala); this.textContent=aEscala?'Radios: a escala (n²)':'Radios: parejos'; $('bo-msg').innerHTML=aEscala?'Con los radios <strong>a escala</strong>, la órbita n = 2 es 4 veces mayor que la n = 1, la n = 3 es 9 veces mayor… (r = n² · a₀, con a₀ = 0,0529 nm). Por eso las órbitas altas quedan muy lejos del núcleo.':'Radios parejos: se dibujan separados de forma regular para que quepan en la pantalla.'; });
   function loop(ts){
     if(auto&&!anim&&ts-autoT>300){
       autoT=ts;
@@ -1622,5 +1630,20 @@ if(h) showTab(h,false);
 </script>
 <script src="assets/ionom-ui.js"></script>
 <script src="assets/pantalla.js"></script>
+<script>
+(function(){
+  var box=document.getElementById('atomo3d-box');if(!box)return;
+  var gl=false;try{var c=document.createElement('canvas');gl=!!(window.WebGLRenderingContext&&(c.getContext('webgl2')||c.getContext('webgl')));}catch(e){}
+  if(!gl){box.innerHTML='<p class="info-box">Tu equipo no admite gráficos 3D. Mira las figuras de abajo.</p>';return;}
+  function js(s){return new Promise(function(ok,mal){var t=document.createElement('script');t.src=s;t.onload=ok;t.onerror=mal;document.head.appendChild(t);});}
+  var hecho=false,m=document.getElementById('atomo3d-msg');
+  function cargar(){if(hecho)return;hecho=true;m.hidden=false;m.textContent='Cargando los modelos 3D… (se descargan una sola vez)';
+    js('assets/three.min.js?v=1').then(function(){return js('assets/orbitales-datos.js?v=1');}).then(function(){return js('assets/atomo3d.js?v=1');})
+      .then(function(){m.hidden=true;ATOMO3D.montar(box);}).catch(function(){m.textContent='No se pudieron cargar los modelos 3D; usa las figuras.';});}
+  var ahorro=navigator.connection&&navigator.connection.saveData;
+  if(window.IntersectionObserver&&!ahorro){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();cargar();}},{rootMargin:'500px'});io.observe(box);}
+  else{var b=document.createElement('button');b.className='btn';b.type='button';b.textContent='Cargar los modelos 3D';b.addEventListener('click',function(){b.remove();cargar();});box.appendChild(b);}
+})();
+</script>
 </body>
 </html>

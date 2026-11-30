@@ -4,6 +4,19 @@ Resumen de todo lo trabajado entre el **14 y el 21 de septiembre de 2026**, agru
 
 ---
 
+## 30 de noviembre (58) — Teoría atómica: modelos 3D exactos con Blender y simulaciones corregidas
+
+El docente pidió usar Blender para que la teoría atómica (simulaciones y modelos) sea científicamente acertada.
+- **`herramientas/orbitales_isosuperficies.py`** (nuevo, numpy + scikit-image): calcula con las **funciones de onda exactas del hidrógeno** (R_nl · Y_lm) las superficies que encierran el **90 % de la probabilidad**, con fase + y − (1s, 2s, 2pz, 3s, 3pz, 3dz², 3dxy, 3dx²−y², 4fz³). Los nodos radiales aparecen solos.
+- **`herramientas/blender/orbitales.py`** (nuevo): Blender suaviza y simplifica las mallas (≤ 2 600 vértices por superficie), las exporta a **`assets/orbitales-datos.js`** (1 MB) y renderiza con Cycles las 6 figuras de `assets/orbitales/` (reemplazan los elipsoides anteriores, que no eran las formas reales).
+- **`assets/atomo3d.js`** + `assets/three.min.js` (nuevos): visor 3D con **Modelos atómicos** (Dalton, Thomson, Rutherford, Bohr con radios a escala r = n²·a₀, modelo cuántico con nube de probabilidad |ψ|² y anillo en a₀) y **Orbitales exactos** (superficie o nube de puntos, corte para ver nodos, nodos radiales n−l−1 y angulares l, tamaño en nm).
+- **`atomo.html`**: la sección «La forma de los orbitales» salió del panel Constructor y pasó a **Historia** como «Los modelos atómicos en 3D», con el visor y las figuras corregidas (el 4f dice «dos lóbulos y dos anillos», ya no «seis lóbulos»); en la simulación de **Bohr** hay un botón «Radios: parejos / a escala (n²)» (con velocidad ∝ 1/n³ y protón más pequeño); en la de **Thomson** el texto ya no dice «cátodo caliente» (Thomson usó un tubo de descarga con gas a baja presión).
+- Revisadas sin cambios: constantes e/m = 1,759·10¹¹ C/kg, Rydberg 1,0968·10⁷ m⁻¹ (Balmer 656, 486, 434, 410 nm) y la dispersión de Rutherford (misma carga total en ambos modelos).
+- `sw.js` → `ionom-v131`.
+- Pendiente: el visor «Bohr y orbitales en 3D» de `configuracion.html` sigue con formas esquemáticas (el docente puede pedir reemplazarlo por este).
+
+---
+
 ## 30 de noviembre (57) — Auditoría MEN y accesibilidad aplicada
 
 - `enlace.html`: quitado 🧊; palabras clave (dominio de electrones, par libre, geometría electrónica, forma molecular); núcleo de 10.° (BeCl₂, CO₂, BF₃, SO₂, CH₄, NH₃, H₂O) separado de la **profundización 10.°–11.°** (PCl₅, SF₄, ClF₃, XeF₂, SF₆, BrF₅, XeF₄); dos chequeos con explicación (agua y amoníaco); botones a 44 px. `assets/mol3d.js` actualizado (ya no atrapa el desplazamiento). `sw.js` v130.
