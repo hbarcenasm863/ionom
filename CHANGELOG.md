@@ -4,6 +4,19 @@ Resumen de todo lo trabajado entre el **14 y el 21 de septiembre de 2026**, agru
 
 ---
 
+## 30 de noviembre (55) — Formas moleculares en 3D y orbitales renderizados con Blender
+
+El docente pidió mejorar los modelos de los tres sitios, usando Blender.
+
+- **`assets/mol3d.js`** (nuevo, igual que en ChromaNom): visor 3D que se gira, se acerca y mide distancias y ángulos; con pares de electrones libres como lóbulos violeta.
+- **`assets/mol3d-vsepr.js`** (generado con `herramientas/generar-mol3d-vsepr.py`): 14 geometrías RPECV (BeCl₂, CO₂, BF₃, SO₂, CH₄, NH₃, H₂O, PCl₅, SF₄, ClF₃, XeF₂, SF₆, BrF₅, XeF₄). Los ángulos se verificaron por cálculo.
+- **`enlace.html`**: sección «La forma de las moléculas en 3D (RPECV)» al final de la pestaña Lewis.
+- **`atomo.html`**: sección «La forma de los orbitales» (s, p, d) con 5 imágenes de Blender en `assets/orbitales/`.
+- `sw.js`: `ionom-v126` → `v128`.
+- Pendiente: auditoría con agentes expertos (no se lanzaron en esta sesión) y prueba en un celular real. No se tocó `ionom-analytics.gs`.
+
+---
+
 ## 26 de noviembre (54) — Lote 8: 16 preguntas Saber de explicación e indagación
 
 El banco tenía muchas preguntas de uso comprensivo frente a las de explicación e indagación. El docente pidió equilibrarlas.

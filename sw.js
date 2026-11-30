@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ionom-v126';
+const CACHE_NAME = 'ionom-v128';
 const SCOPE = '/ionom/';
 const ASSETS_TO_CACHE = [
   '/ionom/index.html',
@@ -28,6 +28,8 @@ const ASSETS_TO_CACHE = [
   '/ionom/assets/sed10.js',
   '/ionom/assets/sim10.js',
   '/ionom/assets/simx.js',
+  '/ionom/assets/mol3d.js',
+  '/ionom/assets/mol3d-vsepr.js',
   '/ionom/assets/pantalla.js',
   '/ionom/assets/fotos.js',
   '/ionom/assets/fotos-datos.js',
