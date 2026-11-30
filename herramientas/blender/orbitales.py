@@ -67,6 +67,7 @@ if PNG:
         b.inputs['Alpha'].default_value = alfa
         return m
     AZ, RO = mat((0.10, 0.45, 0.95), 0.75), mat((0.95, 0.22, 0.25), 0.75)
+    AZ_T, RO_T = mat((0.10, 0.45, 0.95), 0.40), mat((0.95, 0.22, 0.25), 0.28)   # s con nodos: la cáscara externa transparente deja ver la esfera interior
     sc = bpy.context.scene
     sc.render.engine = 'CYCLES'; sc.cycles.samples = 48; sc.cycles.use_denoising = False; sc.cycles.device = 'CPU'
     sc.render.resolution_x = sc.render.resolution_y = 560; sc.render.film_transparent = True
@@ -81,7 +82,7 @@ if PNG:
             if o.type == 'MESH': o.hide_render = True
         ext = 0
         for o, fase in lista:
-            o.hide_render = False; o.data.materials.clear(); o.data.materials.append(AZ if fase > 0 else RO)
+            o.hide_render = False; o.data.materials.clear(); o.data.materials.append((AZ_T if fase > 0 else RO_T) if nombre in ('2s', '3s') else (AZ if fase > 0 else RO))
             ext = max(ext, max(max(abs(c) for c in v.co) for v in o.data.vertices))
         d = ext * 3.9
         cam.location = (d * 0.62, -d * 0.62, d * 0.5)

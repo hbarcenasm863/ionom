@@ -95,7 +95,7 @@ function montar(el){
     if(m==='dalton'){
       var s=esfera(1.6,'#8d99ae',1,0.05);raiz.add(s);vi.base=9;
       leyenda([['#8d99ae','esfera maciza e indivisible']]);
-      msg.innerHTML='<b>Dalton (1803):</b> los átomos son esferas macizas, indivisibles e indestructibles; los de un mismo elemento son idénticos. <b>Ya no se acepta:</b> el átomo sí tiene partes (electrones, protones, neutrones).';
+      msg.innerHTML='<b>Dalton (1803):</b> los átomos son esferas macizas, indivisibles e indestructibles; los de un mismo elemento son idénticos. <b>Ya no se acepta:</b> el átomo sí tiene partes (electrones, protones, neutrones) y los átomos de un mismo elemento pueden tener distinta masa (isótopos).';
     }else if(m==='thomson'){
       var pud=esfera(2.0,'#f9a8d4',0.35,0.1);raiz.add(pud);vi.base=10;
       var el=[],i;for(i=0;i<9;i++){var e=esfera(0.17,'#2563eb',1,0.25);var u=i*2.399963,z=1-2*(i+.5)/9,rr=Math.sqrt(1-z*z)*1.2;e.position.set(rr*Math.cos(u),z*1.2,rr*Math.sin(u));e.userData.o=e.position.clone();e.userData.f=Math.random()*6;raiz.add(e);el.push(e);}
@@ -109,7 +109,7 @@ function montar(el){
         var e=esfera(0.14,'#2563eb',1,0.3);g.add(e);raiz.add(g);ors.push([e,o[0],1.4/Math.sqrt(o[0])+k*0.2]);});
       anim.push(function(t){ors.forEach(function(o){var a=t*o[2];o[0].position.set(Math.cos(a)*o[1],Math.sin(a)*o[1],0);});});
       leyenda([['#ef4444','núcleo (positivo, minúsculo)'],['#2563eb','electrones']]);
-      msg.innerHTML='<b>Rutherford (1911):</b> toda la carga positiva y casi toda la masa están en un <b>núcleo diminuto</b>; los electrones giran lejos, en un átomo casi vacío. <b>Fuera de escala:</b> el núcleo real es unas 10⁵ veces más pequeño que el átomo. <b>Problema:</b> un electrón que gira emitiría energía y caería al núcleo.';
+      msg.innerHTML='<b>Rutherford (1911):</b> <b>evidencia:</b> la dispersión de partículas α por una lámina de oro (Geiger y Marsden). Toda la carga positiva y casi toda la masa están en un <b>núcleo diminuto</b>; los electrones giran lejos, en un átomo casi vacío. <b>Fuera de escala:</b> el núcleo real es unas 10⁵ veces más pequeño que el átomo. <b>Problema:</b> un electrón que gira emitiría energía y caería al núcleo.';
     }else if(m==='bohr'){
       // radios r_n = n² a0 (a escala entre sí); el electrón gira en el nivel elegido
       var u0=1.1;vi.base=Math.max(6,est.n*est.n*u0*0.8*2.6);
@@ -119,7 +119,7 @@ function montar(el){
       anim.push(function(t){var a=t*1.2/(est.n*est.n*est.n)*3;e2.position.set(Math.cos(a)*re,0,Math.sin(a)*re);});
       leyenda([['#ef4444','protón'],['#2563eb','electrón en n = '+est.n]]);
       var rn=est.n*est.n*A0;
-      msg.innerHTML='<b>Bohr (1913), átomo de hidrógeno:</b> el electrón solo puede estar en órbitas permitidas. Aquí los radios <b>sí están a escala entre sí</b>: r<sub>n</sub> = n² · a₀. Para n = '+est.n+': r = '+(est.n*est.n)+' a₀ = '+(rn<0.1?rn.toFixed(4):rn.toFixed(3)).replace('.',',')+' nm. Energía E<sub>n</sub> = −13,6 eV / n² = '+(-13.6/(est.n*est.n)).toFixed(2).replace('.',',')+' eV. <b>Limitación:</b> solo funciona bien para átomos de un electrón.';
+      msg.innerHTML='<b>Bohr (1913), átomo de hidrógeno</b> (el tamaño del protón y del electrón no está a escala)<b>:</b> el electrón solo puede estar en órbitas permitidas. Aquí los radios <b>sí están a escala entre sí</b>: r<sub>n</sub> = n² · a₀. Para n = '+est.n+': r = '+(est.n*est.n)+' a₀ = '+(rn<0.1?rn.toFixed(4):rn.toFixed(3)).replace('.',',')+' nm. Energía E<sub>n</sub> = −13,6 eV / n² = '+(-13.6/(est.n*est.n)).toFixed(2).replace('.',',')+' eV. <b>Limitación:</b> solo funciona bien para átomos de un electrón.';
     }else{ // cuántico: nube 1s a escala y superficie del 90 %
       est.orb='1s';mostrarCuantico();
     }
@@ -132,8 +132,8 @@ function montar(el){
     var s=new T.Mesh(geo('1s',0),mat('#3b82f6',0.14,0.05));s.userData.propia=false;raiz.add(s);
     // marca del radio de Bohr a0 (el radio más probable del 1s)
     var an=new T.Mesh(new T.RingGeometry(1-0.01,1+0.01,128),new T.MeshBasicMaterial({color:0x0f172a,transparent:true,opacity:0.7,side:T.DoubleSide}));an.rotation.x=Math.PI/2;raiz.add(an);
-    vi.base=9;leyenda([['#3b82f6','nube de probabilidad |ψ|²'],['#0f172a','anillo r = a₀ (radio más probable)'],['#ef4444','protón']]);
-    msg.innerHTML='<b>Modelo mecánico-cuántico (Schrödinger, 1926):</b> no hay órbitas. El electrón es una <b>nube de probabilidad</b>: cada punto es un lugar posible donde podría estar, y es más probable donde hay más puntos. En el 1s la nube es esférica y el radio más probable es a₀ = 0,0529 nm (el radio de la primera órbita de Bohr, pero aquí es solo la distancia <b>más probable</b>, no una trayectoria).';
+    vi.base=9;leyenda([['#3b82f6','nube de probabilidad |ψ|²'],['#0f172a','anillo r = a₀: capa esférica más probable'],['#ef4444','protón']]);
+    msg.innerHTML='<b>Modelo mecánico-cuántico (Schrödinger, con Heisenberg y Born, 1925–1926):</b> no hay órbitas. El electrón es una <b>nube de probabilidad</b>: cada punto es un lugar posible donde podría estar: hay más puntos donde es más probable. En el 1s la nube es esférica y <b>más densa junto al núcleo</b>, pero ahí hay muy poco volumen. Si se cuenta la probabilidad por capas esféricas, la distancia al núcleo <b>más probable</b> es a₀ = 0,0529 nm (igual al radio de la primera órbita de Bohr, aunque aquí no es una trayectoria).';
   }
   function armarOrbital(){
     var id=est.orb,o=D[id],L=ext(id),i;vi.base=Math.max(8,L*3.7);
@@ -147,7 +147,7 @@ function montar(el){
     raiz.add(esfera(Math.max(0.1,L*0.012),'#111827',1,0.2));
     leyenda([['#3b82f6','fase + de ψ'],['#ef4444','fase − de ψ']]);
     var nom=NOMBRES[id],nr=o.nr,na=o.l;
-    msg.innerHTML='<b>Orbital '+nom+'</b> · n = '+o.n+', l = '+o.l+' ('+LETRA[o.l]+'). <b>Nodos radiales:</b> n − l − 1 = '+nr+'. <b>Nodos angulares:</b> l = '+na+'. Se muestra la superficie que encierra el <b>90 %</b> de la probabilidad de encontrar al electrón (átomo de hidrógeno; 1 unidad = a₀ = 0,0529 nm; tamaño de este orbital ≈ '+(L*A0).toFixed(2).replace('.',',')+' nm). '+
+    msg.innerHTML='<b>Orbital '+nom+'</b> · n = '+o.n+', l = '+o.l+' ('+LETRA[o.l]+'). <b>Nodos radiales:</b> n − l − 1 = '+nr+'. <b>Nodos angulares:</b> l = '+na+'. Se muestra la superficie que encierra el <b>90 %</b> de la probabilidad de encontrar al electrón (átomo de hidrógeno; 1 unidad = a₀ = 0,0529 nm; alcance máximo desde el núcleo, o radio de la superficie del 90 %, ≈ '+(L*A0).toFixed(2).replace('.',',')+' nm). '+
       'Los colores son el <b>signo de ψ</b> (fase), no cargas eléctricas.'+(id==='2s'||id==='3s'?' <b>Fíjate:</b> hay una esfera interior y una cáscara de signo contrario: la zona entre ambas es el <b>nodo radial</b> (probabilidad cero).':'')+(est.corte?' Con el corte (se quita la mitad y > 0) ves el interior.':'');
   }
 
