@@ -4,6 +4,14 @@ Resumen de todo lo trabajado entre el **14 y el 21 de septiembre de 2026**, agru
 
 ---
 
+## 30 de noviembre (59) — Pendientes de las auditorías
+
+- `atomo.html`: etiqueta «Nivel» en «Los modelos atómicos en 3D» (orbitales exactos = profundización 10.°–11.°). `enlace.html`: etiqueta «Nivel» en la sección RPECV (10.° núcleo; octeto expandido = profundización). `assets/atomo3d.js`: deslizador de inclinación en pantallas táctiles.
+- `configuracion.html`: el visor «Bohr y orbitales en 3D» ahora avisa que es un **esquema** (radios parejos en vez de n², formas simplificadas) y enlaza a «Los modelos atómicos en 3D» para las formas exactas.
+- `sw.js` → `ionom-v132`.
+
+---
+
 ## 30 de noviembre (58) — Teoría atómica: modelos 3D exactos con Blender y simulaciones corregidas
 
 El docente pidió usar Blender para que la teoría atómica (simulaciones y modelos) sea científicamente acertada.
