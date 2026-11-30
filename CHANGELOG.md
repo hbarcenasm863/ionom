@@ -4,6 +4,13 @@ Resumen de todo lo trabajado entre el **14 y el 21 de septiembre de 2026**, agru
 
 ---
 
+## 30 de noviembre (57) — Auditoría MEN y accesibilidad aplicada
+
+- `enlace.html`: quitado 🧊; palabras clave (dominio de electrones, par libre, geometría electrónica, forma molecular); núcleo de 10.° (BeCl₂, CO₂, BF₃, SO₂, CH₄, NH₃, H₂O) separado de la **profundización 10.°–11.°** (PCl₅, SF₄, ClF₃, XeF₂, SF₆, BrF₅, XeF₄); dos chequeos con explicación (agua y amoníaco); botones a 44 px. `assets/mol3d.js` actualizado (ya no atrapa el desplazamiento). `sw.js` v130.
+- Pendiente: mover «La forma de los orbitales» de `atomo.html` a la pestaña del modelo cuántico (hoy está en el panel Constructor).
+
+---
+
 ## 30 de noviembre (56) — Auditoría de química inorgánica aplicada
 
 Un agente experto en química inorgánica auditó las formas RPECV y los orbitales: sin errores críticos (14 geometrías, ángulos y pares libres comprobados por cálculo; las 5 imágenes de orbitales son correctas). Se aplicó:
