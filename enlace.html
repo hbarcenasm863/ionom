@@ -1674,7 +1674,8 @@ if(h) showTab(h, false);
   var nombres={co2:'CO₂',becl2:'BeCl₂',bf3:'BF₃',so2:'SO₂',ch4:'CH₄',nh3:'NH₃',h2o:'H₂O',pcl5:'PCl₅',sf4:'SF₄',clf3:'ClF₃',xef2:'XeF₂',sf6:'SF₆',brf5:'BrF₅',xef4:'XeF₄'};
   function ir(i){var m=D[i];v.cargar(m);bs.forEach(function(b,j){b.setAttribute('aria-pressed',j===i);b.style.background=j===i?'#0f172a':'#fff';b.style.color=j===i?'#fff':'#0f172a';});
     var pl=m.A.filter(function(a){return a[0]==='LP';}).length,lig=m.A.length-1-pl;
-    ficha.innerHTML='<b>'+m.n+'</b> ('+(nombres[m.k]||m.f)+') · '+lig+' átomos unidos + '+pl+' par'+(pl===1?'':'es')+' libre'+(pl===1?'':'s')+' = <b>'+m.dom+' dominios</b> · forma: <b>'+m.fam.split(' · ')[0]+'</b>';}
+    var GE={2:'lineal',3:'trigonal plana',4:'tetraédrica',5:'bipirámide trigonal',6:'octaédrica'};
+    ficha.innerHTML='<b>'+m.n+'</b> ('+(nombres[m.k]||m.f)+') · '+lig+' átomos unidos + '+pl+' par'+(pl===1?'':'es')+' libre'+(pl===1?'':'s')+' = <b>'+m.dom+' dominios</b> · geometría electrónica: <b>'+GE[m.dom]+'</b> · forma molecular: <b>'+m.fam.split(' · ')[0]+'</b>'+((m.k==='co2'||m.k==='so2')?'<br><small>Un enlace doble cuenta como <b>un solo dominio</b>.</small>':'');}
   D.forEach(function(m,i){var b=document.createElement('button');b.type='button';b.className='btn';b.textContent=nombres[m.k]||m.f;b.title=m.n+' — '+m.fam;b.style.cssText='min-height:40px;padding:6px 12px;border:1.5px solid #94a3b8;border-radius:8px;font:600 .95rem inherit;cursor:pointer';b.addEventListener('click',function(){ir(i);});cont.appendChild(b);bs.push(b);});
   ir(0);
 })();

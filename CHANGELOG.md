@@ -4,6 +4,15 @@ Resumen de todo lo trabajado entre el **14 y el 21 de septiembre de 2026**, agru
 
 ---
 
+## 30 de noviembre (56) — Auditoría de química inorgánica aplicada
+
+Un agente experto en química inorgánica auditó las formas RPECV y los orbitales: sin errores críticos (14 geometrías, ángulos y pares libres comprobados por cálculo; las 5 imágenes de orbitales son correctas). Se aplicó:
+- **`enlace.html`**: la ficha ahora distingue **geometría electrónica** y **forma molecular**, y aclara que un enlace doble cuenta como un solo dominio (CO₂ y SO₂); el aviso del modelo menciona que en SF₄, ClF₃ y BrF₅ los ángulos reales son menores (≈102°, 87°, 85°) y el octeto incompleto/expandido.
+- `sw.js` → `ionom-v129`.
+- No se aplicó: deformar las coordenadas para medir esos ángulos reales (se dejó explicado en el aviso).
+
+---
+
 ## 30 de noviembre (55) — Formas moleculares en 3D y orbitales renderizados con Blender
 
 El docente pidió mejorar los modelos de los tres sitios, usando Blender.
