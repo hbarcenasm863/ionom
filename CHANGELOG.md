@@ -4,6 +4,12 @@ Resumen de todo lo trabajado entre el **14 y el 21 de septiembre de 2026**, agru
 
 ---
 
+## 30 de noviembre (61) — Pendientes de la auditoría
+
+`atomo.html`: el botón de carga manual avisa el peso (≈ 1,6 MB), la etiqueta de nivel pasa al final de la sección y se menciona la licencia MIT de three.js.
+
+---
+
 ## 30 de noviembre (60) — Auditorías de teoría atómica (física) y MEN aplicadas
 
 - **Física:** sentido del símbolo del campo B del tubo de Thomson corregido (⊗ cuando entra); texto de Thomson separado en dos pasos (equilibrio → velocidad v = E/B; desviación con un solo campo → e/m) y «1800 veces con los valores de hoy»; el visor ya no mezcla «más puntos = más probable» con a₀: dice que la nube del 1s es más densa junto al núcleo pero la **capa esférica más probable** está en a₀; «alcance máximo (radio de la superficie del 90 %)» en vez de «tamaño»; figura del 4f «cuatro regiones»; el 2s se volvió a renderizar con la cáscara transparente; textos de Dalton (isótopos), Rutherford (evidencia: lámina de oro), cuántico (con Heisenberg y Born) y Bohr (tamaños no a escala); nota de que se dibujan pocos electrones (el oro tiene 79).
