@@ -4,6 +4,18 @@ Resumen de todo lo trabajado entre el **14 y el 21 de septiembre de 2026**, agru
 
 ---
 
+## 7 de diciembre (63) — Modo tarjetas y accesos del panel docente
+
+Un colega docente de biología hizo tres observaciones a BioNom (bienvenida paso a paso, secciones en tarjetas dentro de un tema general, y contraseñas para el panel docente que reparta el administrador) y el docente pidió aplicarlas también a IonNom. La bienvenida ya existía (el modal de presentación se abre solo la primera vez, `ionom_seen_welcome`) y la portada ya agrupa los módulos por nivel del átomo, así que no se tocaron.
+
+- `assets/tarjetas.js` (nuevo; el mismo archivo en BioNom, ChromaNom e IonNom, solo cambia su bloque `SITIO`): en `balanceo`, `estequiometria`, `gases`, `industria`, `modelos`, `moles`, `ph`, `reacciones` y `soluciones`, cada bloque `.sect` es una tarjeta (con el `<h2>` como título) dentro del tema general: mazo, «‹ Anterior», «Siguiente ›», lista para saltar a otra tarjeta y «Ver todo seguido» (`ionom_vista`; también `?vista=todo`). El enlace «Ir directo a la práctica» abre la tarjeta de práctica. No se aplicó a las páginas con pestañas o con menú propio (átomo, enlace, tabla, configuración, funciones, teoría, balanceo avanzado), que ya están segmentadas.
+- `assets/acceso-docente.js` (nuevo) + `docente.html` + `ionom-analytics.gs` (v3.4): códigos personales para el panel docente, repartidos por el administrador (crear, revocar, reactivar, borrar, vigencia). Hoja «Docentes», `docenteLogin` y `adminDocentes`; la clave de administrador vive en la propiedad `ADMIN_CLAVE` del Apps Script. **Apagado** (`ACTIVO=false`); ya trae la URL del Apps Script del Modo Estudiante.
+- `sw.js` → `ionom-v136`. `README.md` y `CLAUDE.md` documentan todo.
+- **Pasos manuales (el docente):** (1) copiar `ionom-analytics.gs` al editor de Apps Script y crear una nueva versión de la implementación, y probar que el Modo Estudiante sigue funcionando; (2) agregar la propiedad `ADMIN_CLAVE`; (3) cambiar `ACTIVO` a `true` en `assets/acceso-docente.js` y subir a `main` (no antes del paso 1); (4) entrar a `docente.html` como administrador y crear los códigos.
+- Probado con Playwright en las 9 páginas (cada tarjeta abre sin errores) y el flujo de acceso con un servidor simulado. Sin auditoría de agentes (no se agregó contenido de preguntas). El acceso al panel no es una caja fuerte: el sitio es estático y los archivos de preguntas son públicos.
+
+---
+
 ## 7 de diciembre (62) — Preguntas de la carpeta «04 Biblioteca» del Drive
 
 El docente pidió revisar los archivos de preguntas de su carpeta de Drive «04 Biblioteca» (cuadernillos Saber 6.°–11.° y libros de preguntas) y pasar a los sitios las que sirvan, rehaciendo las figuras que falten (los PDF superan 10 MB: se usó su texto y las figuras se dibujaron como SVG, tablas o gráficas).

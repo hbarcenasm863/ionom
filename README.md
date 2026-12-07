@@ -56,6 +56,16 @@ Los estudiantes ingresan su código de 6 dígitos; el sistema valida contra el l
 
 Para activarlo, el docente debe desplegar `ionom-analytics.gs` como aplicación web en [script.google.com](https://script.google.com) y configurar el `SPREADSHEET_ID` con el ID de su hoja de cálculo. Cualquier cambio posterior al archivo requiere volver a implementarlo (Implementar → Gestionar implementaciones → Nueva versión) para que tenga efecto real.
 
+### Accesos del panel docente y modo tarjetas (versión 2.112)
+
+- **Modo tarjetas** (`assets/tarjetas.js`): en las páginas de contenido, cada sección es una tarjeta dentro del tema general; se ve el mazo y se va y viene con «‹ Anterior», «Siguiente ›» o «Todas las tarjetas». «Ver todo seguido» devuelve la página larga (se recuerda en el equipo; también `?vista=todo`). Un enlace con `#sección` abre esa tarjeta y al imprimir sale todo.
+- **Accesos del panel docente** (`assets/acceso-docente.js`): `docente.html` puede exigir un código personal que reparte el administrador. Está **apagado** (`ACTIVO=false`) y ya trae la URL del Apps Script del Modo Estudiante. Para encenderlo:
+  1. Copiar `ionom-analytics.gs` al editor de Apps Script y **crear una nueva versión** de la implementación. Después de esto, probar que el Modo Estudiante sigue funcionando.
+  2. Configuración del proyecto → Propiedades de la secuencia de comandos → agregar `ADMIN_CLAVE` con la clave de administrador (no va en el repositorio).
+  3. En `assets/acceso-docente.js` cambiar `ACTIVO` a `true` y subir a `main`. **No encender antes del paso 1**: sin el script nuevo, nadie podría entrar al panel.
+  4. Abrir `docente.html`, tocar **🔑 Soy el administrador**, escribir la clave y crear un código por colega (con vigencia opcional). Se puede revocar o borrar desde la misma pantalla, o editando la hoja «Docentes» del Google Sheets.
+  Tras 6 claves de administrador equivocadas, el administrador queda bloqueado 15 minutos. Límite: es un sitio estático; el acceso frena a quien entra por el menú, pero no es una caja fuerte (los archivos de preguntas son públicos).
+
 ## PWA
 
 El proyecto incluye `manifest.json` y `sw.js` para instalación como Progressive Web App en dispositivos móviles y de escritorio.

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ionom-v135';
+const CACHE_NAME = 'ionom-v136';
 const SCOPE = '/ionom/';
 const ASSETS_TO_CACHE = [
   '/ionom/index.html',
@@ -69,7 +69,9 @@ const ASSETS_TO_CACHE = [
   '/ionom/assets/ionom.css',
   '/ionom/assets/ionom-ui.js',
   '/ionom/assets/ionom-fondo.svg',
-  '/ionom/assets/toc.js'
+  '/ionom/assets/toc.js',
+  '/ionom/assets/tarjetas.js',
+  '/ionom/assets/acceso-docente.js'
 ];
 
 self.addEventListener('install', (event) => {
