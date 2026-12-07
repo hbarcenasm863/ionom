@@ -12,9 +12,9 @@
 <script src="assets/mdec-compuestos.js?v=2"></script>
 <script src="assets/bancos-extra.js"></script>
 <script src="assets/retos.js"></script>
-<script src="assets/saber-icfes.js"></script>
+<script src="assets/saber-icfes.js?v=2"></script>
 <script src="assets/icfes-datos.js"></script>
-<script src="assets/saber-juego.js?v=3"></script>
+<script src="assets/saber-juego.js?v=4"></script>
 <link rel="stylesheet" href="assets/shared-tokens.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2402,7 +2402,7 @@ function renderAtomMC(q){
     if(q.saber){
       const e=t=>String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
       const SI=window.SABER_ICFES;
-      pr.innerHTML='<div class="saber-ctx">'+e(q.ctx)+'</div>'+((SI&&(q.icfes||q.tabla||q.graf||q.esq))?SI.extraHTML(q):'')+'<div class="saber-q">'+e(q.q)+'</div>'+((SI&&q.opsGraf)?SI.opsImgHTML(q):'')+((SI&&q.icfes)?SI.creditoHTML(q):'');
+      pr.innerHTML='<div class="saber-ctx">'+e(q.ctx)+'</div>'+((SI&&(q.icfes||q.tabla||q.graf||q.esq))?SI.extraHTML(q):'')+'<div class="saber-q">'+e(q.q)+'</div>'+((SI&&q.opsGraf)?SI.opsImgHTML(q):'')+((SI&&(q.icfes||q.fuente))?SI.creditoHTML(q):'');
     } else pr.textContent=q.q;
     const options=q.opsGraf?[q.ok,...q.d].sort():shuffle([q.ok,...q.d]);
     const mc=document.getElementById('q-mc-opts');

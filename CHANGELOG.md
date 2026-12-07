@@ -4,6 +4,17 @@ Resumen de todo lo trabajado entre el **14 y el 21 de septiembre de 2026**, agru
 
 ---
 
+## 7 de diciembre (62) — Preguntas de la carpeta «04 Biblioteca» del Drive
+
+El docente pidió revisar los archivos de preguntas de su carpeta de Drive «04 Biblioteca» (cuadernillos Saber 6.°–11.° y libros de preguntas) y pasar a los sitios las que sirvan, rehaciendo las figuras que falten (los PDF superan 10 MB: se usó su texto y las figuras se dibujaron como SVG, tablas o gráficas).
+
+- `assets/docente-datos.js`: **87 preguntas Saber** de química inorgánica y general (bloque `L9`), con `c`, `af`, `dba`, `curso` y el campo nuevo `fuente` (crédito del cuadernillo). Se descartaron las de física, las duplicadas y cn11-20, que ya está en `icfes-datos.js`. `assets/saber-juego.js` regenerado.
+- `assets/saber-icfes.js` (igual en los tres sitios): crédito `fuente`, opciones gráficas de barras y líneas, tablas que no se cortan en la evaluación a dos columnas; `juego.html` muestra el crédito.
+- Auditoría con unos 20 agentes en los tres sitios (redactores, ciencia, Icfes + datos, MEN y figuras); la hoja de respuestas del cuadernillo de 10.° trae claves equivocadas y se usó la verificada. Informes en `revision-lote9-2026-12/`.
+- `sw.js` → `ionom-v135`; `assets/docente-datos.js?v=4`, `assets/saber-juego.js?v=4`, `assets/saber-icfes.js?v=2`.
+
+---
+
 ## 30 de noviembre (61) — Pendientes de la auditoría
 
 `atomo.html`: el botón de carga manual avisa el peso (≈ 1,6 MB), la etiqueta de nivel pasa al final de la sección y se menciona la licencia MIT de three.js.
