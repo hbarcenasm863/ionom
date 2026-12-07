@@ -4,6 +4,12 @@ Resumen de todo lo trabajado entre el **14 y el 21 de septiembre de 2026**, agru
 
 ---
 
+## 7 de diciembre (64) — Script aparte para las claves de docentes
+
+El docente propuso que las claves de los docentes vivan en un script aparte, y se hizo: `accesos-docentes.gs` (en el repositorio de BioNom) es un proyecto de Apps Script único para los tres sitios, así que `ionom-analytics.gs` **volvió a su versión anterior y ya no hay que redesplegarlo**. Los códigos pueden servir en los tres sitios o solo en uno. `assets/acceso-docente.js` envía el sitio y deja escoger dónde sirve cada código. Pasos manuales (una sola vez para los tres sitios): crear el proyecto nuevo con `accesos-docentes.gs`, agregar `ADMIN_CLAVE`, implementarlo y pegar su URL `/exec` en `URL_ACCESO` con `ACTIVO=true` (README de BioNom). Esto reemplaza lo que decía la entrada siguiente sobre `ionom-analytics.gs`. `sw.js` → `ionom-v137`.
+
+---
+
 ## 7 de diciembre (63) — Modo tarjetas y accesos del panel docente
 
 Un colega docente de biología hizo tres observaciones a BioNom (bienvenida paso a paso, secciones en tarjetas dentro de un tema general, y contraseñas para el panel docente que reparta el administrador) y el docente pidió aplicarlas también a IonNom. La bienvenida ya existía (el modal de presentación se abre solo la primera vez, `ionom_seen_welcome`) y la portada ya agrupa los módulos por nivel del átomo, así que no se tocaron.
