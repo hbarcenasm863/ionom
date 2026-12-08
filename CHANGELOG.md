@@ -4,6 +4,17 @@ Resumen de todo lo trabajado entre el **14 y el 21 de septiembre de 2026**, agru
 
 ---
 
+## 8 de diciembre (66) — Todas las preguntas Saber de IonNom con explicación
+
+Al armar una evaluación en el Constructor de ALDEBARAN_AI aparecía el aviso «8 de 20 preguntas no traen explicación». Se escribió la explicación de las 1 010 preguntas Saber de `assets/docente-datos.js` que no la tenían (20 redactores expertos, uno por tema, y 8 auditores independientes que resolvieron cada pregunta a ciegas). Cada explicación muestra el cálculo o la regla de nomenclatura y refuta cada distractor con su error concreto.
+
+- **Hallazgos de la auditoría:** ninguna clave estaba mal; se corrigieron 99 explicaciones con errores reales (p. ej. decir que NaO₂ y KO₂ «no son neutros», una hipérbola descrita como curva creciente, un distractor explicado con una suma que no cuadraba) y 17 preguntas con defectos: dos respuestas defendibles, contexto que regalaba la clave, datos de Colombia no verificables (litio en Boyacá, «desde 1950») y una afirmación del Icfes mal asignada. Todas se corrigieron.
+- **Rótulo «Datos de ejemplo»** en las situaciones con cifras inventadas (ácido-base, industria, reactividad).
+- Bloque nuevo al final de `assets/docente-datos.js` (las explicaciones se asignan por tema, enunciado, situación y opciones); `assets/saber-juego.js` regenerado; `?v=` y `CACHE` de `sw.js` subidos (v139).
+- **Pendiente:** unas 25 preguntas de nomenclatura siguen sin afirmación del Icfes asignada (`af`) y la asignación de `c` es irregular entre preguntas casi iguales; falta BioNom (571 sin explicación).
+
+---
+
 ## 8 de diciembre (65) — Industria con más preguntas Saber auditadas
 
 Mientras se llevaban todos los temas del Constructor de ALDEBARAN_AI a 30 o más preguntas, se agregaron 16 preguntas Saber de industria (estequiometría de procesos industriales, redox, reactivo limitante, rendimiento, galvanizado, nomenclatura y precipitación) en `assets/docente-datos.js`, auditadas por agentes expertos independientes (ciencias, Icfes y MEN; 15 correcciones de ítems y opciones). Se regeneró `assets/saber-juego.js` y se subieron `?v=` y `CACHE` de `sw.js` (v138).
