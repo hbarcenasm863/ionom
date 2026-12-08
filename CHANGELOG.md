@@ -4,6 +4,12 @@ Resumen de todo lo trabajado entre el **14 y el 21 de septiembre de 2026**, agru
 
 ---
 
+## 8 de diciembre (65) — Industria con más preguntas Saber auditadas
+
+Mientras se llevaban todos los temas del Constructor de ALDEBARAN_AI a 30 o más preguntas, se agregaron 16 preguntas Saber de industria (estequiometría de procesos industriales, redox, reactivo limitante, rendimiento, galvanizado, nomenclatura y precipitación) en `assets/docente-datos.js`, auditadas por agentes expertos independientes (ciencias, Icfes y MEN; 15 correcciones de ítems y opciones). Se regeneró `assets/saber-juego.js` y se subieron `?v=` y `CACHE` de `sw.js` (v138).
+
+---
+
 ## 7 de diciembre (64) — Script aparte para las claves de docentes
 
 El docente propuso que las claves de los docentes vivan en un script aparte, y se hizo: `accesos-docentes.gs` (en el repositorio de BioNom) es un proyecto de Apps Script único para los tres sitios, así que `ionom-analytics.gs` **volvió a su versión anterior y ya no hay que redesplegarlo**. Los códigos pueden servir en los tres sitios o solo en uno. `assets/acceso-docente.js` envía el sitio y deja escoger dónde sirve cada código. Pasos manuales (una sola vez para los tres sitios): crear el proyecto nuevo con `accesos-docentes.gs`, agregar `ADMIN_CLAVE`, implementarlo y pegar su URL `/exec` en `URL_ACCESO` con `ACTIVO=true` (README de BioNom). Esto reemplaza lo que decía la entrada siguiente sobre `ionom-analytics.gs`. `sw.js` → `ionom-v137`.
