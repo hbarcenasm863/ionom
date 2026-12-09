@@ -4,6 +4,28 @@ Resumen de todo lo trabajado entre el **14 y el 21 de septiembre de 2026**, agru
 
 ---
 
+## 9 de diciembre (70) — Aldebaran_AI: fórmulas, planeación y presentaciones
+
+**Contexto.** El docente pidió que Aldebaran_AI (el paquete portable que corre sin internet) dibuje fórmulas y estructuras, arme planeaciones y presentaciones .pptx sin depender del modelo local, con un diseño futurista, y que quede constancia en los tres repositorios.
+
+**Cambios en este repositorio.** Ninguno de código ni de contenido: el trabajo vive en el paquete (`CORE/formulas`, `CORE/planeacion`, `CORE/presentaciones`, `CORE/comun`). Lo que el paquete toma de este sitio: `assets/mdec-compuestos.js` (compuestos con sus iones y nombres), `assets/fotos-datos.js` y las capturas de sus simulaciones.
+
+**Resultado (en el paquete, v19 en Drive).** Dibujo de estructuras por nombre (también nombres que no estaban en el Generador), planeación de clases y mallas con Word, presentaciones .pptx con chequeos de los bancos, fotos y 89 capturas de simulaciones con cita APA, pulido opcional con la IA local (con permiso) y tema futurista común.
+
+**Lecciones del trabajo (para las próximas sesiones).**
+1. Las explicaciones nombran las opciones por su contenido, nunca por letra o posición: el juego, el Constructor y las evaluaciones barajan las opciones.
+2. Toda pregunta Saber lleva competencia (`c`) y afirmación (`af`) con una segunda lectura independiente; en las muestras discrepó entre 20 y 40 % (casi siempre I1, I2 y E1). Los cálculos y la nomenclatura son uso comprensivo.
+3. Mínimo de preguntas por tema sin duplicadas; las nuevas se proponen aquí, en el repositorio original, y no solo en el paquete.
+4. Lo que supera 11.° se marca profundización (`dba:'sin'`).
+5. Los agentes expertos se lanzan en oleadas de 4 a 7: con muchos a la vez el límite de uso los corta y hay que repetirlos.
+6. Un cambio de contenido en un sitio no llega a Aldebaran hasta que se copian de nuevo los datos al paquete (planeación y capturas son del 9-12-2026).
+
+**Pasos manuales.** Ninguno en este repositorio. En Aldebaran: probar el Word, el PowerPoint y el pulido con Qwen real en el equipo del docente.
+
+**Pendiente.** Si cambian los sitios, volver a copiar los datos de planeación y retomar las capturas.
+
+---
+
 ## 9 de diciembre (69) — Segunda lectura de afirmaciones y profundización
 
 Las 859 afirmaciones del Icfes de IonNom que había asignado un solo clasificador pasaron por una segunda lectura independiente: 77 tuvieron diferencia y un tercer experto decidió (en su mayoría a favor de la segunda lectura); esas 77 cambian de afirmación y, si hace falta, de competencia (el banco queda con 890 de uso, 267 de explicación y 373 de indagación). Se marcó como profundización (`dba:'sin'`) la pregunta de color de iones de transición por campo cristalino (config-e); de 20 preguntas más con nombres posiblemente universitarios (números cuánticos, amortiguadores, potenciales estándar) se conservan 20 porque caben en 10.°. Duplicadas: de 20 pares parecidos, ninguno era la misma pregunta (son plantillas con otro compuesto). `?v=` y `CACHE` (v143) subidos.
