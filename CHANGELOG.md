@@ -4,6 +4,12 @@ Resumen de todo lo trabajado entre el **14 y el 21 de septiembre de 2026**, agru
 
 ---
 
+## 9 de diciembre (69) — Segunda lectura de afirmaciones y profundización
+
+Las 859 afirmaciones del Icfes de IonNom que había asignado un solo clasificador pasaron por una segunda lectura independiente: 77 tuvieron diferencia y un tercer experto decidió (en su mayoría a favor de la segunda lectura); esas 77 cambian de afirmación y, si hace falta, de competencia (el banco queda con 890 de uso, 267 de explicación y 373 de indagación). Se marcó como profundización (`dba:'sin'`) la pregunta de color de iones de transición por campo cristalino (config-e); de 20 preguntas más con nombres posiblemente universitarios (números cuánticos, amortiguadores, potenciales estándar) se conservan 20 porque caben en 10.°. Duplicadas: de 20 pares parecidos, ninguno era la misma pregunta (son plantillas con otro compuesto). `?v=` y `CACHE` (v143) subidos.
+
+---
+
 ## 9 de diciembre (68) — Competencia y afirmación del Icfes en todas las preguntas Saber
 
 844 preguntas Saber de `assets/docente-datos.js` no tenían afirmación del Icfes (`af`); el sitio las adivinaba por palabras clave. Ahora todas la traen, asignadas por clasificadores expertos. Una revisión independiente leyó una por una las 314 con diferencia entre el clasificador y la competencia que traían, y otra comprobó una muestra aleatoria: coincidió con lo asignado en 81 % de las preguntas de la muestra (130 de 160).
