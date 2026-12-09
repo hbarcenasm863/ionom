@@ -11,6 +11,7 @@ Al armar una evaluación en el Constructor de ALDEBARAN_AI aparecía el aviso «
 - **Hallazgos de la auditoría:** ninguna clave estaba mal; se corrigieron 99 explicaciones con errores reales (p. ej. decir que NaO₂ y KO₂ «no son neutros», una hipérbola descrita como curva creciente, un distractor explicado con una suma que no cuadraba) y 17 preguntas con defectos: dos respuestas defendibles, contexto que regalaba la clave, datos de Colombia no verificables (litio en Boyacá, «desde 1950») y una afirmación del Icfes mal asignada. Todas se corrigieron.
 - **Rótulo «Datos de ejemplo»** en las situaciones con cifras inventadas (ácido-base, industria, reactividad).
 - Bloque nuevo al final de `assets/docente-datos.js` (las explicaciones se asignan por tema, enunciado, situación y opciones); `assets/saber-juego.js` regenerado; `?v=` y `CACHE` de `sw.js` subidos (v139).
+- **Ajuste del 9-dic:** el sitio baraja las opciones, así que 14 explicaciones que decían «la segunda opción» o «(B)» se reescribieron describiendo cada opción por su contenido (`CACHE` v140).
 - **Pendiente:** unas 25 preguntas de nomenclatura siguen sin afirmación del Icfes asignada (`af`) y la asignación de `c` es irregular entre preguntas casi iguales; falta BioNom (571 sin explicación).
 
 ---
