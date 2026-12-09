@@ -4,6 +4,12 @@ Resumen de todo lo trabajado entre el **14 y el 21 de septiembre de 2026**, agru
 
 ---
 
+## 9 de diciembre (67) — Explicaciones antiguas sin referencias a la posición de las opciones
+
+Como el sitio baraja las opciones, se reescribieron 109 explicaciones antiguas de `assets/docente-datos.js` que decían «la segunda opción», «(B)» o «las otras opciones», para que cada opción se identifique por su contenido (las de opciones dibujadas e inmóviles conservan sus letras). `assets/saber-juego.js` regenerado; `?v=` y `CACHE` (v141) subidos.
+
+---
+
 ## 8 de diciembre (66) — Todas las preguntas Saber de IonNom con explicación
 
 Al armar una evaluación en el Constructor de ALDEBARAN_AI aparecía el aviso «8 de 20 preguntas no traen explicación». Se escribió la explicación de las 1 010 preguntas Saber de `assets/docente-datos.js` que no la tenían (20 redactores expertos, uno por tema, y 8 auditores independientes que resolvieron cada pregunta a ciegas). Cada explicación muestra el cálculo o la regla de nomenclatura y refuta cada distractor con su error concreto.
