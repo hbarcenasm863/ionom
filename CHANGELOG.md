@@ -4,6 +4,17 @@ Resumen de todo lo trabajado entre el **14 y el 21 de septiembre de 2026**, agru
 
 ---
 
+## 9 de diciembre (68) — Competencia y afirmación del Icfes en todas las preguntas Saber
+
+844 preguntas Saber de `assets/docente-datos.js` no tenían afirmación del Icfes (`af`); el sitio las adivinaba por palabras clave. Ahora todas la traen, asignadas por clasificadores expertos. Una revisión independiente leyó una por una las 314 con diferencia entre el clasificador y la competencia que traían, y otra comprobó una muestra aleatoria: coincidió con lo asignado en 81 % de las preguntas de la muestra (130 de 160).
+
+- **Cambio importante:** 313 preguntas de nomenclatura, balanceo, masa molar y cálculos estaban marcadas como «explicación» (`c: 'exp'`) y pasaron a **uso comprensivo** (`c: 'uso'`, I2 casi todas), porque según el Marco del Icfes nombrar o formular por regla y calcular es aplicar conocimiento, no explicar un fenómeno. Efecto: el banco queda con 883 de uso, 277 de explicación y 370 de indagación; las evaluaciones siguen repartiéndose por competencia.
+- Las preguntas con un subtema en `c` (calc, sim, num…) lo conservan; su competencia se deriva de `af`.
+- `assets/saber-juego.js` regenerado; `?v=` y `CACHE` (v142) subidos.
+- **Pendiente:** las 859 restantes las asignó un solo clasificador sin segunda lectura (la muestra sugiere que cerca de 1 de cada 5 podría cambiar de afirmación en una revisión estricta, casi siempre entre I1/I2/E1); ChromaNom tiene 294 preguntas con `af` vacío.
+
+---
+
 ## 9 de diciembre (67) — Explicaciones antiguas sin referencias a la posición de las opciones
 
 Como el sitio baraja las opciones, se reescribieron 109 explicaciones antiguas de `assets/docente-datos.js` que decían «la segunda opción», «(B)» o «las otras opciones», para que cada opción se identifique por su contenido (las de opciones dibujadas e inmóviles conservan sus letras). `assets/saber-juego.js` regenerado; `?v=` y `CACHE` (v141) subidos.
