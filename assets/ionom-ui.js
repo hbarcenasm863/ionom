@@ -69,6 +69,18 @@
     {href:'laboratorio.html',ico:ICO.simulador,txt:'Laboratorio virtual'},
     {href:'docente.html',ico:ICO.docente,txt:'Generador Docente'}
   ];
+  /* Recursos: van juntos y de primeros en el menú «Más» (celular) y en el menú lateral (computador) */
+  var REC=['laboratorio.html','guia.html','simulador.html','docente.html'];
+  function recursos(){
+    var nav=document.querySelector('.nav-drawer .drawer-links,.drawer-links');if(!nav||nav.querySelector('.dl-sec'))return;
+    var otro=nav.querySelector('a:not(.active)'),col=otro?getComputedStyle(otro).color:'inherit';
+    function titulo(t){var d=document.createElement('div');d.className='dl-sec';d.textContent=t;d.style.cssText='font-size:.74rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:12px 12px 4px;color:'+col;return d;}
+    var ini=nav.querySelector('a[href="index.html"]'),sig=ini?ini.nextSibling:nav.firstChild;
+    nav.insertBefore(titulo('Recursos'),sig);
+    REC.forEach(function(h){var a=nav.querySelector('a[href="'+h+'"]');if(a)nav.insertBefore(a,sig);});
+    nav.insertBefore(titulo('Módulos'),sig);
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',recursos);else recursos();
   var page=(location.pathname.split('/').pop()||'index.html').toLowerCase();
 
   // La docente pidió quitar el tema oscuro del sitio: solo tema claro,
@@ -152,8 +164,10 @@
     var back=document.createElement('div'); back.id='bnav-backdrop';
     var sheet=document.createElement('div'); sheet.id='bnav-sheet';
     sheet.setAttribute('role','dialog'); sheet.setAttribute('aria-label','Más opciones');
-    sheet.innerHTML='<h3>Más módulos</h3>'+
-      MAS.map(function(m){return '<a href="'+m.href+'"><span aria-hidden="true">'+m.ico+'</span>'+m.txt+'</a>';}).join('')+
+    sheet.innerHTML='<h3>Recursos</h3>'+
+      REC.map(function(h){var m=MAS.filter(function(x){return x.href===h;})[0];return '<a href="'+m.href+'"><span aria-hidden="true">'+m.ico+'</span>'+m.txt+'</a>';}).join('')+
+      '<h3 style="margin-top:14px">Más módulos</h3>'+
+      MAS.filter(function(m){return REC.indexOf(m.href)<0;}).map(function(m){return '<a href="'+m.href+'"><span aria-hidden="true">'+m.ico+'</span>'+m.txt+'</a>';}).join('')+
       '<h3 style="margin-top:14px">Tamaño del texto</h3>'+
       '<div class="tz"><button type="button" data-fs="dec" aria-label="Reducir texto">A−</button>'+
       '<span id="bnav-fs-label"></span>'+

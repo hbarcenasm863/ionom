@@ -4,6 +4,19 @@ Resumen de todo lo trabajado entre el **14 y el 21 de septiembre de 2026**, agru
 
 ---
 
+## 23 de diciembre (73) — El laboratorio aparece en «Recursos» de los menús
+
+**Contexto.** El docente no encontraba el laboratorio en los menús y pidió que estuviera en «Recursos». Sí estaba, pero casi al final de una lista larga.
+
+- `assets/ionom-ui.js`: el menú «Más» del celular y el menú lateral del computador empiezan ahora con la sección «Recursos»: Laboratorio virtual, Guías descargables, Simulador y Generador Docente.
+- `index.html`: la tarjeta del laboratorio decía «Quince prácticas»; son veinte.
+
+**Pruebas.** Se revisaron los menús de todas las páginas.
+
+**Service worker.** `ionom-v146`.
+
+**Pasos manuales.** Ninguno.
+
 ## 23 de diciembre (72) — Laboratorio: 5 prácticas nuevas, ensayos repetidos y vista de partículas
 
 **Contexto.** El docente preguntó qué diría un experto en química que falta en los simuladores y pidió hacer todo lo de esa lista.

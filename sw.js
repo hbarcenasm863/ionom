@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ionom-v145';
+const CACHE_NAME = 'ionom-v146';
 const SCOPE = '/ionom/';
 const ASSETS_TO_CACHE = [
   '/ionom/index.html',
