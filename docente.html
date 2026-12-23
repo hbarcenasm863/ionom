@@ -879,6 +879,7 @@ body{background:var(--bg);color:var(--tx);font-family:var(--sans);min-height:100
     <button type="button" class="doc-tab" role="tab" tabindex="-1" id="tabbtn-mapa" aria-controls="tab-mapa" aria-selected="false" data-tab="mapa">🗺️ Mapa conceptual</button>
     <button type="button" class="doc-tab" role="tab" tabindex="-1" id="tabbtn-detective" aria-controls="tab-detective" aria-selected="false" data-tab="detective">🕵️ Detective químico</button>
     <button type="button" class="doc-tab" role="tab" tabindex="-1" id="tabbtn-batalla" aria-controls="tab-batalla" aria-selected="false" data-tab="batalla">⚓ Batalla periódica</button>
+    <button type="button" class="doc-tab" role="tab" tabindex="-1" id="tabbtn-laboratorio" aria-controls="tab-laboratorio" aria-selected="false" data-tab="laboratorio">🥽 Laboratorio</button>
   </div>
 
   <div id="tab-guias" class="tab-panel active" role="tabpanel" aria-labelledby="tabbtn-guias">
@@ -1341,6 +1342,7 @@ body{background:var(--bg);color:var(--tx);font-family:var(--sans);min-height:100
   <div id="tab-criptograma" class="tab-panel no-print" role="tabpanel" aria-labelledby="tabbtn-criptograma"><div id="cr-app" class="ex-app" data-estilo="ion"></div></div>
   <div id="tab-mapa" class="tab-panel no-print" role="tabpanel" aria-labelledby="tabbtn-mapa"><div id="mp-app" class="ex-app" data-estilo="ion"></div></div>
   <div id="tab-detective" class="tab-panel no-print" role="tabpanel" aria-labelledby="tabbtn-detective"><div id="dt-app" class="ex-app" data-estilo="ion"></div></div>
+  <div id="tab-laboratorio" class="tab-panel" role="tabpanel" aria-labelledby="tabbtn-laboratorio"><div class="card" style="padding:18px"><div id="lb-app"><p>Cargando…</p></div></div></div>
   <div id="tab-batalla" class="tab-panel no-print" role="tabpanel" aria-labelledby="tabbtn-batalla">
    <div id="ba-app">
     <div class="sect">
@@ -1573,5 +1575,11 @@ if ('serviceWorker' in navigator) {
   </div>
 </div>
 <script src="assets/contador.js?v=3" data-sitio="ionom" defer></script>
+<script>
+/* Pestaña «Laboratorio»: carga el laboratorio solo cuando se abre */
+(function(){var b=document.getElementById('tabbtn-laboratorio'),c=document.getElementById('lb-app'),ya=false;if(!b||!c)return;
+  function abre(){if(ya)return;ya=true;var F=['assets/lab3d.js','assets/lab3d-mas.js','assets/lab3d-practicas.js','assets/lab3d-practicas2.js'],i=0;(function sig(){if(i>=F.length){LAB3D.docente(c,'laboratorio.html');return;}var s=document.createElement('script');s.src=F[i++];s.onload=sig;s.onerror=function(){ya=false;c.innerHTML='<p>No se pudo cargar. Revisa la conexión y abre otra vez esta pestaña.</p>';};document.body.appendChild(s);})();}
+  b.addEventListener('click',abre);b.addEventListener('focus',abre);if(location.hash==='#laboratorio'||b.getAttribute('aria-selected')==='true')abre();})();
+</script>
 </body>
 </html>

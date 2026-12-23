@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ionom-v144';
+const CACHE_NAME = 'ionom-v145';
 const SCOPE = '/ionom/';
 const ASSETS_TO_CACHE = [
   '/ionom/index.html',
@@ -32,8 +32,16 @@ const ASSETS_TO_CACHE = [
   '/ionom/laboratorio.html',
   '/ionom/assets/three.min.js',
   '/ionom/assets/lab3d.js',
+  '/ionom/assets/lab3d-mas.js',
   '/ionom/assets/lab3d-practicas.js',
+  '/ionom/assets/lab3d-practicas2.js',
+  '/ionom/assets/lab3d-particulas.js',
   '/ionom/assets/lab3d.glb',
+  '/ionom/assets/lab/equilibrio.webp',
+  '/ionom/assets/lab/calorimetria.webp',
+  '/ionom/assets/lab/electrolisis.webp',
+  '/ionom/assets/lab/indicadores.webp',
+  '/ionom/assets/lab/charles.webp',
   '/ionom/assets/lab/boyle.webp',
   '/ionom/assets/lab/calentamiento.webp',
   '/ionom/assets/lab/cascara.webp',

@@ -4,12 +4,40 @@ Resumen de todo lo trabajado entre el **14 y el 21 de septiembre de 2026**, agru
 
 ---
 
+## 23 de diciembre (72) — Laboratorio: 5 prácticas nuevas, ensayos repetidos y vista de partículas
+
+**Contexto.** El docente preguntó qué diría un experto en química que falta en los simuladores y pidió hacer todo lo de esa lista.
+
+**Prácticas nuevas (ya son 20).** Equilibrio químico, calorimetría, electrólisis, indicador de repollo morado con escala de pH, y ley de Charles. Están en `assets/lab3d-practicas2.js`.
+
+**Mejoras para todas las prácticas.**
+- **Cada estudiante tiene su muestra.** Los datos o la muestra desconocida cambian según el número de muestra, que sale impreso en el informe. En unas pocas prácticas solo varían un poco las lecturas. En `docente.html`, la pestaña «🥽 Laboratorio» da la clave de cada muestra para comprobar un informe.
+- **El avance se guarda.** Si la página se recarga o el celular se apaga, una práctica terminada se recupera completa con su informe. Si quedó a medias, se conservan los datos y el puntaje, y se repite el procedimiento con la misma muestra.
+- **Medir como en un laboratorio.** En las prácticas con un resultado numérico que se puede comparar, se repiten ensayos y se calcula promedio, dispersión y error porcentual. Cada instrumento trae su incertidumbre y las respuestas piden cifras significativas.
+- **Errores con consecuencia.** Los errores de procedimiento quedan anotados como incidentes, y algunos cambian el resultado. Una lectura mal anotada, si el estudiante insiste, pasa a sus cálculos.
+- **«Diseña tú».** El estudiante no ve los pasos: escribe variables, muestra control y procedimiento antes de tocar el mesón.
+- **Vista de partículas.** Cada práctica muestra lo que pasa con los átomos, iones y moléculas. `herramientas/probar-particulas.js` comprueba que cada etapa conserve átomos y carga.
+- **Rúbrica** en el informe, con autoevaluación y columna para el docente.
+- **Curva de pH** al terminar la titulación.
+
+**Corrección de la entrada 71.** Decía que los datos cambiaban en cada intento, pero solo cambiaban en algunas prácticas. Ahora varían según la muestra, como se explica arriba.
+
+**Auditoría.** Cinco agentes expertos independientes revisaron los dos sitios: química inorgánica (28 hallazgos), química orgánica (33), evaluación Icfes y currículo MEN (30), datos e incertidumbre (28) y didáctica, seguridad y accesibilidad (24). Se corrigió, entre otros: la titulación aceptaba el rosado permanente antes de la equivalencia, los iones de la vista de partículas del equilibrio no guardaban la misma constante y el pH de algunas muestras. el formulario tapaba el aparato en el celular, los lectores de pantalla no recibían las lecturas de los instrumentos y faltaban riesgos de algunos reactivos.
+
+**Pruebas.** `herramientas/probar-laboratorio.js` hace todas las prácticas de principio a fin, en computador y en celular (390 px). También se probaron recargar la página, repetir ensayos, el modo «Diseña tú», el informe y la pestaña del docente.
+
+**Service worker.** `ionom-v145`.
+
+**Pasos manuales.** Ninguno.
+
+**Pendiente.** Probar las prácticas en celulares reales de los estudiantes.
+
 ## 23 de diciembre (71) — Laboratorio virtual en 3D y piezas hechas en Blender
 
 **Contexto.** El docente pidió arreglar con Blender las animaciones y simulaciones de laboratorio, y crear una página de laboratorio donde el estudiante haga sus prácticas y, con lo que observa, escriba el informe. Entregó el guion de la titulación y pidió generar los que faltaran según los temas del sitio.
 
 **Página nueva: `laboratorio.html`.** 15 prácticas: titulación, ensayo a la llama, serie de actividad de los metales, conductividad y enlace, óxidos, conservación y reactivo limitante, agua de un hidrato, ley de Boyle, preparar soluciones, velocidad de reacción, pila, pureza de la cáscara de huevo, curva de calentamiento, precipitación y descomposición del agua oxigenada.
-- Cada práctica tiene pregunta, hipótesis, seguridad, pasos, errores con aviso y puntaje, tabla con los datos que lee el estudiante, gráfica, cálculos con pistas e informe para imprimir o abrir en Word. Los datos cambian en cada intento.
+- Cada práctica tiene pregunta, hipótesis, seguridad, pasos, errores con aviso y puntaje, tabla con los datos que lee el estudiante, gráfica, cálculos con pistas e informe para imprimir o abrir en Word. Los datos cambian de un intento a otro en algunas prácticas.
 - Los modelos se hacen en Blender (`herramientas/blender/laboratorio_glb.py` → `assets/lab3d.glb`). El motor es `assets/lab3d.js` y las prácticas están en `assets/lab3d-practicas.js`.
 - `GUIONES_LABORATORIO.md` reúne los guiones en el formato del docente (estado, acción, evento, error). Se genera con `node herramientas/guiones-laboratorio.js`.
 - Está enlazada en la portada, en los menús y al final de cada tema, con las prácticas que le corresponden.
