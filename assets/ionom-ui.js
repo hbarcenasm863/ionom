@@ -66,6 +66,7 @@
     {href:'nomenClash.html',ico:ICO.nomenclash,txt:'NomenClash'},
     {href:'batalla.html',ico:ICO.nomenclash,txt:'Batalla periódica'},
     {href:'simulador.html',ico:ICO.simulador,txt:'Simulador'},
+    {href:'laboratorio.html',ico:ICO.simulador,txt:'Laboratorio virtual'},
     {href:'docente.html',ico:ICO.docente,txt:'Generador Docente'}
   ];
   var page=(location.pathname.split('/').pop()||'index.html').toLowerCase();
@@ -275,4 +276,15 @@
     pie.appendChild(d);
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',aviso);else aviso();
+})();
+
+/* Al final de cada tema: las prácticas del laboratorio virtual que le corresponden. */
+(function(){
+  var LAB={"ph.html":[["titulacion","Titulación ácido-base: ¿qué concentración tiene el ácido?"]],"soluciones.html":[["titulacion","Titulación ácido-base: ¿qué concentración tiene el ácido?"],["conductividad","¿Conduce o no conduce? Pistas del enlace químico"],["solucion","Preparar y diluir una solución"]],"atomo.html":[["llama","Ensayo a la llama: el color de los electrones"]],"configuracion.html":[["llama","Ensayo a la llama: el color de los electrones"]],"tabla.html":[["metales","¿Qué metal reacciona más? Serie de actividad"],["hidrato","¿Cuánta agua esconde un cristal azul?"]],"reacciones.html":[["metales","¿Qué metal reacciona más? Serie de actividad"],["velocidad","¿Qué hace más rápida una reacción?"],["pila","Construye una pila: electricidad de una reacción"],["precipitacion","¿Qué mezclas de soluciones forman un sólido?"],["descomposicion","¿Qué gas sale al descomponer el agua oxigenada?"]],"enlace.html":[["conductividad","¿Conduce o no conduce? Pistas del enlace químico"],["calentamiento","Curva de calentamiento: ¿a cuánto hierve el agua en tu ciudad?"]],"funciones.html":[["oxidos","Del elemento al óxido, y del óxido al ácido o la base"]],"teoria.html":[["oxidos","Del elemento al óxido, y del óxido al ácido o la base"]],"estequiometria.html":[["limitante","¿Se pierde masa? Conservación y reactivo limitante"],["cascara","¿Qué tan pura es una cáscara de huevo?"],["precipitacion","¿Qué mezclas de soluciones forman un sólido?"],["descomposicion","¿Qué gas sale al descomponer el agua oxigenada?"]],"balanceo.html":[["limitante","¿Se pierde masa? Conservación y reactivo limitante"]],"moles.html":[["limitante","¿Se pierde masa? Conservación y reactivo limitante"],["hidrato","¿Cuánta agua esconde un cristal azul?"],["solucion","Preparar y diluir una solución"]],"gases.html":[["boyle","Ley de Boyle: presión y volumen de un gas"]],"modelos.html":[["boyle","Ley de Boyle: presión y volumen de un gas"],["calentamiento","Curva de calentamiento: ¿a cuánto hierve el agua en tu ciudad?"]],"industria.html":[["velocidad","¿Qué hace más rápida una reacción?"],["cascara","¿Qué tan pura es una cáscara de huevo?"]],"balanceo-avanzado.html":[["pila","Construye una pila: electricidad de una reacción"]]};
+  var p=(location.pathname.split('/').pop()||'').toLowerCase(),L=LAB[p];if(!L)return;
+  function pon(){var f=document.querySelector('footer');if(!f||document.getElementById('lab-tema'))return;
+    var d=document.createElement('div');d.id='lab-tema';d.style.cssText='margin:22px auto 10px;max-width:980px;padding:14px 16px;border:1.5px solid #cbd8e3;border-radius:14px;background:#f5f9fc;color:#0d2d42;font-size:.95rem;line-height:1.6;box-sizing:border-box';
+    d.innerHTML='<b>🥽 Practica en el laboratorio virtual</b><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px">'+L.map(function(x){return '<a href="laboratorio.html#'+x[0]+'" style="display:inline-flex;align-items:center;min-height:44px;padding:6px 14px;border-radius:12px;background:#fff;border:1.5px solid #9db4c7;color:#0d4a73;font-weight:700;text-decoration:none">'+x[1]+'</a>';}).join('')+'</div>';
+    f.parentNode.insertBefore(d,f);}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',pon);else pon();
 })();

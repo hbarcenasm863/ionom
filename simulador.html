@@ -405,6 +405,7 @@ body {
   min-width: 90px;
 }
 .beaker-station-label {
+  margin-bottom: 14px;
   font-size: .6rem; font-weight: 800; text-transform: uppercase;
   letter-spacing: .12em; color: var(--dimmer);
 }
@@ -415,10 +416,6 @@ body {
 /* CSS Beaker shape */
 .lab-beaker {
   width: 80px; height: 90px;
-  background: rgba(255,255,255,0.05);
-  border: 2px solid rgba(255,255,255,0.25);
-  border-top: none;
-  border-radius: 0 0 12px 12px;
   position: relative;
   overflow: visible;
 }
@@ -428,17 +425,16 @@ body {
 .lab-beaker::before {
   content: '';
   position: absolute;
-  top: -10px; left: -6px; right: -6px;
-  height: 10px;
-  border: 2px solid rgba(255,255,255,0.25);
-  border-bottom: none;
-  border-radius: 4px 4px 0 0;
+  inset: -14px -3px -3px;
+  background: url(assets/r3d/vaso.webp) center/100% 100% no-repeat; /* vaso de vidrio hecho en Blender */
+  z-index: 3; pointer-events: none;
 }
 .lab-liquid {
   position: absolute;
   bottom: 0; left: 0; right: 0;
   height: 0%;
-  border-radius: 0 0 10px 10px;
+  border-radius: 0 0 45% 45%/0 0 9px 9px;
+  background-image: linear-gradient(90deg,rgba(13,45,66,.25),rgba(255,255,255,.18) 28%,transparent 60%,rgba(13,45,66,.28)) !important;
   transition: background-color 0.8s ease, height 0.6s ease;
   overflow: hidden;
 }
@@ -457,14 +453,13 @@ body {
   bottom: 100%;
   left: 50%;
   transform: translateX(-50%);
-  width: 20px; height: 30px;
+  width: 34px; height: 58px; margin-bottom: -22px;
   display: none;
   z-index: 10;
 }
 .flame-inner {
   width: 100%; height: 100%;
-  background: linear-gradient(to top, #ff4500, #ff8c00, #ffd700);
-  border-radius: 50% 50% 20% 20%;
+  background: url(assets/r3d/llama.webp) center bottom/contain no-repeat;
   animation: flame 0.3s ease-in-out infinite;
   transform-origin: bottom center;
 }
@@ -602,6 +597,7 @@ html{font-size:var(--base-fs)}
     <a href="nomenClash.html"><span class="dl-icon">⚔️</span><span class="dl-name">NomenClash</span></a>
     <a href="batalla.html"><span class="dl-icon">⚓</span><span class="dl-name">Batalla periódica</span></a>
     <a href="simulador.html" class="active"><span class="dl-icon">🔬</span><span class="dl-name">Simulador</span></a>
+    <a href="laboratorio.html"><span class="dl-icon">🥽</span><span class="dl-name">Laboratorio virtual</span></a>
     <a href="docente.html"><span class="dl-icon">🗂️</span><span class="dl-name">Generador Docente</span></a>
   </nav>
 </div>
@@ -1015,7 +1011,7 @@ function spawnBubbles(container, color, count) {
     (function(i){
       var b = document.createElement('div');
       var size = 4 + Math.random() * 7;
-      b.style.cssText = 'position:absolute;width:'+size+'px;height:'+size+'px;border-radius:50%;background:'+(color||'rgba(255,255,255,0.55)')+';left:'+(10+Math.random()*70)+'%;bottom:'+(5+Math.random()*35)+'%;animation:bubble-rise '+(0.7+Math.random()*1.2)+'s ease-out '+(Math.random()*0.6)+'s forwards;pointer-events:none;';
+      b.style.cssText = 'position:absolute;width:'+size+'px;height:'+size+'px;border-radius:50%;background:radial-gradient(circle at 34% 30%,#fff 0 12%,transparent 34%),'+(color||'rgba(255,255,255,0.55)')+';box-shadow:inset -1px -1px 2px rgba(13,45,66,.35);left:'+(10+Math.random()*70)+'%;bottom:'+(5+Math.random()*35)+'%;animation:bubble-rise '+(0.7+Math.random()*1.2)+'s ease-out '+(Math.random()*0.6)+'s forwards;pointer-events:none;';
       container.appendChild(b);
       setTimeout(function(){ if(b.parentNode) b.remove(); }, 2500);
     })(i);

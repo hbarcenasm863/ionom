@@ -334,6 +334,7 @@ footer a{color:var(--an-t);text-decoration:none;font-weight:600}
     <a href="nomenClash.html"><span class="dl-icon">⚔️</span><span class="dl-name">NomenClash</span></a>
     <a href="batalla.html"><span class="dl-icon">⚓</span><span class="dl-name">Batalla periódica</span></a>
     <a href="simulador.html"><span class="dl-icon">🔬</span><span class="dl-name">Simulador</span></a>
+    <a href="laboratorio.html"><span class="dl-icon">🥽</span><span class="dl-name">Laboratorio virtual</span></a>
     <a href="docente.html"><span class="dl-icon">🗂️</span><span class="dl-name">Generador Docente</span></a>
   </nav>
 </div>
@@ -671,6 +672,7 @@ footer a{color:var(--an-t);text-decoration:none;font-weight:600}
   </footer>
 </div>
 
+<script src="assets/r3d.js"></script>
 <script>
 (function(){
 'use strict';
@@ -848,21 +850,19 @@ setupPredict('ru-predict','no','Con el modelo de Thomson elegido, dispara una r�
     ctx.clearRect(0,0,W,H);
     ctx.fillStyle='#0b1622'; ctx.fillRect(0,0,W,H);
     // tubo de vidrio
-    ctx.strokeStyle='rgba(148,197,255,.35)'; ctx.lineWidth=2;
-    ctx.beginPath(); ctx.moveTo(30,CY-40); ctx.lineTo(200,CY-40); ctx.lineTo(XS-30,CY-170); ctx.lineTo(XS,CY-170); ctx.lineTo(XS,CY+170); ctx.lineTo(XS-30,CY+170); ctx.lineTo(200,CY+40); ctx.lineTo(30,CY+40); ctx.closePath(); ctx.stroke();
-    ctx.fillStyle='rgba(148,197,255,.04)'; ctx.fill();
+    if(!R3D.img(ctx,'tubo_crt',26,CY-172,XS-18,344)){ ctx.strokeStyle='rgba(148,197,255,.35)'; ctx.lineWidth=2;
+    ctx.beginPath(); ctx.moveTo(30,CY-40); ctx.lineTo(200,CY-40); ctx.lineTo(XS-30,CY-170); ctx.lineTo(XS,CY-170); ctx.lineTo(XS,CY+170); ctx.lineTo(XS-30,CY+170); ctx.lineTo(200,CY+40); ctx.lineTo(30,CY+40); ctx.closePath(); ctx.stroke(); }
     // cátodo y ánodo
-    ctx.fillStyle='#f97316'; ctx.fillRect(40,CY-22,10,44);
+    R3D.img(ctx,'barra',40,CY-24,11,48,{c:'#f97316'});
     ctx.fillStyle='#cbd5e1'; ctx.font='bold 12px sans-serif'; ctx.textAlign='center';
     ctx.fillText('Cátodo (−)',45,CY+60);
-    ctx.fillStyle='#94a3b8'; ctx.fillRect(140,CY-30,8,24); ctx.fillRect(140,CY+6,8,24);
+    R3D.img(ctx,'barra',139,CY-32,10,27,{c:'#cbd5e1'}); R3D.img(ctx,'barra',139,CY+5,10,27,{c:'#cbd5e1'});
     ctx.fillStyle='#cbd5e1'; ctx.fillText('Ánodo (+)',144,CY+60);
     // placas
     var pg=d/2*1000*PXMM;
     function plateColor(sign){ return sign>0?'#ef4444':sign<0?'#3b82f6':'#64748b'; }
     var sTop=Math.sign(st.V), sBot=-sTop;
-    ctx.fillStyle=plateColor(sTop); ctx.fillRect(X0,CY-pg-8,XL-X0,8);
-    ctx.fillStyle=plateColor(sBot); ctx.fillRect(X0,CY+pg,XL-X0,8);
+    [[sTop,CY-pg-11],[sBot,CY+pg]].forEach(function(q){ if(!R3D.img(ctx,'placa',X0,q[1],XL-X0,11,{c:plateColor(q[0])})){ ctx.fillStyle=plateColor(q[0]); ctx.fillRect(X0,q[1],XL-X0,11); } });
     ctx.fillStyle='#fff'; ctx.font='bold 14px sans-serif';
     if(sTop){ ctx.fillText(sTop>0?'+ + + + +':'− − − − −',(X0+XL)/2,CY-pg-14); ctx.fillText(sBot>0?'+ + + + +':'− − − − −',(X0+XL)/2,CY+pg+24); }
     // imán (región de campo B)
@@ -908,7 +908,7 @@ setupPredict('ru-predict','no','Con el modelo de Thomson elegido, dispara una r�
       var s=((phase+k/14)%1)*total, j=0;
       while(j<seg.length-1&&s>seg[j]){ s-=seg[j]; j++; }
       var f=seg[j]?s/seg[j]:0, px=pts[j][0]+(pts[j+1][0]-pts[j][0])*f, py=pts[j][1]+(pts[j+1][1]-pts[j][1])*f;
-      ctx.beginPath(); ctx.arc(px,py,2.4,0,7); ctx.fill();
+      R3D.bola(ctx,px,py,3.6,'#bbf7d0');
     }
     if(spot){
       var g=ctx.createRadialGradient(spot[0],spot[1],0,spot[0],spot[1],18);
@@ -1042,21 +1042,19 @@ setupPredict('ru-predict','no','Con el modelo de Thomson elegido, dispara una r�
     // átomos
     atoms.forEach(function(a){
       if(model==='thomson'){
-        var g=ctx.createRadialGradient(a.x-10,a.y-10,4,a.x,a.y,R);
-        g.addColorStop(0,'rgba(251,207,232,.55)'); g.addColorStop(1,'rgba(219,39,119,.35)');
-        ctx.fillStyle=g; ctx.beginPath(); ctx.arc(a.x,a.y,R,0,7); ctx.fill();
-        ctx.fillStyle='#93c5fd'; ctx.font='bold 12px sans-serif'; ctx.textAlign='center';
-        [[-18,-14],[14,-20],[0,4],[-22,16],[20,12],[2,26]].forEach(function(o){ ctx.fillText('−',a.x+o[0],a.y+o[1]+4); });
+        ctx.globalAlpha=.5; R3D.bola(ctx,a.x,a.y,R,'#ec4899'); ctx.globalAlpha=1;
+        ctx.fillStyle='#0b1622'; ctx.font='bold 12px sans-serif'; ctx.textAlign='center';
+        [[-18,-14],[14,-20],[0,4],[-22,16],[20,12],[2,26]].forEach(function(o){ R3D.bola(ctx,a.x+o[0],a.y+o[1],5,'#93c5fd'); ctx.fillStyle='#0b1622'; ctx.fillText('−',a.x+o[0],a.y+o[1]+4); });
       }else{
         ctx.strokeStyle='rgba(147,197,253,.28)'; ctx.setLineDash([4,5]); ctx.lineWidth=1;
         ctx.beginPath(); ctx.arc(a.x,a.y,R,0,7); ctx.stroke(); ctx.setLineDash([]);
         var g2=ctx.createRadialGradient(a.x,a.y,0,a.x,a.y,8);
         g2.addColorStop(0,'rgba(248,113,113,1)'); g2.addColorStop(1,'rgba(248,113,113,0)');
         ctx.fillStyle=g2; ctx.beginPath(); ctx.arc(a.x,a.y,8,0,7); ctx.fill();
-        ctx.fillStyle='#ef4444'; ctx.beginPath(); ctx.arc(a.x,a.y,2.5,0,7); ctx.fill();
+        R3D.bola(ctx,a.x,a.y,3.4,'#ef4444');
         ctx.fillStyle='#93c5fd';
         var tt=performance.now()/1400;
-        for(var e=0;e<3;e++){ var an=tt*(1+e*.3)+e*2.1; ctx.beginPath(); ctx.arc(a.x+Math.cos(an)*R*.8,a.y+Math.sin(an)*R*.8,1.8,0,7); ctx.fill(); }
+        for(var e=0;e<3;e++){ var an=tt*(1+e*.3)+e*2.1; R3D.bola(ctx,a.x+Math.cos(an)*R*.8,a.y+Math.sin(an)*R*.8,2.8,'#93c5fd'); }
       }
     });
     ctx.fillStyle='rgba(226,232,240,.75)'; ctx.font='bold 12px sans-serif'; ctx.textAlign='center';
@@ -1071,7 +1069,7 @@ setupPredict('ru-predict','no','Con el modelo de Thomson elegido, dispara una r�
     parts.forEach(function(p){
       ctx.strokeStyle='rgba(250,204,21,.5)'; ctx.lineWidth=1.2; ctx.beginPath();
       p.trail.forEach(function(q,i){ if(i) ctx.lineTo(q[0],q[1]); else ctx.moveTo(q[0],q[1]); }); ctx.stroke();
-      ctx.fillStyle='#fde047'; ctx.beginPath(); ctx.arc(p.x,p.y,3.2,0,7); ctx.fill();
+      R3D.bola(ctx,p.x,p.y,4.6,'#fde047');
     });
   }
   var lastSpawn=0;
@@ -1140,7 +1138,7 @@ setupPredict('ru-predict','no','Con el modelo de Thomson elegido, dispara una r�
       ctx.fillStyle='rgba(203,213,225,.6)'; ctx.font='10px monospace'; ctx.textAlign='left';
       ctx.fillText('n='+k,AX+rad(k)*.72+2,AY-rad(k)*.72);
     }
-    ctx.fillStyle='#ef4444'; ctx.beginPath(); ctx.arc(AX,AY,aEscala?2:6,0,7); ctx.fill();
+    R3D.bola(ctx,AX,AY,aEscala?2.4:8,'#ef4444');
     var r=rad(n), ang=aEscala? ts/700/(n*n*n)*4 : ts/700/Math.sqrt(n);   // a escala: ω ∝ 1/n³
     if(anim){
       var p=Math.min(1,(ts-anim.t0)/700);
@@ -1159,7 +1157,7 @@ setupPredict('ru-predict','no','Con el modelo de Thomson elegido, dispara una r�
       }
       if(p>=1){ n=anim.to; if(anim.emit) addLine(anim.lam); anim=null; }
     }
-    ctx.fillStyle='#60a5fa'; ctx.beginPath(); ctx.arc(AX+Math.cos(ang)*r,AY+Math.sin(ang)*r,5.5,0,7); ctx.fill();
+    R3D.bola(ctx,AX+Math.cos(ang)*r,AY+Math.sin(ang)*r,7,'#60a5fa');
     ctx.fillStyle='rgba(226,232,240,.75)'; ctx.font='bold 11px sans-serif'; ctx.textAlign='center';
     ctx.fillText(aEscala?'Átomo de hidrógeno (radios a escala: r = n²·a₀)':'Átomo de hidrógeno (radios no a escala)',AX,AY+rad(NMAX)+18);
     // niveles de energía
@@ -1171,7 +1169,7 @@ setupPredict('ru-predict','no','Con el modelo de Thomson elegido, dispara una r�
       if(k<=4){ ctx.fillStyle='rgba(203,213,225,.85)'; ctx.font='11px monospace';
         ctx.fillText('n='+k,DX0+18,y+4+(k===4?-4:k===3?3:0)); ctx.fillText(fmt(En(k),2)+' eV',DX1-56,y+4+(k===4?-4:k===3?3:0)); }
     }
-    ctx.fillStyle='#60a5fa'; ctx.beginPath(); ctx.arc((DX0+DX1)/2,eY(En(anim?anim.from:n)),5,0,7); ctx.fill();
+    R3D.bola(ctx,(DX0+DX1)/2,eY(En(anim?anim.from:n)),6.5,'#60a5fa');
     ctx.fillStyle='rgba(226,232,240,.75)'; ctx.font='bold 11px sans-serif'; ctx.textAlign='center';
     ctx.fillText('Niveles de energía (a escala) · n = 5, 6… se juntan arriba',(DX0+DX1)/2,DY0-12);
     // espectro

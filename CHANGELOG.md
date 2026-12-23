@@ -4,6 +4,30 @@ Resumen de todo lo trabajado entre el **14 y el 21 de septiembre de 2026**, agru
 
 ---
 
+## 23 de diciembre (71) — Laboratorio virtual en 3D y piezas hechas en Blender
+
+**Contexto.** El docente pidió arreglar con Blender las animaciones y simulaciones de laboratorio, y crear una página de laboratorio donde el estudiante haga sus prácticas y, con lo que observa, escriba el informe. Entregó el guion de la titulación y pidió generar los que faltaran según los temas del sitio.
+
+**Página nueva: `laboratorio.html`.** 15 prácticas: titulación, ensayo a la llama, serie de actividad de los metales, conductividad y enlace, óxidos, conservación y reactivo limitante, agua de un hidrato, ley de Boyle, preparar soluciones, velocidad de reacción, pila, pureza de la cáscara de huevo, curva de calentamiento, precipitación y descomposición del agua oxigenada.
+- Cada práctica tiene pregunta, hipótesis, seguridad, pasos, errores con aviso y puntaje, tabla con los datos que lee el estudiante, gráfica, cálculos con pistas e informe para imprimir o abrir en Word. Los datos cambian en cada intento.
+- Los modelos se hacen en Blender (`herramientas/blender/laboratorio_glb.py` → `assets/lab3d.glb`). El motor es `assets/lab3d.js` y las prácticas están en `assets/lab3d-practicas.js`.
+- `GUIONES_LABORATORIO.md` reúne los guiones en el formato del docente (estado, acción, evento, error). Se genera con `node herramientas/guiones-laboratorio.js`.
+- Está enlazada en la portada, en los menús y al final de cada tema, con las prácticas que le corresponden.
+
+**Animaciones del sitio.** Las simulaciones de `sim10.js` y `simx.js` usan ahora piezas dibujadas en Blender (`assets/r3d.js`, `assets/r3d/`): vidrio, mechero, átomos, balanza y demás. Se dejaron como estaban los diagramas de Lewis y las curvas de energía, que son esquemas y no objetos.
+
+**Auditoría.** Ocho revisiones de agentes expertos independientes. Cinco revisaron las prácticas iniciales de los dos sitios (química inorgánica, química orgánica, currículo MEN, evaluación y datos, didáctica y seguridad) y tres las prácticas nuevas (química, evaluación, currículo y didáctica). Ninguna clave numérica estaba mal. Hallaron y se corrigió: opciones que daban pistas de la respuesta, concentraciones que faltaban en los materiales, avisos de residuos y de fuego, conclusiones que se llenaban solas y ahora escoge el estudiante, y los referentes (DBA, estándar y priorizado) de cada práctica.
+
+**Pruebas.** `herramientas/probar-laboratorio.js` hace las 15 prácticas de principio a fin. También se revisaron el celular (390 px), el aviso por trabajar sin protección y el informe.
+
+**Service worker.** `ionom-v144`, con la página, el motor, los modelos y las miniaturas.
+
+**Pasos manuales.** Ninguno.
+
+**Pendiente.** El informe queda en el celular o computador del estudiante: no se envía al docente por el sitio.
+
+---
+
 ## 9 de diciembre (70) — Aldebaran_AI: fórmulas, planeación y presentaciones
 
 **Contexto.** El docente pidió que Aldebaran_AI (el paquete portable que corre sin internet) dibuje fórmulas y estructuras, arme planeaciones y presentaciones .pptx sin depender del modelo local, con un diseño futurista, y que quede constancia en los tres repositorios.

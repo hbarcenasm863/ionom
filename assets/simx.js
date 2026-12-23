@@ -11,6 +11,9 @@
 (function(){
 'use strict';
 var PI2=Math.PI*2,SIMX={};
+/* piezas 3D de Blender: r3d.js va antes en la página; si faltara, se carga aquí */
+var YO=document.currentScript&&document.currentScript.src;
+function conR3D(f){if(window.R3D||!YO)return f();var s=document.createElement('script');s.src=YO.replace(/[^\/]*$/,'')+'r3d.js'+(YO.match(/\?.*$/)||[''])[0];s.onload=s.onerror=f;document.head.appendChild(s);}
 var css='.sx{margin:14px 0;border:1.5px solid #cbd5e1;border-radius:14px;background:#fff;color:#0d2d42;padding:10px;overflow:hidden}'+
 '.sx .sx-cv{display:block;margin:0 auto;border-radius:10px;touch-action:none;max-width:100%}'+
 '.sx .sx-ctl{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:8px 2px 0}'+
@@ -46,7 +49,7 @@ function animar(L,paso){
   if('IntersectionObserver' in window)new IntersectionObserver(function(e){vis=e[0].isIntersecting;if(vis)pedir();}).observe(L.cv);
   window.addEventListener('resize',function(){L.size();pedir();});
   if('ResizeObserver' in window){var anc=0;new ResizeObserver(function(){var w=L.cv.parentNode.clientWidth;if(Math.abs(w-anc)>2){anc=w;L.size();pedir();}}).observe(L.cv.parentNode);}
-  pedir();
+  R3D.alCargar(pedir);pedir();
   return {get corre(){return corre;},alternar:function(){corre=!corre;if(corre)pedir();return corre;},dibujar:pedir,play:function(){corre=true;pedir();}};
 }
 function fila(box){var f=el('div',{class:'sx-ctl'});box.appendChild(f);return f;}
@@ -60,8 +63,7 @@ function pildoras(cont,ops,ini,fn){var s=el('div',{class:'sx-seg',role:'group'})
 function nota(box,html){var n=el('div',{class:'sx-msg','aria-live':'polite'},html);box.appendChild(n);return n;}
 function circ(ctx,x,y,r,c){ctx.beginPath();ctx.arc(x,y,r,0,PI2);ctx.fillStyle=c;ctx.fill();}
 function txt(ctx,t,x,y,c,f,al){ctx.fillStyle=c||'#0d2d42';ctx.font=f||'700 12px sans-serif';ctx.textAlign=al||'left';ctx.fillText(t,x,y);}
-function bola(ctx,x,y,r,c){var g=ctx.createRadialGradient(x-r*.35,y-r*.35,r*.1,x,y,r);g.addColorStop(0,'#fff');g.addColorStop(.25,c);g.addColorStop(1,shade(c,-.45));ctx.beginPath();ctx.arc(x,y,r,0,PI2);ctx.fillStyle=g;ctx.fill();}
-function shade(h,f){var n=parseInt(h.slice(1),16),r=n>>16,g=n>>8&255,b=n&255;function m(v){return Math.round(f<0?v*(1+f):v+(255-v)*f);}return 'rgb('+m(r)+','+m(g)+','+m(b)+')';}
+function bola(ctx,x,y,r,c){R3D.bola(ctx,x,y,r,c);}
 var FUENTE='700 12px "Outfit",sans-serif';
 
 /* ── 1. Titulación ácido-base (ph.html) ─────────────────────────────────
@@ -92,19 +94,20 @@ SIMX.titulacion=function(box){
     ctx.clearRect(0,0,W,H);ctx.fillStyle='#f8fbff';ctx.fillRect(0,0,W,H);
     /* bureta */
     var bx=W*.14,bw=W*.045,by=H*.05,bh=H*.5;
-    ctx.fillStyle='#dbeafe';ctx.fillRect(bx,by,bw,bh);var lv=bh*(1-V/50);ctx.fillStyle='#bfdbfe';ctx.fillRect(bx,by,bw,bh);ctx.fillStyle='#60a5fa';ctx.fillRect(bx,by+bh-lv,bw,lv);
-    ctx.strokeStyle='#0d2d42';ctx.lineWidth=2;ctx.strokeRect(bx,by,bw,bh);
-    for(var i=0;i<=10;i++){ctx.beginPath();ctx.moveTo(bx+bw,by+bh*i/10);ctx.lineTo(bx+bw+(i%5?4:8),by+bh*i/10);ctx.stroke();}
-    ctx.fillStyle='#0d2d42';ctx.fillRect(bx+bw*.15,by+bh,bw*.7,H*.03);ctx.fillRect(bx+bw*.5-2,by+bh+H*.03,4,H*.05);
-    txt(ctx,'NaOH 0,100 M',bx+bw/2,by-4,'#0d2d42','700 11px sans-serif','center');
+    var lv=bh*(1-V/50),iw=bw/.65;R3D.liquido(ctx,bx,by+bh-lv,bw,lv,'#60a5fa',.9);
+    if(!R3D.img(ctx,'bureta',bx-iw*.08,by-H*.012,iw,bh/.83)){ctx.strokeStyle='#0d2d42';ctx.lineWidth=2;ctx.strokeRect(bx,by,bw,bh);}
+    ctx.strokeStyle='#475569';ctx.lineWidth=1.2;for(var i=0;i<=10;i++){var ym=by+bh*i/10;ctx.beginPath();ctx.moveTo(bx+bw,ym);ctx.lineTo(bx+bw+(i%5?4:8),ym);ctx.stroke();if(i%5===0)txt(ctx,i*5,bx+bw+11,ym+4,'#475569','700 10px sans-serif');}
+    txt(ctx,'NaOH 0,100 M',bx+bw/2,by-H*.012-3,'#0d2d42','700 11px sans-serif','center');
     /* gotas */
-    if(V<50&&(auto||drag())){var gy=by+bh+H*.09+((gota*60)%(H*.14));circ(ctx,bx+bw/2,gy,3,'#60a5fa');}
+    if(V<50&&(auto||drag())){var gd=by+bh+H*.105+((gota*60)%(H*.19));R3D.img(ctx,'gota',bx+bw/2-3.5,gd,7,12,{c:'#60a5fa'});}
     function drag(){return false;}
     /* matraz */
-    var fx=bx+bw/2,fy=H*.8,fr=H*.15;
-    ctx.beginPath();ctx.moveTo(fx-fr*.28,fy-fr*1.5);ctx.lineTo(fx-fr*.28,fy-fr*.7);ctx.lineTo(fx-fr,fy+fr*.8);ctx.lineTo(fx+fr,fy+fr*.8);ctx.lineTo(fx+fr*.28,fy-fr*.7);ctx.lineTo(fx+fr*.28,fy-fr*1.5);ctx.closePath();
-    ctx.save();ctx.clip();ctx.fillStyle=color(p);ctx.fillRect(fx-fr,fy-fr*.45,fr*2,fr*1.4);ctx.restore();
-    ctx.strokeStyle='#0d2d42';ctx.lineWidth=2.5;ctx.stroke();txt(ctx,'25,0 mL de ácido + '+IND[ind].n.toLowerCase(),fx,fy+fr*1.15,'#0d2d42','700 11px sans-serif','center');
+    var fx=bx+bw/2,fy=H*.8,fr=H*.15,mh=fr*2.45,mw=mh*318/406,mx=fx-mw/2,my=fy+fr*.88-mh;
+    /* el líquido sigue el perfil del matraz y sube al agregar NaOH */
+    var ns=.72-.10*V/50,an=function(q){return mw*(.355-(q-.32)*.565);},hs=mw*(.5-(.355-(ns-.32)*.565)),hf=mw*.495,ys=my+mh*ns,yf=my+mh*.93,rs=hs*.13,rf=mh*.055;
+    ctx.fillStyle=color(p);ctx.beginPath();ctx.moveTo(fx-hs,ys);ctx.lineTo(fx-hf,yf);ctx.ellipse(fx,yf,hf,rf,0,Math.PI,0,true);ctx.lineTo(fx+hs,ys);ctx.ellipse(fx,ys,hs,rs,0,0,Math.PI,false);ctx.fill();
+    ctx.beginPath();ctx.ellipse(fx,ys,hs,rs,0,0,PI2);ctx.fill();ctx.fillStyle='rgba(255,255,255,.35)';ctx.fill();ctx.strokeStyle='rgba(13,45,66,.25)';ctx.lineWidth=1;ctx.stroke();
+    R3D.img(ctx,'matraz',mx,my,mw,mh);txt(ctx,'25,0 mL de ácido + '+IND[ind].n.toLowerCase(),fx,fy+fr*1.15,'#0d2d42','700 11px sans-serif','center');
     /* curva */
     var gx=W*.40,gw=W*.55,gy=H*.84,gh=H*.68;
     ctx.fillStyle='#fff';ctx.fillRect(gx,gy-gh,gw,gh);
@@ -115,7 +118,7 @@ SIMX.titulacion=function(box){
     txt(ctx,'pH',gx-24,gy-gh-6,'#475569','700 11px sans-serif');txt(ctx,'volumen de NaOH agregado (mL)',gx+gw/2,gy+30,'#475569','700 11px sans-serif','center');
     ctx.strokeStyle='#2563eb';ctx.lineWidth=2.5;ctx.beginPath();for(var j=0;j<=250;j++){var v=j/5,px=gx+gw*v/50,py=gy-gh*pH(v)/14;j?ctx.lineTo(px,py):ctx.moveTo(px,py);}ctx.stroke();
     ctx.strokeStyle='#dc2626';ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(gx+gw*.5,gy);ctx.lineTo(gx+gw*.5,gy-gh);ctx.stroke();ctx.setLineDash([]);txt(ctx,'equivalencia',gx+gw*.5+4,gy-gh+12,'#dc2626','700 10px sans-serif');
-    circ(ctx,gx+gw*V/50,gy-gh*p/14,7,'#dc2626');
+    bola(ctx,gx+gw*V/50,gy-gh*p/14,7.5,'#dc2626');
     txt(ctx,'pH = '+coma(p,2),gx+gw*.04,gy-gh*.9,'#0d2d42','800 14px sans-serif');
     var ok=ind==='fenolftaleina'?(acido==='debil'||true):ind==='bromotimol'?acido==='fuerte':false;
     var ad=acido==='fuerte'?'En la equivalencia el pH es <b>7,0</b>: solo quedan Na⁺ y Cl⁻ y el agua.':'En la equivalencia el pH es <b>'+coma(eq,1)+'</b> (básico): el acetato que se formó es una base débil y recoge H⁺ del agua.';
@@ -144,26 +147,30 @@ SIMX.pila=function(box){
     ctx.clearRect(0,0,W,H);ctx.fillStyle='#f8fbff';ctx.fillRect(0,0,W,H);
     var by=H*.5,bh=H*.42,bw=W*.3,x1=W*.08,x2=W*.62;
     [[x1,an,par[0]],[x2,ca,par[1]]].forEach(function(s,i){var x=s[0],m=s[1],nom=s[2];
-      ctx.fillStyle=m.sol;ctx.fillRect(x,by+bh*.12,bw,bh*.88);ctx.strokeStyle='#0d2d42';ctx.lineWidth=2.5;ctx.strokeRect(x,by,bw,bh);
-      var ancho=W*.035,ew=i===0?ancho*(1-.5*mas):ancho*(1+.5*mas);ctx.fillStyle=m.c;ctx.fillRect(x+bw*.5-ew/2,by-H*.3,ew,bh*.9+H*.2);ctx.strokeStyle='#0d2d42';ctx.lineWidth=1.5;ctx.strokeRect(x+bw*.5-ew/2,by-H*.3,ew,bh*.9+H*.2);
+      R3D.liquido(ctx,x,by+bh*.2,bw,bh*.8,m.sol==='#f1f5f9'?'#dcebf7':m.sol,.85);
+      var ancho=W*.035,ew=i===0?ancho*(1-.5*mas):ancho*(1+.5*mas);var eh=H*.3+bh*.84,yi=by-H*.3;
+      if(!R3D.img(ctx,'barra',x+bw*.5-ew/2,yi,ew,eh,{c:m.c})){ctx.fillStyle=m.c;ctx.fillRect(x+bw*.5-ew/2,yi,ew,eh);}
+      ctx.fillStyle=m.sol==='#f1f5f9'?'#dcebf7':m.sol;ctx.globalAlpha=.38;ctx.fillRect(x+bw*.5-ew/2,by+bh*.2,ew,eh+yi-by-bh*.2);ctx.globalAlpha=1;
       txt(ctx,i===0?'ÁNODO (−) · oxidación':'CÁTODO (+) · reducción',x+bw/2,by+bh+16,i===0?'#b91c1c':'#15803d','800 '+Math.max(10,Math.round(W/62))+'px sans-serif','center');
-      txt(ctx,nom+sup(m.q)+' / '+nom,x+bw/2,by+bh*.3,'#0d2d42','800 '+Math.max(11,Math.round(W/55))+'px sans-serif','center');
+      var ft='800 '+Math.max(11,Math.round(W/50))+'px sans-serif';txt(ctx,nom,x+bw*.5+(i===0?-1:1)*W*.045,by-H*.12,'#0d2d42',ft,i===0?'right':'left');
       /* iones en la solución */
       var n=7;for(var k=0;k<n;k++){var ph=t*(.6+k*.07)+k*1.7,px=x+bw*(.12+.76*((k*.37+(i?0:0))%1)),py=by+bh*(.38+.5*((k*.53)%1)),ox=Math.sin(ph)*5,oy=Math.cos(ph*1.3)*5;
-        var ionx=px<x+bw*.5-W*.02||px>x+bw*.5+W*.02;if(ionx)circ(ctx,px+ox,py+oy,5,i===0?(cerrado?'#ef4444':'#fca5a5'):(cerrado?'#3b82f6':'#93c5fd'));}
-      if(cerrado&&i===0&&Math.random()<dt*2)Ia.push({x:x+bw*.5+W*.03,y:by+bh*.9,t:0});
+        var ionx=px<x+bw*.5-W*.02||px>x+bw*.5+W*.02;if(ionx)bola(ctx,px+ox,py+oy,7,i===0?(cerrado?'#ef4444':'#fca5a5'):(cerrado?'#3b82f6':'#93c5fd'));}
+      if(cerrado&&i===0&&Math.random()<dt*2)Ia.push({x:x+bw*.5+W*rnd(.025,.05),y:by+bh*.8,t:0});
+      R3D.vaso(ctx,x,by,bw,bh);txt(ctx,'solución de '+nom+sup(m.q),x+bw/2,by+bh*.93,'#0d2d42','700 '+Math.max(10,Math.round(W/64))+'px sans-serif','center');
     });
-    ctx.globalAlpha=.9;Ia=Ia.filter(function(o){o.t+=dt;o.y-=dt*H*.1;return o.t<2;});Ia.forEach(function(o){circ(ctx,o.x,o.y,4,'#ef4444');});ctx.globalAlpha=1;
+    ctx.globalAlpha=.9;Ia=Ia.filter(function(o){o.t+=dt;o.y-=dt*H*.1;return o.t<2;});Ia.forEach(function(o){bola(ctx,o.x,o.y,6,'#ef4444');});ctx.globalAlpha=1;
     /* puente salino */
-    var py=H*.36,sx1=x1+bw*.78,sx2=x2+bw*.22;ctx.strokeStyle='#a16207';ctx.lineWidth=H*.045;ctx.lineCap='butt';ctx.beginPath();ctx.moveTo(sx1,by+bh*.4);ctx.lineTo(sx1,py);ctx.lineTo(sx2,py);ctx.lineTo(sx2,by+bh*.4);ctx.stroke();
-    ctx.strokeStyle='#fde68a';ctx.lineWidth=H*.03;ctx.stroke();txt(ctx,'puente salino',(sx1+sx2)/2,py-H*.04,'#a16207','700 11px sans-serif','center');
-    if(cerrado){for(var u=0;u<3;u++){var ph2=((t*.25+u/3)%1);circ(ctx,sx1+(sx2-sx1)*ph2,py,4.5,'#2563eb');circ(ctx,sx2-(sx2-sx1)*ph2,py,4.5,'#ef4444');}}
+    var py=H*.36,sx1=x1+bw*.78,sx2=x2+bw*.22;var gp=(sx2-sx1)/.9*.1;
+    if(!R3D.img(ctx,'puente',sx1-gp/2,py-gp*.55,(sx2-sx1)/.9,by+bh*.45-py+gp*.55)){ctx.strokeStyle='#a16207';ctx.lineWidth=H*.045;ctx.beginPath();ctx.moveTo(sx1,by+bh*.4);ctx.lineTo(sx1,py);ctx.lineTo(sx2,py);ctx.lineTo(sx2,by+bh*.4);ctx.stroke();}
+    txt(ctx,'puente salino',(sx1+sx2)/2,py+H*.075,'#a16207','700 11px sans-serif','center');
+    if(cerrado){for(var u=0;u<3;u++){var ph2=((t*.25+u/3)%1);bola(ctx,sx1+(sx2-sx1)*ph2,py-3,6,'#2563eb');bola(ctx,sx2-(sx2-sx1)*ph2,py+3,6,'#ef4444');}}
     /* cable y electrones */
-    var wy=by-H*.3,ax=x1+bw*.5,cx=x2+bw*.5,vx=(ax+cx)/2;ctx.strokeStyle='#334155';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(ax,wy);ctx.lineTo(cx,wy);ctx.stroke();
+    var wy=by-H*.3,ax=x1+bw*.5,cx=x2+bw*.5,vx=(ax+cx)/2;R3D.vara(ctx,ax,wy,cx,wy,6,'#475569');
     El=El.map(function(e){return e+dt*(.3);}).filter(function(e){return e<1;});
-    if(cerrado)El.forEach(function(e){var x=ax+(cx-ax)*e;circ(ctx,x,wy,5,'#facc15');txt(ctx,'e⁻',x,wy-8,'#a16207','700 10px sans-serif','center');});
-    ctx.fillStyle='#fff';ctx.strokeStyle='#0d2d42';ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(vx,wy,H*.085,0,PI2);ctx.fill();ctx.stroke();
-    txt(ctx,coma(V,2)+' V',vx,wy+5,'#0d2d42','800 '+Math.max(11,Math.round(W/55))+'px sans-serif','center');txt(ctx,'voltímetro',vx,wy-H*.11,'#475569','700 10px sans-serif','center');
+    if(cerrado)El.forEach(function(e){var x=ax+(cx-ax)*e;bola(ctx,x,wy,6.5,'#facc15');txt(ctx,'e⁻',x,wy-8,'#a16207','700 10px sans-serif','center');});
+    var rv=H*.1;if(!R3D.img(ctx,'voltimetro',vx-rv,wy-rv,rv*2,rv*2.1)){ctx.fillStyle='#fff';ctx.strokeStyle='#0d2d42';ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(vx,wy,H*.085,0,PI2);ctx.fill();ctx.stroke();}
+    txt(ctx,coma(V,2)+' V',vx,wy+5,'#0d2d42','800 '+Math.max(11,Math.round(W/55))+'px sans-serif','center');txt(ctx,'voltímetro',vx,wy-H*.115,'#475569','700 10px sans-serif','center');
     var qa=an.q,qc=ca.q,ea=qa+'e',cat=ca.q,an_=an.q;
     msg.innerHTML='<b>Ánodo ('+par[0]+'):</b> '+par[0]+' → '+par[0]+sup(an.q)+' + '+an.q+' e⁻ (el electrodo se desgasta). <b>Cátodo ('+par[1]+'):</b> '+par[1]+sup(ca.q)+' + '+ca.q+' e⁻ → '+par[1]+' (el electrodo crece). Los electrones van <b>del ánodo al cátodo</b> por el cable y los iones del puente cierran el circuito. Voltaje = E°cátodo − E°ánodo = '+coma(ca.E,2)+' − ('+coma(an.E,2)+') = <b>'+coma(V,2)+' V</b>.'+(cerrado?'':' Con el circuito abierto el voltímetro marca el potencial, pero no hay corriente.');
   }
@@ -192,7 +199,7 @@ SIMX.cambioEstado=function(box){
     if(Q>=QS[4])fb=1;if(Q<=QS[1])fm=0;if(Q>=QS[2])fm=1;
     var bx=W*.04,bw=W*.36,by=H*.08,bh=H*.74;
     ctx.clearRect(0,0,W,H);ctx.fillStyle='#f8fbff';ctx.fillRect(0,0,W,H);
-    ctx.fillStyle='#fff';ctx.fillRect(bx,by,bw,bh);ctx.strokeStyle='#0d2d42';ctx.lineWidth=2.5;ctx.strokeRect(bx,by,bw,bh);
+    if(fm>0&&fm<1||(Q>QS[2]&&Q<QS[4]))R3D.liquido(ctx,bx,by+bh*.5,bw,bh*.5,'#3b82f6',.16);
     var amp=cl((tp+20)/60,0,1.6)*3+1,sp=18+cl(tp+20,0,120)*.8,r=Math.min(bw/16,9);
     P.forEach(function(p,i){
       var tx,ty,modo=p.u<fb?2:p.u<fm?1:0;
@@ -203,15 +210,16 @@ SIMX.cambioEstado=function(box){
         p.x+=p.vx*dt;p.y+=p.vy*dt;if(p.x<bx+r){p.x=bx+r;p.vx=Math.abs(p.vx);}if(p.x>bx+bw-r){p.x=bx+bw-r;p.vx=-Math.abs(p.vx);}if(p.y<y0){p.y=y0;p.vy=Math.abs(p.vy);}if(p.y>by+bh-r){p.y=by+bh-r;p.vy=-Math.abs(p.vy);}}
       if(modo===0&&p.m){p.m=0;}
       bola(ctx,p.x,p.y,r,modo===0?'#7dd3fc':modo===1?'#3b82f6':'#94a3b8');});
-    if(fm>0&&fm<1||(Q>QS[2]&&Q<QS[4])){ctx.fillStyle='rgba(59,130,246,.10)';ctx.fillRect(bx+1,by+bh*.5,bw-2,bh*.5-1);}
-    txt(ctx,fase(Q),bx+bw/2,by+bh+H*.07,'#0d2d42','800 '+Math.max(11,Math.round(W/55))+'px sans-serif','center');
-    txt(ctx,coma(tp,1)+' °C',bx+bw/2,by+bh+H*.14,'#b91c1c','800 '+Math.max(13,Math.round(W/45))+'px sans-serif','center');
+    R3D.vaso(ctx,bx,by,bw,bh);
+    if(auto){var fh=H*.075;for(var f=0;f<3;f++)R3D.llama(ctx,bx+bw*(.12+f*.38),by+bh+fh+6,fh,performance.now()/1000+f);}
+    txt(ctx,fase(Q),bx+bw/2,by+bh+H*.115,'#0d2d42','800 '+Math.max(11,Math.round(W/55))+'px sans-serif','center');
+    txt(ctx,coma(tp,1)+' °C',bx+bw/2,by+bh+H*.17,'#b91c1c','800 '+Math.max(13,Math.round(W/45))+'px sans-serif','center');
     /* curva de calentamiento */
     var gx=W*.52,gw=W*.43,gy=H*.82,gh=H*.68;ctx.fillStyle='#fff';ctx.fillRect(gx,gy-gh,gw,gh);ctx.strokeStyle='#94a3b8';ctx.lineWidth=1.5;ctx.strokeRect(gx,gy-gh,gw,gh);
     function X(q){return gx+gw*q/QS[5];}function Y(t){return gy-gh*(t+30)/160;}
     [-20,0,50,100,120].forEach(function(v){txt(ctx,v+'°',gx-4,Y(v)+4,'#64748b','10px sans-serif','right');ctx.strokeStyle='#e2e8f0';ctx.beginPath();ctx.moveTo(gx,Y(v));ctx.lineTo(gx+gw,Y(v));ctx.stroke();});
     ctx.strokeStyle='#2563eb';ctx.lineWidth=2.5;ctx.beginPath();for(var q=0;q<=QS[5];q+=10){q?ctx.lineTo(X(q),Y(T(q))):ctx.moveTo(X(q),Y(T(q)));}ctx.stroke();
-    circ(ctx,X(Q),Y(tp),7,'#dc2626');
+    bola(ctx,X(Q),Y(tp),7.5,'#dc2626');
     txt(ctx,'Temperatura',gx,gy-gh-6,'#475569','700 11px sans-serif');txt(ctx,'calor agregado a 1 g de agua (J) →',gx+gw,gy+16,'#475569','700 11px sans-serif','right');
     txt(ctx,'fusión',X((QS[1]+QS[2])/2),Y(0)-8,'#0369a1','700 10px sans-serif','center');txt(ctx,'ebullición',X((QS[3]+QS[4])/2),Y(100)-8,'#0369a1','700 10px sans-serif','center');
     msg.innerHTML=(Q>QS[1]&&Q<QS[2])?'<b>Fusión:</b> la temperatura se queda en 0 °C mientras entra calor. Ese calor (334 J por gramo) rompe las atracciones del cristal de hielo; las partículas no se mueven más rápido todavía.':
@@ -250,8 +258,8 @@ SIMX.colisiones=function(box){
           a.vx+=rv*nx;a.vy+=rv*ny;b.vx-=rv*nx;b.vy-=rv*ny;}}
       if(acu>.25){acu=0;hist.push(P.filter(function(p){return p.k==='C';}).length/n*100);if(hist.length>160)hist.shift();}}
     ctx.clearRect(0,0,W,H);ctx.fillStyle='#f8fbff';ctx.fillRect(0,0,W,H);
-    ctx.fillStyle='#fff';ctx.fillRect(0,0,W,Hh);ctx.strokeStyle='#0d2d42';ctx.lineWidth=2;ctx.strokeRect(1,1,W-2,Hh-2);
-    P.forEach(function(p){if(p.k==='C')bola(ctx,p.x,p.y,r*1.25,'#a855f7');else bola(ctx,p.x,p.y,r,p.k==='A'?'#ef4444':'#3b82f6');});
+    ctx.fillStyle='#fff';ctx.fillRect(0,0,W,Hh);
+    P.forEach(function(p){if(p.k==='C')bola(ctx,p.x,p.y,r*1.25,'#a855f7');else bola(ctx,p.x,p.y,r,p.k==='A'?'#ef4444':'#3b82f6');});R3D.marco(ctx,5,5,W-10,Hh-10,5);
     txt(ctx,'rojo = A · azul = B · morado = C (producto)',8,Hh+13,'#0d2d42','700 11px sans-serif');
     var gx=W*.08,gw=W*.55,gy=H-6,g2=gh-30;ctx.strokeStyle='#94a3b8';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(gx,gy-g2);ctx.lineTo(gx,gy);ctx.lineTo(gx+gw,gy);ctx.stroke();
     ctx.strokeStyle='#a855f7';ctx.lineWidth=2.5;ctx.beginPath();hist.forEach(function(h,i){var x=gx+gw*i/160,y=gy-g2*h/100;i?ctx.lineTo(x,y):ctx.moveTo(x,y);});ctx.stroke();
@@ -285,13 +293,14 @@ SIMX.cristal=function(box){
     for(var i=0;i<n;i++)for(var j=0;j<n;j++)for(var k=0;k<n;k++){
       var x=i-c,y=j-c,z=k-c,x1=x*cy+z*sy,z1=-x*sy+z*cy,y1=y*cx-z1*sx,z2=y*sx+z1*cx,f=1/(1-z2*.045),na=(i+j+k)%2===0;
       var vec=(Math.abs(i-mid)+Math.abs(j-mid)+Math.abs(k-mid))<=1;
-      it.push({x:W/2+x1*s*f,y:H/2+y1*s*f,z:z2,f:f,na:na,vec:vec,cen:i===mid&&j===mid&&k===mid});}
+      it.push({i:i,j:j,k:k,x:W/2+x1*s*f,y:H/2+y1*s*f,z:z2,f:f,na:na,vec:vec,cen:i===mid&&j===mid&&k===mid});}
+    if(sep){var ix={};it.forEach(function(p){ix[p.i+','+p.j+','+p.k]=p;});it.slice().forEach(function(p){[[1,0,0],[0,1,0],[0,0,1]].forEach(function(d){var q=ix[(p.i+d[0])+','+(p.j+d[1])+','+(p.k+d[2])];if(q)it.push({u:p,v:q,z:(p.z+q.z)/2-.01,f:(p.f+q.f)/2,vec:p.vec&&q.vec&&(p.cen||q.cen)});});});}
     it.sort(function(a,b){return a.z-b.z;});
-    it.forEach(function(p){var r=s*(sep?(p.na?.17:.27):(p.na?.36:.64))*p.f*(sep?1:.7),dim=vecinos&&!p.vec;
+    it.forEach(function(p){if(p.u){ctx.globalAlpha=vecinos&&!p.vec?.06:.55;R3D.vara(ctx,p.u.x,p.u.y,p.v.x,p.v.y,s*.045*p.f,'#94a3b8');ctx.globalAlpha=1;return;}var r=s*(sep?(p.na?.17:.27):(p.na?.36:.64))*p.f*(sep?1:.7),dim=vecinos&&!p.vec;
       ctx.globalAlpha=dim?.12:1;bola(ctx,p.x,p.y,r,p.na?'#a855f7':'#22c55e');
       if(vecinos&&p.vec){ctx.strokeStyle=p.cen?'#facc15':'#0d2d42';ctx.lineWidth=p.cen?4:2;ctx.beginPath();ctx.arc(p.x,p.y,r+3,0,PI2);ctx.stroke();}ctx.globalAlpha=1;});
-    ctx.fillStyle='#a855f7';ctx.beginPath();ctx.arc(16,H-34,7,0,PI2);ctx.fill();txt(ctx,'Na⁺ (pequeño: 102 pm)',28,H-30,'#0d2d42','700 11px sans-serif');
-    ctx.fillStyle='#22c55e';ctx.beginPath();ctx.arc(16,H-14,9,0,PI2);ctx.fill();txt(ctx,'Cl⁻ (grande: 181 pm)',28,H-10,'#0d2d42','700 11px sans-serif');
+    bola(ctx,16,H-34,7,'#a855f7');txt(ctx,'Na⁺ (pequeño: 102 pm)',28,H-30,'#0d2d42','700 11px sans-serif');
+    bola(ctx,16,H-14,9,'#22c55e');txt(ctx,'Cl⁻ (grande: 181 pm)',28,H-10,'#0d2d42','700 11px sans-serif');
     msg.innerHTML=vecinos?'Cada ion está rodeado por <b>6 iones de carga contraria</b> (número de coordinación 6): ese es el ion central con sus vecinos. Ninguna pareja Na⁺−Cl⁻ es «una molécula»: el cristal entero es una red de atracciones electrostáticas.':
       'Los iones se alternan en las tres direcciones, así las cargas opuestas quedan cerca y las iguales lejos. Por eso el NaCl es <b>duro, frágil</b> y funde a 801 °C. Fórmula: <b>NaCl</b> es solo la proporción 1 : 1. Arrastra para girarlo.';
   }
@@ -302,6 +311,7 @@ function iniciar(){document.querySelectorAll('[data-simx]').forEach(function(b){
   if(!b.getAttribute('data-pantalla'))b.setAttribute('data-pantalla',b.getAttribute('data-titulo')||'la simulación');
   var f=SIMX[b.dataset.simx];if(f)try{f(b);}catch(e){b.innerHTML='<p>No se pudo iniciar la simulación.</p>';if(window.console)console.error(e);}});
   if(window.PANTALLA_MONTAR)window.PANTALLA_MONTAR();}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',iniciar);else iniciar();
+function empezar(){conR3D(iniciar);}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',empezar);else empezar();
 window.SIMX=SIMX;
 })();
