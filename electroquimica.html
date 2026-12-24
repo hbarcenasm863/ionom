@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<script>/* iOS: con «Bloquear todas las cookies» o en modo privado, usar localStorage/sessionStorage lanza un error que detenía el script de la página. Si no funcionan, se reemplazan por un almacén en memoria. */(function(){function M(){var d={};return{getItem:function(k){return Object.prototype.hasOwnProperty.call(d,k)?d[k]:null},setItem:function(k,v){d[k]=String(v)},removeItem:function(k){delete d[k]},clear:function(){d={}},key:function(i){return Object.keys(d)[i]||null},get length(){return Object.keys(d).length}}}['localStorage','sessionStorage'].forEach(function(n){try{var s=window[n];s.setItem('__ionom','1');s.removeItem('__ionom')}catch(e){try{Object.defineProperty(window,n,{value:M(),configurable:true})}catch(e2){}}})})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0d4a73">
+<link rel="icon" type="image/png" href="assets/iononpwa.png">
+<link rel="apple-touch-icon" href="assets/iononpwa.png">
+<title>IonNom — Electroquímica</title>
+<meta name="description" content="Oxidación y reducción, pilas galvánicas, puente salino, potenciales de reducción, electrólisis, ley de Faraday, corrosión y baterías, con simulaciones.">
+<link rel="stylesheet" href="assets/shared-tokens.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,700;0,900;1,700&family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+
+
+
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font-family:var(--sans);min-height:100vh;line-height:1.65}
+.app{max-width:100%;margin:0 auto;padding:0 18px 80px}
+
+/* ── HAMBURGER NAV ── */
+.site-nav{display:flex;align-items:center;justify-content:space-between;background:var(--nav);padding:0 16px;height:48px;position:sticky;top:0;z-index:200;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.nav-brand{color:#fff;font-weight:800;font-size:.95rem;font-style:italic;letter-spacing:-.02em;text-decoration:none;white-space:nowrap;display:flex;align-items:center;gap:8px}
+.nav-brand em{color:var(--gold);font-style:normal}
+.nav-brand img{height:30px;vertical-align:middle}
+.nav-right{display:flex;align-items:center;gap:6px}
+.theme-btn,.ham-btn{background:none;border:1.5px solid rgba(255,255,255,.3);border-radius:8px;padding:5px 9px;color:rgba(255,255,255,.85);cursor:pointer;font-size:1rem;line-height:1;transition:background .15s}
+.theme-btn:hover,.ham-btn:hover{background:rgba(255,255,255,.15)}
+/* Drawer overlay */
+.nav-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:300;animation:fadeOverlay .2s ease}
+.nav-overlay.open{display:block}
+@keyframes fadeOverlay{from{opacity:0}to{opacity:1}}
+/* Drawer panel */
+.nav-drawer{position:fixed;top:0;right:-280px;width:260px;height:100vh;background:var(--nav);z-index:301;transition:right .25s cubic-bezier(.4,0,.2,1);overflow-y:auto;display:flex;flex-direction:column;box-shadow:-4px 0 24px rgba(0,0,0,.4)}
+.nav-drawer.open{right:0}
+.drawer-header{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid rgba(255,255,255,.12)}
+.drawer-brand{color:#fff;font-weight:800;font-size:1rem;font-style:italic}
+.drawer-brand em{color:var(--gold);font-style:normal}
+.drawer-close{background:none;border:none;color:rgba(255,255,255,.7);font-size:1.3rem;cursor:pointer;padding:4px 8px;border-radius:6px;line-height:1}
+.drawer-close:hover{background:rgba(255,255,255,.12);color:#fff}
+.drawer-links{display:flex;flex-direction:column;padding:10px 8px;gap:2px;flex:1}
+.drawer-links a{display:flex;align-items:center;gap:10px;color:rgba(255,255,255,.8);text-decoration:none;font-size:.88rem;font-weight:600;padding:10px 12px;border-radius:10px;transition:background .15s,color .15s}
+.drawer-links a:hover{background:rgba(255,255,255,.1);color:#fff}
+.drawer-links a.active{background:rgba(255,255,255,.18);color:#fff}
+.drawer-links a .dl-icon{font-size:1.05rem;width:22px;text-align:center;flex-shrink:0}
+.drawer-links a .dl-name{flex:1}
+
+.page-hdr{padding:32px 0 24px;border-bottom:2px solid var(--brd);margin-bottom:28px}
+.page-hdr h1{font-family:var(--serif);font-size:1.7rem;font-weight:700;font-style:italic;letter-spacing:-.03em;margin-bottom:6px}
+.page-hdr p{font-size:.88rem;color:var(--tx2)}
+.quick-practice{display:inline-flex;align-items:center;gap:6px;margin:-16px 0 24px;padding:9px 16px;background:var(--an);color:#fff;font-size:.84rem;font-weight:700;border:none;border-radius:var(--rs);box-shadow:var(--sh);cursor:pointer;text-decoration:none}
+.quick-practice:hover{filter:brightness(1.08)}
+.menu-float-btn{position:fixed;bottom:18px;right:18px;z-index:50;width:46px;height:46px;display:flex;align-items:center;justify-content:center;background:var(--nav);color:#fff;border-radius:50%;font-size:1.2rem;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.3);text-decoration:none}
+.menu-float-btn:hover{filter:brightness(1.1)}
+
+.sect{background:var(--surf);border:2px solid var(--brd);border-radius:var(--r);padding:24px 28px;margin-bottom:20px;box-shadow:var(--sh)}
+.sect h2{font-size:1.15rem;font-weight:800;color:var(--tx);margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--brd)}
+.sect h3{font-size:.88rem;font-weight:800;color:var(--dimmer);margin:18px 0 8px;text-transform:uppercase;letter-spacing:.06em}
+.sect p{font-size:.88rem;color:var(--tx2);line-height:1.72;margin-bottom:10px}
+.sect ul,.sect ol{margin-left:20px;margin-bottom:12px}
+.sect li{font-size:.86rem;color:var(--tx2);line-height:1.65;margin-bottom:5px}
+.sect strong{color:var(--tx)}
+.sect code{background:var(--cat-b);padding:2px 6px;border-radius:4px;font-family:var(--mono);font-size:.82rem;color:var(--cat-t)}
+
+.info-box{background:var(--an-b);border-left:4px solid var(--an);border-radius:var(--rs);padding:12px 16px;margin:12px 0;font-size:.84rem;color:var(--an-t)}
+.warn-box{background:var(--warn-b);border-left:4px solid var(--warn);border-radius:var(--rs);padding:12px 16px;margin:12px 0;font-size:.84rem;color:var(--warn-t)}
+.ok-box{background:var(--ok-b);border-left:4px solid var(--ok);border-radius:var(--rs);padding:12px 16px;margin:12px 0;font-size:.84rem;color:var(--ok-t)}
+
+/* BIG FORMULA */
+.big-formula{text-align:center;background:var(--an-b);border:2px solid var(--an);border-radius:var(--r);padding:22px;margin:16px 0}
+.big-formula .lhs{font-family:var(--mono);font-size:2rem;font-weight:800;color:var(--an-t)}
+.big-formula .sub{font-size:.8rem;color:var(--an-t);margin-top:6px}
+.big-formula .lhs{text-wrap:balance}
+@media(max-width:480px){.big-formula{padding:16px 10px}.big-formula .lhs{font-size:1.05rem}}
+
+/* FACTOR CHAIN */
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-family:var(--mono);font-size:.85rem;margin:12px 0;padding:12px 16px;background:var(--surf2);border-radius:var(--rs);border:1.5px solid var(--brd2)}
+.chain-val{font-weight:700;color:var(--cat-t);background:var(--cat-b);padding:4px 9px;border-radius:6px;border:1.5px solid var(--cat)}
+.chain-factor{display:inline-flex;flex-direction:column;align-items:center;gap:1px;border:1.5px solid var(--an);border-radius:6px;padding:4px 10px;background:var(--an-b)}
+.chain-num{color:var(--an-t);font-weight:700;border-bottom:1.5px solid var(--an);padding-bottom:2px;width:100%;text-align:center}
+.chain-den{color:var(--an-t)}
+.chain-arrow{color:var(--dim);font-size:1.1rem}
+.chain-result{font-weight:800;color:var(--ok-t);background:var(--ok-b);padding:4px 9px;border-radius:6px;border:1.5px solid var(--ok)}
+
+/* MM TABLE */
+.tbl{width:100%;border-collapse:collapse;margin-bottom:16px;font-size:.83rem}
+.tbl th,.tbl td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--brd)}
+.tbl th{background:var(--an-b);font-weight:700;color:var(--an-t);font-size:.76rem;letter-spacing:.01em}
+.tbl tr:hover td{background:var(--surf2)}
+.tbl code{background:var(--cat-b);color:var(--cat-t);padding:2px 6px;border-radius:4px;font-family:var(--mono);font-size:.8rem}
+
+/* PROGRESS (mismo patrón visual que funciones.html) */
+.progress-bar{height:6px;background:var(--brd);border-radius:3px;margin-bottom:6px;overflow:hidden}
+.progress-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--an),var(--oh));border-radius:3px;transition:width .3s}
+.progress-label{font-size:.75rem;color:var(--dimmer);text-align:right;margin-bottom:12px}
+
+/* QUIZ */
+.quiz-sect{border-top:3px solid var(--ok)!important}
+.mq-q{font-size:.9rem;font-weight:700;color:var(--tx);margin-bottom:12px;line-height:1.5}
+.mq-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.mq-btn{padding:10px 12px;border:2px solid var(--brd);border-radius:8px;background:var(--surf);color:var(--tx);font-family:var(--mono);font-size:.88rem;cursor:pointer;text-align:center;font-weight:700;transition:border-color .15s,background .15s}
+.mq-btn:hover:not(:disabled){border-color:var(--an);background:var(--an-b)}
+.mq-correct{background:var(--ok-b)!important;border-color:var(--ok)!important;color:var(--ok-t)!important}
+.mq-wrong{background:var(--err-b)!important;border-color:var(--err)!important;color:var(--err-t)!important}
+.mq-fb{font-size:.82rem;min-height:20px;color:var(--tx);margin-top:8px}
+.mq-next{margin-top:10px;padding:8px 16px;background:var(--an);color:#fff;border:none;border-radius:8px;font-weight:700;font-size:.82rem;cursor:pointer;display:none}
+
+footer{text-align:center;padding:24px 0;border-top:1px solid var(--brd);font-size:.77rem;color:var(--dimmer);margin-top:16px}
+footer a{color:var(--an-t);text-decoration:none;font-weight:600}
+.tts-btn{background:none;border:1px solid #d0e6f5;border-radius:20px;padding:3px 10px;font-size:.72rem;color:#3a5568;cursor:pointer;margin-left:8px;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center}
+.tts-btn:hover{background:rgba(0,0,0,.05)}
+
+/* ── Tamaño de letra adaptable ── */
+:root{--base-fs:16px}
+html{font-size:var(--base-fs)}
+.font-ctrl{display:flex;align-items:center;gap:2px;background:rgba(255,255,255,.1);border-radius:8px;padding:2px}
+.font-btn{background:none;border:none;color:rgba(255,255,255,.8);font-size:.8rem;font-weight:800;padding:4px 8px;cursor:pointer;border-radius:6px;line-height:1;transition:background .15s;font-family:var(--sans,'Trebuchet MS',sans-serif)}
+.font-btn:hover{background:rgba(255,255,255,.2);color:#fff}
+</style>
+<link rel="stylesheet" href="assets/ionom.css">
+<link rel="stylesheet" href="assets/sed10.css">
+</head>
+<body>
+<nav class="site-nav">
+  <a href="index.html" class="nav-brand">
+    <img src="assets/iononpwa.png" alt="IonNom">
+    Ion<em>Nom</em>
+  </a>
+  <div class="nav-right">
+    <button class="theme-btn" id="theme-btn" aria-label="Cambiar tema" title="Cambiar tema">🌙</button>
+    <div class="font-ctrl" title="Tamaño de letra">
+    <button class="font-btn" onclick="fontDec()" aria-label="Reducir letra">A−</button>
+    <span class="font-btn" id="font-disp" style="pointer-events:none;opacity:.6;font-size:.72rem">A16</span>
+    <button class="font-btn" onclick="fontInc()" aria-label="Aumentar letra">A+</button>
+  </div>
+    <button class="ham-btn" id="ham-btn" aria-label="Menú" title="Menú">☰</button>
+  </div>
+</nav>
+<!-- Overlay + Drawer -->
+<div class="nav-overlay" id="nav-overlay"></div>
+<div class="nav-drawer" id="nav-drawer">
+  <div class="drawer-header">
+    <span class="drawer-brand">Ion<em>Nom</em></span>
+    <button class="drawer-close" id="drawer-close">✕</button>
+  </div>
+  <nav class="drawer-links">
+    <a href="index.html"><span class="dl-icon">🏠</span><span class="dl-name">Inicio</span></a>
+    <a href="materia.html"><span class="dl-icon">🧱</span><span class="dl-name">La Materia y sus Mezclas</span></a>
+    <a href="atomo.html"><span class="dl-icon">🪐</span><span class="dl-name">Teoría Atómica</span></a>
+    <a href="configuracion.html"><span class="dl-icon">🧬</span><span class="dl-name">Configuración Electrónica</span></a>
+    <a href="enlace.html"><span class="dl-icon">🔗</span><span class="dl-name">Enlace Químico</span></a>
+    <a href="modelos.html"><span class="dl-icon">🔭</span><span class="dl-name">Modelos, Leyes y Datos</span></a>
+    <a href="teoria.html"><span class="dl-icon">📖</span><span class="dl-name">Nomenclatura</span></a>
+    <a href="guia.html"><span class="dl-icon">📘</span><span class="dl-name">Guías descargables</span></a>
+    <a href="reacciones.html"><span class="dl-icon">⚗️</span><span class="dl-name">Tipos de Reacción</span></a>
+    <a href="balanceo.html"><span class="dl-icon">⚖️</span><span class="dl-name">Balanceo</span></a>
+    <a href="ph.html"><span class="dl-icon">🧪</span><span class="dl-name">Ácidos, Bases y pH</span></a>
+    <a href="moles.html"><span class="dl-icon">⚛️</span><span class="dl-name">Mol y Masa Molar</span></a>
+    <a href="gases.html"><span class="dl-icon">🎈</span><span class="dl-name">Leyes de los Gases</span></a>
+    <a href="soluciones.html"><span class="dl-icon">🧂</span><span class="dl-name">Soluciones y Concentración</span></a>
+    <a href="estequiometria.html"><span class="dl-icon">🧮</span><span class="dl-name">Estequiometría</span></a>
+    <a href="industria.html"><span class="dl-icon">🏭</span><span class="dl-name">Química en la Industria</span></a>
+    <a href="balanceo-avanzado.html"><span class="dl-icon">⚡</span><span class="dl-name">Balanceo Avanzado</span></a>
+    <a href="termoquimica.html"><span class="dl-icon">🔥</span><span class="dl-name">Termoquímica</span></a>
+    <a href="velocidad.html"><span class="dl-icon">⏱️</span><span class="dl-name">Velocidad y Equilibrio</span></a>
+    <a href="electroquimica.html" class="active"><span class="dl-icon">🔋</span><span class="dl-name">Electroquímica</span></a>
+    <a href="funciones.html"><span class="dl-icon">🧪</span><span class="dl-name">Funciones</span></a>
+    <a href="juego.html"><span class="dl-icon">🎮</span><span class="dl-name">Juego</span></a>
+    <a href="tabla.html"><span class="dl-icon">📊</span><span class="dl-name">Tabla Periódica</span></a>
+    <a href="nomenClash.html"><span class="dl-icon">⚔️</span><span class="dl-name">NomenClash</span></a>
+    <a href="batalla.html"><span class="dl-icon">⚓</span><span class="dl-name">Batalla periódica</span></a>
+    <a href="simulador.html"><span class="dl-icon">🔬</span><span class="dl-name">Simulador</span></a>
+    <a href="seguridad.html"><span class="dl-icon">🦺</span><span class="dl-name">Seguridad y Medición</span></a>
+    <a href="laboratorio.html"><span class="dl-icon">🥽</span><span class="dl-name">Laboratorio virtual</span></a>
+    <a href="docente.html"><span class="dl-icon">🗂️</span><span class="dl-name">Generador Docente</span></a>
+  </nav>
+</div>
+
+<div class="app">
+  <div class="page-hdr">
+    <h1>🔋 Electroquímica: pilas, electrólisis y corrosión</h1>
+    <p>Una pila convierte una reacción en electricidad; la electrólisis hace lo contrario. Aquí ves viajar los electrones, calculas voltajes y masas depositadas y descubres por qué una reja se oxida más rápido junto al mar. Grados 10 y 11.</p>
+  </div>
+
+  <a href="#practica" class="quick-practice" onclick="document.getElementById('practica').scrollIntoView({behavior:'smooth'});return false;">⬇️ Ir directo a la práctica</a>
+  <div class="sect">
+    <h2>Palabras clave de esta página <button class="tts-btn" onclick="speakText(this)" data-text="Antes de empezar, aprende las palabras clave. Toca cada tarjeta para ver su significado.">🔊 Escuchar</button></h2>
+    <div class="glos">
+      <button type="button"><b>Oxidación</b><span class="hint">Toca para ver</span><span class="def">Pérdida de electrones: sube el estado de oxidación.</span></button>
+      <button type="button"><b>Reducción</b><span class="hint">Toca para ver</span><span class="def">Ganancia de electrones: baja el estado de oxidación.</span></button>
+      <button type="button"><b>Ánodo</b><span class="hint">Toca para ver</span><span class="def">Electrodo donde ocurre la <b>oxidación</b>, en una pila y en una electrólisis.</span></button>
+      <button type="button"><b>Cátodo</b><span class="hint">Toca para ver</span><span class="def">Electrodo donde ocurre la <b>reducción</b>, en una pila y en una electrólisis.</span></button>
+      <button type="button"><b>Pila (celda galvánica)</b><span class="hint">Toca para ver</span><span class="def">Una reacción espontánea produce electricidad.</span></button>
+      <button type="button"><b>Electrólisis</b><span class="hint">Toca para ver</span><span class="def">La electricidad obliga a ocurrir una reacción que no es espontánea.</span></button>
+      <button type="button"><b>Puente salino</b><span class="hint">Toca para ver</span><span class="def">Deja pasar iones para que cada vaso siga siendo neutro.</span></button>
+      <button type="button"><b>Potencial de reducción (E°)</b><span class="hint">Toca para ver</span><span class="def">Qué tanta tendencia tiene una especie a ganar electrones. Se mide en voltios.</span></button>
+    </div>
+  </div>
+
+  <div class="sect">
+    <h2>Quién pierde y quién gana electrones <button class="tts-btn" onclick="speakText(this)" data-text="En una reacción de óxido-reducción, una sustancia pierde electrones y otra los gana al mismo tiempo. La que se oxida es el agente reductor. La que se reduce es el agente oxidante.">🔊 Escuchar</button></h2>
+    <div class="meta">Al terminar podrás separar una reacción en sus dos semirreacciones.</div>
+    <p>Si metes una lámina de zinc en una solución azul de sulfato de cobre, el zinc se cubre de cobre y el azul se aclara: <span class="eq">Zn(s) + Cu²⁺(ac) → Zn²⁺(ac) + Cu(s)</span>.</p>
+    <div style="overflow-x:auto"><table class="tbl">
+      <thead><tr><th>Semirreacción</th><th>¿Qué ocurre?</th><th>¿Quién es?</th></tr></thead>
+      <tbody>
+        <tr><td>Zn → Zn²⁺ + 2 e⁻</td><td><strong>Oxidación:</strong> pierde electrones (0 → +2)</td><td>Zn es el agente <strong>reductor</strong></td></tr>
+        <tr><td>Cu²⁺ + 2 e⁻ → Cu</td><td><strong>Reducción:</strong> gana electrones (+2 → 0)</td><td>Cu²⁺ es el agente <strong>oxidante</strong></td></tr>
+      </tbody>
+    </table></div>
+    <div class="info-box">🧠 Para recordarlo: <strong>Á</strong>nodo con <strong>O</strong>xidación (las dos empiezan por vocal) y <strong>C</strong>átodo con <strong>R</strong>educción (las dos empiezan por consonante).</div>
+    <p>¿Necesitas repasar cómo se balancean? Ve a <a href="balanceo-avanzado.html">balanceo redox</a>.</p>
+  </div>
+
+  <div class="sect">
+    <h2>🔬 Simulación: una pila que produce electricidad <button class="tts-btn" onclick="speakText(this)" data-text="Si separamos las dos semirreacciones en dos vasos, los electrones tienen que viajar por el cable: eso es corriente eléctrica. El puente salino deja pasar iones.">🔊 Escuchar</button></h2>
+    <div class="meta">Al terminar podrás señalar el ánodo, el cátodo, el sentido de los electrones y el de los iones.</div>
+    <p class="sim-pregunta">si quitas el puente salino, ¿seguirá encendido un bombillo conectado al cable?</p>
+    <div data-simx="pila" data-titulo="Pila galvánica"></div>
+    <div class="pasos">
+      <div class="pasos-h">Cómo funciona la pila de Daniell (Zn | Cu)</div>
+      <ol>
+        <li><strong>Ánodo (−).</strong> El zinc se oxida: Zn → Zn²⁺ + 2 e⁻. La lámina se adelgaza.</li>
+        <li><strong>Cable.</strong> Los electrones viajan del zinc al cobre.</li>
+        <li><strong>Cátodo (+).</strong> El Cu²⁺ de la solución recibe los electrones: Cu²⁺ + 2 e⁻ → Cu. La lámina se engrosa.</li>
+        <li><strong>Puente salino.</strong> Los aniones van hacia el ánodo y los cationes hacia el cátodo; sin ellos, la carga se acumularía y la pila se detendría.</li>
+        <li><strong>Notación.</strong> Zn | Zn²⁺ ‖ Cu²⁺ | Cu: ánodo a la izquierda, cátodo a la derecha.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="sect">
+    <h2>Profundización: potenciales de reducción, ¿cuántos voltios? <button class="tts-btn" onclick="speakText(this)" data-text="La tabla ordena las especies por su tendencia a ganar electrones. La de mayor potencial se reduce y la otra se oxida. El voltaje es la resta.">🔊 Escuchar</button></h2>
+    <div class="meta">Al terminar podrás calcular el voltaje de una pila y decidir si una reacción ocurre sola.</div>
+    <div class="big-formula"><div class="lhs">E°celda = E°cátodo − E°ánodo</div><div class="sub">E° &gt; 0: la reacción es espontánea en condiciones estándar (1 mol/L, 25 °C) · Se usan los potenciales de <strong>reducción</strong> tal como están en la tabla</div></div>
+    <div style="overflow-x:auto"><table class="tbl">
+      <thead><tr><th>Semirreacción de reducción</th><th>E° (V), 25 °C</th></tr></thead>
+      <tbody>
+        <tr><td>F₂ + 2 e⁻ → 2 F⁻</td><td>+2,87</td></tr>
+        <tr><td>Cl₂ + 2 e⁻ → 2 Cl⁻</td><td>+1,36</td></tr>
+        <tr><td>Ag⁺ + e⁻ → Ag</td><td>+0,80</td></tr>
+        <tr><td>Cu²⁺ + 2 e⁻ → Cu</td><td>+0,34</td></tr>
+        <tr><td><strong>2 H⁺ + 2 e⁻ → H₂</strong></td><td><strong>0,00</strong> (referencia)</td></tr>
+        <tr><td>Pb²⁺ + 2 e⁻ → Pb</td><td>−0,13</td></tr>
+        <tr><td>Ni²⁺ + 2 e⁻ → Ni</td><td>−0,26</td></tr>
+        <tr><td>Fe²⁺ + 2 e⁻ → Fe</td><td>−0,44</td></tr>
+        <tr><td>Zn²⁺ + 2 e⁻ → Zn</td><td>−0,76</td></tr>
+        <tr><td>Al³⁺ + 3 e⁻ → Al</td><td>−1,66</td></tr>
+        <tr><td>Mg²⁺ + 2 e⁻ → Mg</td><td>−2,37</td></tr>
+        <tr><td>Li⁺ + e⁻ → Li</td><td>−3,04</td></tr>
+      </tbody>
+    </table></div>
+    <div class="calc"><div class="calc-row"><label for="el-a">Metal 1:</label><select id="el-a"></select><label for="el-b">Metal 2:</label><select id="el-b"></select></div><div class="calc-out" id="el-o" aria-live="polite"></div></div>
+    <div class="warn-box">⚠️ <strong>Error común:</strong> multiplicar E° cuando se balancean los electrones. El potencial <strong>no</strong> se multiplica: no depende de la cantidad de sustancia.</div>
+  </div>
+
+  <div class="sect">
+    <h2>🔬 Profundización: electrólisis y ley de Faraday <button class="tts-btn" onclick="speakText(this)" data-text="En la electrólisis una fuente empuja los electrones. En el cátodo se deposita cobre y en el ánodo salen burbujas de cloro. Cuanta más carga pasa, más cobre se deposita.">🔊 Escuchar</button></h2>
+    <div class="meta">Al terminar podrás calcular la masa que se deposita en el cátodo.</div>
+    <p class="sim-pregunta">si duplicas la corriente, ¿cuánto cobre se deposita en el mismo tiempo?</p>
+    <div data-simx="electrolisis" data-titulo="Electrólisis de CuCl₂"></div>
+    <div class="big-formula"><div class="lhs">m = I · t · M ÷ (n · F)</div><div class="sub">I en amperios · t en <strong>segundos</strong> · M en g/mol · n: electrones por ion · F = 96.485 C/mol</div></div>
+    <div class="pasos">
+      <div class="pasos-h">Ejemplo resuelto: ¿cuánta plata se deposita al pasar 2,0 A durante 30 min por una solución de AgNO₃?</div>
+      <ol>
+        <li><strong>Tiempo en segundos.</strong> 30 × 60 = 1800 s.</li>
+        <li><strong>Carga.</strong> Q = I · t = 2,0 × 1800 = 3600 C.</li>
+        <li><strong>Moles de electrones.</strong> 3600 ÷ 96.485 = 0,0373 mol.</li>
+        <li><strong>Moles de plata.</strong> Ag⁺ + e⁻ → Ag: 1 a 1, así que son 0,0373 mol.</li>
+        <li><strong>Masa.</strong> 0,0373 × 107,87 = <strong>4,0 g</strong> de plata.</li>
+      </ol>
+    </div>
+    <div style="overflow-x:auto"><table class="tbl">
+      <thead><tr><th></th><th>Pila</th><th>Electrólisis</th></tr></thead>
+      <tbody>
+        <tr><td>Energía</td><td>química → eléctrica</td><td>eléctrica → química</td></tr>
+        <tr><td>¿Ocurre sola?</td><td>Sí (E° &gt; 0)</td><td>No: necesita una fuente</td></tr>
+        <tr><td>Ánodo</td><td>oxidación, polo <strong>negativo</strong></td><td>oxidación, polo <strong>positivo</strong></td></tr>
+        <tr><td>Cátodo</td><td>reducción, polo <strong>positivo</strong></td><td>reducción, polo <strong>negativo</strong></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="sect">
+    <h2>Corrosión, pilas y baterías <button class="tts-btn" onclick="speakText(this)" data-text="El hierro se oxida cuando hay agua y oxígeno. La sal acelera el proceso. Para protegerlo se pinta, se cubre con zinc o se conecta a un metal que se oxide primero.">🔊 Escuchar</button></h2>
+    <div class="meta">Al terminar podrás explicar cómo se protege el hierro y qué hacer con las pilas gastadas.</div>
+    <div style="overflow-x:auto"><table class="tbl">
+      <thead><tr><th>Situación</th><th>¿Qué pasa?</th></tr></thead>
+      <tbody>
+        <tr><td>Reja en Santa Marta</td><td>El agua con sal del aire conduce mejor los iones: la reja se corroe más rápido que en Bogotá</td></tr>
+        <tr><td>Teja galvanizada</td><td>El hierro va cubierto de zinc. Como el zinc tiene menor E°, se oxida primero y protege al hierro, incluso si la teja se raya</td></tr>
+        <tr><td>Casco de un barco</td><td>Lleva bloques de zinc o de una aleación de aluminio, el «ánodo de sacrificio»: se gastan ellos y no el casco</td></tr>
+        <tr><td>Pila alcalina</td><td>El zinc se oxida y el MnO₂ se reduce; da cerca de 1,5 V. No se debe recargar</td></tr>
+        <tr><td>Batería de carro (plomo-ácido)</td><td>Al recargarla, la electricidad invierte la reacción</td></tr>
+        <tr><td>Batería de ion litio</td><td>Iones Li⁺ van y vienen entre los electrodos; un golpe o una perforación puede provocar un incendio</td></tr>
+      </tbody>
+    </table></div>
+    <div class="ok-box">♻️ <strong>No botes las pilas a la basura:</strong> sus metales pueden contaminar el suelo y el agua. En Colombia se llevan a los puntos de recolección de pilas que hay en supermercados y centros comerciales.</div>
+  </div>
+
+  <div class="sect">
+    <h2>Problemas de electroquímica al azar <button class="tts-btn" onclick="speakText(this)" data-text="Escoge un tipo de problema y resuelve.">🔊 Escuchar</button></h2>
+    <div class="meta">Practica cada tipo hasta que te salgan bien tres seguidos.</div>
+    <div id="pb-el"></div>
+  </div>
+
+  <div class="sect quiz-sect" id="practica">
+    <h2>✅ Practica — Electroquímica <button class="tts-btn" onclick="speakText(this)" data-text="Ocho preguntas al azar del banco del Juego.">🔊 Escuchar</button></h2>
+    <div id="prac-el"></div>
+  </div>
+
+  <footer>
+    <a href="juego.html?g=electroquimica">🎮 Practica en el Juego →</a> &nbsp;|&nbsp; <a href="index.html">IonNom</a> · Química para Colombia<br><br>
+    <p><a href="https://hbarcenasm863.github.io/ionom/index.html" style="color:var(--dim);text-decoration:none;font-weight:600">Ionom</a> © 2026 by <a href="https://hbarcenasm863.github.io/ionom/index.html" style="color:var(--dim);text-decoration:none;font-weight:600">Harvey Barcenas</a> is licensed under <a href="https://creativecommons.org/licenses/by-nc/4.0/" style="color:var(--dim);text-decoration:none">Creative Commons Attribution-NonCommercial 4.0 International</a></p>
+  </footer>
+</div>
+
+<a href="index.html" id="menu-float-btn" class="menu-float-btn" title="Volver al menú principal" aria-label="Volver al menú principal">🏠</a>
+<button id="tts-float-btn" onclick="speakPage()" style="position:fixed;bottom:80px;right:18px;z-index:50;padding:12px 16px;background:#0d4a73;border:none;border-radius:100px;color:#fff;font-size:.82rem;font-weight:700;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.3)">🔊 Leer</button>
+<button id="tts-stop-btn" onclick="stopTTS()" style="display:none;position:fixed;bottom:140px;right:18px;z-index:50;padding:12px 16px;background:#dc2626;border:none;border-radius:100px;color:#fff;font-size:.82rem;font-weight:700;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.3)">⏹ Detener</button>
+<script>
+let _ttsUtt=null;
+function speak(text){
+  if(!window.speechSynthesis) return;
+  window.speechSynthesis.cancel();
+  document.getElementById('tts-stop-btn').style.display='block';
+  _ttsUtt=new SpeechSynthesisUtterance(text);
+  _ttsUtt.lang='es-CO'; _ttsUtt.rate=0.88; _ttsUtt.pitch=1.0;
+  _ttsUtt.onend=()=>{ document.getElementById('tts-stop-btn').style.display='none'; };
+  function pickVoice(){
+    const v=window.speechSynthesis.getVoices();
+    // Prioridad: es-CO > es-US > es-419 > es-ES > es-MX > cualquier es-XX (no pt)
+    const prefs=['es-CO','es-US','es-419','es-ES','es-MX','es-AR','es-CL','es-PE'];
+    for(const lang of prefs){
+      const found=v.find(x=>x.lang.toLowerCase()===lang.toLowerCase());
+      if(found){ _ttsUtt.voice=found; break; }
+    }
+    // Fallback: cualquier voz cuyo lang empiece por 'es' y NO sea portugués
+    if(!_ttsUtt.voice){
+      const fallback=v.find(x=>/^es/i.test(x.lang)&&!/^pt/i.test(x.lang));
+      if(fallback) _ttsUtt.voice=fallback;
+    }
+    window.speechSynthesis.speak(_ttsUtt);
+  }
+  if(window.speechSynthesis.getVoices().length) pickVoice();
+  else window.speechSynthesis.onvoiceschanged=pickVoice;
+}
+function stopTTS(){
+  window.speechSynthesis && window.speechSynthesis.cancel();
+  document.getElementById('tts-stop-btn').style.display='none';
+}
+function speakText(btn){ speak(btn.getAttribute('data-text')); }
+function speakPage(){
+  const btns=[...document.querySelectorAll('[data-text]')];
+  if(!btns.length){ speak(document.body.innerText.slice(0,3000)); return; }
+  const parts=btns.map(b=>b.getAttribute('data-text')).filter(Boolean);
+  speak(parts.join('. '));
+}
+(function(){const saved=localStorage.getItem('ionom-theme');if(saved)document.documentElement.setAttribute('data-theme',saved);})();
+document.getElementById('theme-btn').addEventListener('click',function(){
+  const cur=document.documentElement.getAttribute('data-theme');
+  const next=cur==='dark'?'light':'dark';
+  document.documentElement.setAttribute('data-theme',next);
+  localStorage.setItem('ionom-theme',next);
+var btn=document.getElementById('theme-btn');if(btn)btn.textContent=(document.documentElement.getAttribute('data-theme')==='dark'?'☀️':'🌙');});
+
+// ── Hamburger nav ──
+(function(){
+  var ham=document.getElementById('ham-btn');
+  var drawer=document.getElementById('nav-drawer');
+  var overlay=document.getElementById('nav-overlay');
+  var closeBtn=document.getElementById('drawer-close');
+  function openDrawer(){drawer.classList.add('open');overlay.classList.add('open');document.body.style.overflow='hidden';}
+  function closeDrawer(){drawer.classList.remove('open');overlay.classList.remove('open');document.body.style.overflow='';}
+  if(ham) ham.addEventListener('click',openDrawer);
+  if(closeBtn) closeBtn.addEventListener('click',closeDrawer);
+  if(overlay) overlay.addEventListener('click',closeDrawer);
+  document.querySelectorAll('.drawer-links a').forEach(function(a){a.addEventListener('click',closeDrawer);});
+})();
+</script>
+<script>
+// ── Tamaño de letra persistente ──
+(function(){
+  var STEPS=[13,14,15,16,17,18,20,22];
+  var idx=parseInt(localStorage.getItem('ionom-fsidx')||'3',10);
+  function apply(){
+    document.documentElement.style.fontSize=STEPS[idx]+'px';document.documentElement.style.setProperty('--base-fs',STEPS[idx]+'px');
+    var d=document.getElementById('font-disp');
+    if(d)d.textContent='A'+STEPS[idx];
+  }
+  window.fontInc=function(){if(idx<STEPS.length-1){idx++;localStorage.setItem('ionom-fsidx',idx);apply();}};
+  window.fontDec=function(){if(idx>0){idx--;localStorage.setItem('ionom-fsidx',idx);apply();}};
+  window.addEventListener('DOMContentLoaded',apply);
+})();
+</script>
+<script src="banco.js"></script>
+<script src="assets/saber-icfes.js"></script>
+<script src="assets/sed10.js"></script>
+<script src="assets/r3d.js"></script>
+<script src="assets/simx.js"></script>
+<script>
+(function(){
+'use strict';
+function coma(v,d){return (d==null?String(v):v.toFixed(d)).replace('.',',').replace('-','−');}
+function r2(v,d){var f=Math.pow(10,d);return Math.round(v*f)/f;}
+function al(a){return a[Math.floor(Math.random()*a.length)];}
+function $(i){return document.getElementById(i);}
+if(window.SED10&&typeof BANCO_ELECTRO!=='undefined')SED10.practica('prac-el',BANCO_ELECTRO,8,'Practica: electroquímica','electroquimica');
+
+var M=[['Li',-3.04,1],['Mg',-2.37,2],['Al',-1.66,3],['Zn',-0.76,2],['Fe',-0.44,2],['Ni',-0.26,2],['Pb',-0.13,2],['Cu',0.34,2],['Ag',0.80,1]],C={1:'⁺',2:'²⁺',3:'³⁺'};
+['el-a','el-b'].forEach(function(i,k){$(i).innerHTML=M.map(function(m,j){return '<option value="'+j+'"'+(j===(k?7:3)?' selected':'')+'>'+m[0]+'</option>';}).join('');$(i).addEventListener('change',celda);});
+function celda(){var a=M[+$('el-a').value],b=M[+$('el-b').value],o=$('el-o');if(a===b){o.innerHTML='Escoge dos metales <b>diferentes</b>: con el mismo no hay diferencia de potencial.';return;}
+ var c=a[1]>b[1]?a:b,n=c===a?b:a,E=c[1]-n[1];o.innerHTML='<b>Cátodo (reducción):</b> '+c[0]+C[c[2]]+' + '+(c[2]>1?c[2]+' ':'')+'e⁻ → '+c[0]+', E° = '+coma(c[1],2)+' V (el mayor).<br><b>Ánodo (oxidación):</b> '+n[0]+' → '+n[0]+C[n[2]]+' + '+(n[2]>1?n[2]+' ':'')+'e⁻, con E° de reducción = '+coma(n[1],2)+' V.<br><b>E°celda = '+coma(c[1],2)+' − ('+coma(n[1],2)+') = '+coma(E,2)+' V.</b><br>Notación: '+n[0]+' | '+n[0]+C[n[2]]+' ‖ '+c[0]+C[c[2]]+' | '+c[0]+(n[0]==='Li'?'<br><small>El litio no se usa en agua: reacciona con ella. El valor es teórico.</small>':'');}
+celda();
+if(window.SED10)SED10.problemas('pb-el',{
+ v:{t:'Voltaje',g:function(){var i=Math.floor(Math.random()*6)+1,j=al([6,7,8]);if(i>=j)i=3;var a=M[i],c=M[j],E=c[1]-a[1];return {q:'Calcula el voltaje de la pila <b>'+a[0]+' | '+a[0]+C[a[2]]+' ‖ '+c[0]+C[c[2]]+' | '+c[0]+'</b>. (E° de reducción: '+a[0]+' '+coma(a[1],2)+' V; '+c[0]+' '+coma(c[1],2)+' V)',r:E,u:'V',tol:.005,sol:'E° = cátodo − ánodo = '+coma(c[1],2)+' − ('+coma(a[1],2)+') = <b>'+coma(E,2)+' V</b>.'};}},
+ f:{t:'Masa depositada',g:function(){var s=al([['Cu²⁺','cobre',63.55,2],['Ag⁺','plata',107.87,1],['Ni²⁺','níquel',58.69,2]]),I=al([1,2,3,5]),t=al([10,20,30,60]),m=I*t*60*s[2]/(s[3]*96485);return {q:'Pasan <b>'+I+' A</b> durante <b>'+t+' min</b> por una solución de <b>'+s[0]+'</b>. ¿Cuántos gramos de '+s[1]+' se depositan? (M = '+coma(s[2])+' g/mol; F = 96.485 C/mol)',r:m,u:'g',tol:.02,sol:'Q = '+I+' × '+(t*60)+' s = '+(I*t*60)+' C. m = '+(I*t*60)+' × '+coma(s[2])+' ÷ ('+s[3]+' × 96.485) = <b>'+coma(r2(m,2))+' g</b>.'};}},
+ t:{t:'Tiempo',g:function(){var g=al([1,2,5]),I=al([2,4,5]),t=g*2*96485/(63.55*I)/60;return {q:'¿Cuántos <b>minutos</b> hay que pasar <b>'+I+' A</b> para depositar <b>'+g+' g de cobre</b>? (Cu²⁺; M = 63,55 g/mol)',r:t,u:'min',tol:.02,sol:'t = m·n·F ÷ (M·I) = '+g+' × 2 × 96.485 ÷ (63,55 × '+I+') = '+coma(r2(t*60,0))+' s = <b>'+coma(r2(t,1))+' min</b>.'};}}
+},'Problemas de electroquímica');
+
+})();
+</script>
+<script src="assets/toc.js"></script>
+<script src="assets/ionom-ui.js"></script>
+<script src="assets/fotos-datos.js"></script>
+<script src="assets/fotos.js"></script>
+<script src="assets/pantalla.js"></script>
+<script src="assets/tarjetas.js?v=1"></script>
+</body>
+</html>

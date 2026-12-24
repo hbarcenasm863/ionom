@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<script>/* iOS: con «Bloquear todas las cookies» o en modo privado, usar localStorage/sessionStorage lanza un error que detenía el script de la página. Si no funcionan, se reemplazan por un almacén en memoria. */(function(){function M(){var d={};return{getItem:function(k){return Object.prototype.hasOwnProperty.call(d,k)?d[k]:null},setItem:function(k,v){d[k]=String(v)},removeItem:function(k){delete d[k]},clear:function(){d={}},key:function(i){return Object.keys(d)[i]||null},get length(){return Object.keys(d).length}}}['localStorage','sessionStorage'].forEach(function(n){try{var s=window[n];s.setItem('__ionom','1');s.removeItem('__ionom')}catch(e){try{Object.defineProperty(window,n,{value:M(),configurable:true})}catch(e2){}}})})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0d4a73">
+<link rel="icon" type="image/png" href="assets/iononpwa.png">
+<link rel="apple-touch-icon" href="assets/iononpwa.png">
+<title>IonNom — La materia, las mezclas y sus cambios</title>
+<meta name="description" content="Sustancias puras y mezclas, cambios físicos y químicos, métodos de separación, potabilización del agua y densidad, con simulaciones y práctica.">
+<link rel="stylesheet" href="assets/shared-tokens.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,700;0,900;1,700&family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+
+
+
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font-family:var(--sans);min-height:100vh;line-height:1.65}
+.app{max-width:100%;margin:0 auto;padding:0 18px 80px}
+
+/* ── HAMBURGER NAV ── */
+.site-nav{display:flex;align-items:center;justify-content:space-between;background:var(--nav);padding:0 16px;height:48px;position:sticky;top:0;z-index:200;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.nav-brand{color:#fff;font-weight:800;font-size:.95rem;font-style:italic;letter-spacing:-.02em;text-decoration:none;white-space:nowrap;display:flex;align-items:center;gap:8px}
+.nav-brand em{color:var(--gold);font-style:normal}
+.nav-brand img{height:30px;vertical-align:middle}
+.nav-right{display:flex;align-items:center;gap:6px}
+.theme-btn,.ham-btn{background:none;border:1.5px solid rgba(255,255,255,.3);border-radius:8px;padding:5px 9px;color:rgba(255,255,255,.85);cursor:pointer;font-size:1rem;line-height:1;transition:background .15s}
+.theme-btn:hover,.ham-btn:hover{background:rgba(255,255,255,.15)}
+/* Drawer overlay */
+.nav-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:300;animation:fadeOverlay .2s ease}
+.nav-overlay.open{display:block}
+@keyframes fadeOverlay{from{opacity:0}to{opacity:1}}
+/* Drawer panel */
+.nav-drawer{position:fixed;top:0;right:-280px;width:260px;height:100vh;background:var(--nav);z-index:301;transition:right .25s cubic-bezier(.4,0,.2,1);overflow-y:auto;display:flex;flex-direction:column;box-shadow:-4px 0 24px rgba(0,0,0,.4)}
+.nav-drawer.open{right:0}
+.drawer-header{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid rgba(255,255,255,.12)}
+.drawer-brand{color:#fff;font-weight:800;font-size:1rem;font-style:italic}
+.drawer-brand em{color:var(--gold);font-style:normal}
+.drawer-close{background:none;border:none;color:rgba(255,255,255,.7);font-size:1.3rem;cursor:pointer;padding:4px 8px;border-radius:6px;line-height:1}
+.drawer-close:hover{background:rgba(255,255,255,.12);color:#fff}
+.drawer-links{display:flex;flex-direction:column;padding:10px 8px;gap:2px;flex:1}
+.drawer-links a{display:flex;align-items:center;gap:10px;color:rgba(255,255,255,.8);text-decoration:none;font-size:.88rem;font-weight:600;padding:10px 12px;border-radius:10px;transition:background .15s,color .15s}
+.drawer-links a:hover{background:rgba(255,255,255,.1);color:#fff}
+.drawer-links a.active{background:rgba(255,255,255,.18);color:#fff}
+.drawer-links a .dl-icon{font-size:1.05rem;width:22px;text-align:center;flex-shrink:0}
+.drawer-links a .dl-name{flex:1}
+
+.page-hdr{padding:32px 0 24px;border-bottom:2px solid var(--brd);margin-bottom:28px}
+.page-hdr h1{font-family:var(--serif);font-size:1.7rem;font-weight:700;font-style:italic;letter-spacing:-.03em;margin-bottom:6px}
+.page-hdr p{font-size:.88rem;color:var(--tx2)}
+.quick-practice{display:inline-flex;align-items:center;gap:6px;margin:-16px 0 24px;padding:9px 16px;background:var(--an);color:#fff;font-size:.84rem;font-weight:700;border:none;border-radius:var(--rs);box-shadow:var(--sh);cursor:pointer;text-decoration:none}
+.quick-practice:hover{filter:brightness(1.08)}
+.menu-float-btn{position:fixed;bottom:18px;right:18px;z-index:50;width:46px;height:46px;display:flex;align-items:center;justify-content:center;background:var(--nav);color:#fff;border-radius:50%;font-size:1.2rem;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.3);text-decoration:none}
+.menu-float-btn:hover{filter:brightness(1.1)}
+
+.sect{background:var(--surf);border:2px solid var(--brd);border-radius:var(--r);padding:24px 28px;margin-bottom:20px;box-shadow:var(--sh)}
+.sect h2{font-size:1.15rem;font-weight:800;color:var(--tx);margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--brd)}
+.sect h3{font-size:.88rem;font-weight:800;color:var(--dimmer);margin:18px 0 8px;text-transform:uppercase;letter-spacing:.06em}
+.sect p{font-size:.88rem;color:var(--tx2);line-height:1.72;margin-bottom:10px}
+.sect ul,.sect ol{margin-left:20px;margin-bottom:12px}
+.sect li{font-size:.86rem;color:var(--tx2);line-height:1.65;margin-bottom:5px}
+.sect strong{color:var(--tx)}
+.sect code{background:var(--cat-b);padding:2px 6px;border-radius:4px;font-family:var(--mono);font-size:.82rem;color:var(--cat-t)}
+
+.info-box{background:var(--an-b);border-left:4px solid var(--an);border-radius:var(--rs);padding:12px 16px;margin:12px 0;font-size:.84rem;color:var(--an-t)}
+.warn-box{background:var(--warn-b);border-left:4px solid var(--warn);border-radius:var(--rs);padding:12px 16px;margin:12px 0;font-size:.84rem;color:var(--warn-t)}
+.ok-box{background:var(--ok-b);border-left:4px solid var(--ok);border-radius:var(--rs);padding:12px 16px;margin:12px 0;font-size:.84rem;color:var(--ok-t)}
+
+/* BIG FORMULA */
+.big-formula{text-align:center;background:var(--an-b);border:2px solid var(--an);border-radius:var(--r);padding:22px;margin:16px 0}
+.big-formula .lhs{font-family:var(--mono);font-size:2rem;font-weight:800;color:var(--an-t)}
+.big-formula .sub{font-size:.8rem;color:var(--an-t);margin-top:6px}
+.big-formula .lhs{text-wrap:balance}
+@media(max-width:480px){.big-formula{padding:16px 10px}.big-formula .lhs{font-size:1.05rem}}
+
+/* FACTOR CHAIN */
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-family:var(--mono);font-size:.85rem;margin:12px 0;padding:12px 16px;background:var(--surf2);border-radius:var(--rs);border:1.5px solid var(--brd2)}
+.chain-val{font-weight:700;color:var(--cat-t);background:var(--cat-b);padding:4px 9px;border-radius:6px;border:1.5px solid var(--cat)}
+.chain-factor{display:inline-flex;flex-direction:column;align-items:center;gap:1px;border:1.5px solid var(--an);border-radius:6px;padding:4px 10px;background:var(--an-b)}
+.chain-num{color:var(--an-t);font-weight:700;border-bottom:1.5px solid var(--an);padding-bottom:2px;width:100%;text-align:center}
+.chain-den{color:var(--an-t)}
+.chain-arrow{color:var(--dim);font-size:1.1rem}
+.chain-result{font-weight:800;color:var(--ok-t);background:var(--ok-b);padding:4px 9px;border-radius:6px;border:1.5px solid var(--ok)}
+
+/* MM TABLE */
+.tbl{width:100%;border-collapse:collapse;margin-bottom:16px;font-size:.83rem}
+.tbl th,.tbl td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--brd)}
+.tbl th{background:var(--an-b);font-weight:700;color:var(--an-t);font-size:.76rem;letter-spacing:.01em}
+.tbl tr:hover td{background:var(--surf2)}
+.tbl code{background:var(--cat-b);color:var(--cat-t);padding:2px 6px;border-radius:4px;font-family:var(--mono);font-size:.8rem}
+
+/* PROGRESS (mismo patrón visual que funciones.html) */
+.progress-bar{height:6px;background:var(--brd);border-radius:3px;margin-bottom:6px;overflow:hidden}
+.progress-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--an),var(--oh));border-radius:3px;transition:width .3s}
+.progress-label{font-size:.75rem;color:var(--dimmer);text-align:right;margin-bottom:12px}
+
+/* QUIZ */
+.quiz-sect{border-top:3px solid var(--ok)!important}
+.mq-q{font-size:.9rem;font-weight:700;color:var(--tx);margin-bottom:12px;line-height:1.5}
+.mq-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.mq-btn{padding:10px 12px;border:2px solid var(--brd);border-radius:8px;background:var(--surf);color:var(--tx);font-family:var(--mono);font-size:.88rem;cursor:pointer;text-align:center;font-weight:700;transition:border-color .15s,background .15s}
+.mq-btn:hover:not(:disabled){border-color:var(--an);background:var(--an-b)}
+.mq-correct{background:var(--ok-b)!important;border-color:var(--ok)!important;color:var(--ok-t)!important}
+.mq-wrong{background:var(--err-b)!important;border-color:var(--err)!important;color:var(--err-t)!important}
+.mq-fb{font-size:.82rem;min-height:20px;color:var(--tx);margin-top:8px}
+.mq-next{margin-top:10px;padding:8px 16px;background:var(--an);color:#fff;border:none;border-radius:8px;font-weight:700;font-size:.82rem;cursor:pointer;display:none}
+
+footer{text-align:center;padding:24px 0;border-top:1px solid var(--brd);font-size:.77rem;color:var(--dimmer);margin-top:16px}
+footer a{color:var(--an-t);text-decoration:none;font-weight:600}
+.tts-btn{background:none;border:1px solid #d0e6f5;border-radius:20px;padding:3px 10px;font-size:.72rem;color:#3a5568;cursor:pointer;margin-left:8px;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center}
+.tts-btn:hover{background:rgba(0,0,0,.05)}
+
+/* ── Tamaño de letra adaptable ── */
+:root{--base-fs:16px}
+html{font-size:var(--base-fs)}
+.font-ctrl{display:flex;align-items:center;gap:2px;background:rgba(255,255,255,.1);border-radius:8px;padding:2px}
+.font-btn{background:none;border:none;color:rgba(255,255,255,.8);font-size:.8rem;font-weight:800;padding:4px 8px;cursor:pointer;border-radius:6px;line-height:1;transition:background .15s;font-family:var(--sans,'Trebuchet MS',sans-serif)}
+.font-btn:hover{background:rgba(255,255,255,.2);color:#fff}
+</style>
+<link rel="stylesheet" href="assets/ionom.css">
+<link rel="stylesheet" href="assets/sed10.css">
+</head>
+<body>
+<nav class="site-nav">
+  <a href="index.html" class="nav-brand">
+    <img src="assets/iononpwa.png" alt="IonNom">
+    Ion<em>Nom</em>
+  </a>
+  <div class="nav-right">
+    <button class="theme-btn" id="theme-btn" aria-label="Cambiar tema" title="Cambiar tema">🌙</button>
+    <div class="font-ctrl" title="Tamaño de letra">
+    <button class="font-btn" onclick="fontDec()" aria-label="Reducir letra">A−</button>
+    <span class="font-btn" id="font-disp" style="pointer-events:none;opacity:.6;font-size:.72rem">A16</span>
+    <button class="font-btn" onclick="fontInc()" aria-label="Aumentar letra">A+</button>
+  </div>
+    <button class="ham-btn" id="ham-btn" aria-label="Menú" title="Menú">☰</button>
+  </div>
+</nav>
+<!-- Overlay + Drawer -->
+<div class="nav-overlay" id="nav-overlay"></div>
+<div class="nav-drawer" id="nav-drawer">
+  <div class="drawer-header">
+    <span class="drawer-brand">Ion<em>Nom</em></span>
+    <button class="drawer-close" id="drawer-close">✕</button>
+  </div>
+  <nav class="drawer-links">
+    <a href="index.html"><span class="dl-icon">🏠</span><span class="dl-name">Inicio</span></a>
+    <a href="materia.html" class="active"><span class="dl-icon">🧱</span><span class="dl-name">La Materia y sus Mezclas</span></a>
+    <a href="atomo.html"><span class="dl-icon">🪐</span><span class="dl-name">Teoría Atómica</span></a>
+    <a href="configuracion.html"><span class="dl-icon">🧬</span><span class="dl-name">Configuración Electrónica</span></a>
+    <a href="enlace.html"><span class="dl-icon">🔗</span><span class="dl-name">Enlace Químico</span></a>
+    <a href="modelos.html"><span class="dl-icon">🔭</span><span class="dl-name">Modelos, Leyes y Datos</span></a>
+    <a href="teoria.html"><span class="dl-icon">📖</span><span class="dl-name">Nomenclatura</span></a>
+    <a href="guia.html"><span class="dl-icon">📘</span><span class="dl-name">Guías descargables</span></a>
+    <a href="reacciones.html"><span class="dl-icon">⚗️</span><span class="dl-name">Tipos de Reacción</span></a>
+    <a href="balanceo.html"><span class="dl-icon">⚖️</span><span class="dl-name">Balanceo</span></a>
+    <a href="ph.html"><span class="dl-icon">🧪</span><span class="dl-name">Ácidos, Bases y pH</span></a>
+    <a href="moles.html"><span class="dl-icon">⚛️</span><span class="dl-name">Mol y Masa Molar</span></a>
+    <a href="gases.html"><span class="dl-icon">🎈</span><span class="dl-name">Leyes de los Gases</span></a>
+    <a href="soluciones.html"><span class="dl-icon">🧂</span><span class="dl-name">Soluciones y Concentración</span></a>
+    <a href="estequiometria.html"><span class="dl-icon">🧮</span><span class="dl-name">Estequiometría</span></a>
+    <a href="industria.html"><span class="dl-icon">🏭</span><span class="dl-name">Química en la Industria</span></a>
+    <a href="balanceo-avanzado.html"><span class="dl-icon">⚡</span><span class="dl-name">Balanceo Avanzado</span></a>
+    <a href="termoquimica.html"><span class="dl-icon">🔥</span><span class="dl-name">Termoquímica</span></a>
+    <a href="velocidad.html"><span class="dl-icon">⏱️</span><span class="dl-name">Velocidad y Equilibrio</span></a>
+    <a href="electroquimica.html"><span class="dl-icon">🔋</span><span class="dl-name">Electroquímica</span></a>
+    <a href="funciones.html"><span class="dl-icon">🧪</span><span class="dl-name">Funciones</span></a>
+    <a href="juego.html"><span class="dl-icon">🎮</span><span class="dl-name">Juego</span></a>
+    <a href="tabla.html"><span class="dl-icon">📊</span><span class="dl-name">Tabla Periódica</span></a>
+    <a href="nomenClash.html"><span class="dl-icon">⚔️</span><span class="dl-name">NomenClash</span></a>
+    <a href="batalla.html"><span class="dl-icon">⚓</span><span class="dl-name">Batalla periódica</span></a>
+    <a href="simulador.html"><span class="dl-icon">🔬</span><span class="dl-name">Simulador</span></a>
+    <a href="seguridad.html"><span class="dl-icon">🦺</span><span class="dl-name">Seguridad y Medición</span></a>
+    <a href="laboratorio.html"><span class="dl-icon">🥽</span><span class="dl-name">Laboratorio virtual</span></a>
+    <a href="docente.html"><span class="dl-icon">🗂️</span><span class="dl-name">Generador Docente</span></a>
+  </nav>
+</div>
+
+<div class="app">
+  <div class="page-hdr">
+    <h1>🧱 La materia, las mezclas y sus cambios</h1>
+    <p>Antes de nombrar compuestos hay que saber qué es un compuesto. Aquí repasas sustancias puras y mezclas, cambios físicos y químicos, separación de mezclas y densidad: temas de 6.° a 8.° que vuelven a aparecer en Saber 11.</p>
+  </div>
+
+  <a href="#practica" class="quick-practice" onclick="document.getElementById('practica').scrollIntoView({behavior:'smooth'});return false;">⬇️ Ir directo a la práctica</a>
+  <div class="sect">
+    <h2>Palabras clave de esta página <button class="tts-btn" onclick="speakText(this)" data-text="Antes de empezar, aprende las palabras clave. Toca cada tarjeta para ver su significado.">🔊 Escuchar</button></h2>
+    <div class="glos">
+      <button type="button"><b>Sustancia pura</b><span class="hint">Toca para ver</span><span class="def">Tiene composición fija: un elemento (Fe) o un compuesto (H₂O).</span></button>
+      <button type="button"><b>Mezcla</b><span class="hint">Toca para ver</span><span class="def">Dos o más sustancias juntas que conservan su identidad. La proporción puede variar.</span></button>
+      <button type="button"><b>Homogénea</b><span class="hint">Toca para ver</span><span class="def">Se ve igual en todas partes: una sola fase. También se llama solución.</span></button>
+      <button type="button"><b>Heterogénea</b><span class="hint">Toca para ver</span><span class="def">Se distinguen partes o fases, a simple vista o con microscopio.</span></button>
+      <button type="button"><b>Cambio físico</b><span class="hint">Toca para ver</span><span class="def">Cambia la forma o el estado, pero las sustancias siguen siendo las mismas.</span></button>
+      <button type="button"><b>Cambio químico</b><span class="hint">Toca para ver</span><span class="def">Se forman sustancias nuevas: unos enlaces se rompen y otros se forman.</span></button>
+      <button type="button"><b>Densidad</b><span class="hint">Toca para ver</span><span class="def">Masa de cada unidad de volumen: ρ = m ÷ V. Sirve para identificar sustancias.</span></button>
+      <button type="button"><b>Propiedad intensiva</b><span class="hint">Toca para ver</span><span class="def">No depende de la cantidad: densidad, punto de ebullición, color.</span></button>
+    </div>
+  </div>
+
+  <div class="sect">
+    <h2>¿Sustancia pura o mezcla? <button class="tts-btn" onclick="speakText(this)" data-text="Una sustancia pura tiene composición fija. Una mezcla se puede preparar en muchas proporciones. Si se ve igual en todas partes es homogénea.">🔊 Escuchar</button></h2>
+    <div class="meta">Al terminar podrás clasificar los materiales de tu casa.</div>
+    <div style="overflow-x:auto"><table class="tbl">
+      <thead><tr><th>Clase</th><th>¿Cómo reconocerla?</th><th>Ejemplos</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Elemento</strong></td><td>Un solo tipo de átomo (igual número de protones)</td><td>cobre de un cable, helio, azufre</td></tr>
+        <tr><td><strong>Compuesto</strong></td><td>Dos o más elementos unidos en proporción fija; tiene fórmula</td><td>agua (H₂O), sal (NaCl), azúcar (C₁₂H₂₂O₁₁)</td></tr>
+        <tr><td><strong>Mezcla homogénea</strong></td><td>Una sola fase</td><td>aire limpio, aguardiente, oro de 18 quilates, agua de la llave</td></tr>
+        <tr><td><strong>Mezcla heterogénea</strong></td><td>Dos o más fases</td><td>agua con arena, granito, sancocho</td></tr>
+      </tbody>
+    </table></div>
+    <div class="warn-box">⚠️ <strong>Cuidado con la palabra «puro»:</strong> en la etiqueta, «jugo 100 % puro» quiere decir sin aditivos. En química, el jugo es una mezcla de agua, azúcares, ácidos y vitaminas. La leche y la sangre parecen iguales por todas partes, pero al microscopio son <strong>heterogéneas</strong>: la leche es un coloide y la sangre, una suspensión de células en el plasma.</div>
+    <div id="cl-mat"></div>
+  </div>
+
+  <div class="sect">
+    <h2>🔬 Simulación: del sólido al gas sin cambiar de sustancia <button class="tts-btn" onclick="speakText(this)" data-text="Al calentar hielo se vuelve agua y luego vapor. Las moléculas se separan, pero siguen siendo moléculas de agua. Fíjate en que durante la fusión y la ebullición la temperatura no sube.">🔊 Escuchar</button></h2>
+    <div class="meta">Al terminar podrás explicar con partículas por qué un cambio de estado es un cambio físico.</div>
+    <p class="sim-pregunta">cuando el agua hierve, ¿de qué son las burbujas: de aire, de hidrógeno y oxígeno, o de vapor de agua?</p>
+    <div data-simx="cambioEstado" data-titulo="Cambios de estado"></div>
+  </div>
+
+  <div class="sect">
+    <h2>¿Cambio físico o cambio químico? <button class="tts-btn" onclick="speakText(this)" data-text="En un cambio físico las sustancias son las mismas al final. En un cambio químico aparecen sustancias nuevas. Un gas, un precipitado, un cambio de color o de temperatura son pistas, pero no pruebas.">🔊 Escuchar</button></h2>
+    <div class="meta">Al terminar podrás decidir usando evidencias, no solo la apariencia.</div>
+    <div style="overflow-x:auto"><table class="tbl">
+      <thead><tr><th>Pista</th><th>¿Prueba que hubo cambio químico?</th></tr></thead>
+      <tbody>
+        <tr><td>Aparecen burbujas</td><td>No siempre: al hervir agua también hay burbujas (de vapor)</td></tr>
+        <tr><td>Cambia el color</td><td>No siempre: al diluir un refresco el color se aclara</td></tr>
+        <tr><td>Se calienta o se enfría</td><td>No siempre: un hielo que se derrite absorbe calor</td></tr>
+        <tr><td>Se forma un sólido</td><td>No siempre: el azúcar cristaliza al evaporar el agua</td></tr>
+        <tr><td><strong>Hay una sustancia nueva con otras propiedades</strong></td><td><strong>Sí.</strong> Es el criterio que decide</td></tr>
+      </tbody>
+    </table></div>
+    <div class="warn-box">⚠️ <strong>Error común:</strong> «el químico es irreversible y el físico es reversible». Una batería de celular se recarga (químico y reversible); un vidrio roto no vuelve a su forma (físico).</div>
+    <div id="cl-cam"></div>
+  </div>
+
+  <div class="sect">
+    <h2>Separar mezclas: cada método usa una propiedad <button class="tts-btn" onclick="speakText(this)" data-text="Cada método de separación aprovecha una diferencia entre las sustancias: el tamaño, la densidad, el punto de ebullición, la solubilidad o el magnetismo.">🔊 Escuchar</button></h2>
+    <div class="meta">Al terminar podrás escoger el método según la propiedad que diferencia a los componentes.</div>
+    <div style="overflow-x:auto"><table class="tbl">
+      <thead><tr><th>Método</th><th>Propiedad que aprovecha</th><th>Ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td>Filtración</td><td>Tamaño de las partículas</td><td>Colar el café</td></tr>
+        <tr><td>Decantación</td><td>Densidad (y que no se mezclen)</td><td>Agua y aceite</td></tr>
+        <tr><td>Evaporación</td><td>El soluto no se evapora</td><td>Sal marina en Manaure, La Guajira</td></tr>
+        <tr><td>Destilación simple</td><td>Punto de ebullición muy diferente</td><td>Obtener agua a partir de agua salada</td></tr>
+        <tr><td>Destilación fraccionada</td><td>Puntos de ebullición cercanos</td><td>Refinar petróleo en Barrancabermeja</td></tr>
+        <tr><td>Imantación</td><td>Magnetismo</td><td>Sacar hierro de la chatarra</td></tr>
+        <tr><td>Cristalización</td><td>Solubilidad que cambia con la temperatura</td><td>Purificar KNO₃</td></tr>
+        <tr><td>Cromatografía</td><td>Afinidad por el papel y por el solvente</td><td>Separar los colores de un marcador</td></tr>
+        <tr><td>Tamizado</td><td>Tamaño de los granos</td><td>Separar arena y gravilla</td></tr>
+      </tbody>
+    </table></div>
+    <div class="pasos">
+      <div class="pasos-h">Ejemplo resuelto: ¿cómo separar limaduras de hierro, arena y sal?</div>
+      <ol>
+        <li><strong>Hierro:</strong> pasa un imán. Solo el hierro es atraído.</li>
+        <li><strong>Agrega agua</strong> a la arena con sal y agita: la sal se disuelve y la arena no.</li>
+        <li><strong>Filtra:</strong> la arena se queda en el papel.</li>
+        <li><strong>Evapora</strong> el agua del líquido filtrado: queda la sal.</li>
+        <li><strong>Comprueba:</strong> suma las masas secas; deben dar cerca de la masa inicial.</li>
+      </ol>
+    </div>
+    <div class="info-box">🧠 Separar una mezcla es un proceso <strong>físico</strong>. Para separar los elementos de un <em>compuesto</em> (H₂O en H₂ y O₂) se necesita un cambio <strong>químico</strong>, como la <a href="electroquimica.html">electrólisis</a>.</div>
+  </div>
+
+  <div class="sect">
+    <h2>Potabilizar el agua: varios métodos en fila <button class="tts-btn" onclick="speakText(this)" data-text="Una planta de tratamiento combina métodos físicos y químicos: coagulación, sedimentación, filtración y desinfección con cloro.">🔊 Escuchar</button></h2>
+    <div class="meta">Al terminar podrás decir qué quita cada etapa.</div>
+    <div style="overflow-x:auto"><table class="tbl">
+      <thead><tr><th>Etapa</th><th>¿Qué ocurre?</th><th>Tipo</th></tr></thead>
+      <tbody>
+        <tr><td>1. Coagulación y floculación</td><td>El sulfato de aluminio reacciona con el agua y junta las partículas finas en grumos</td><td>químico y físico</td></tr>
+        <tr><td>2. Sedimentación</td><td>Los grumos, más densos, bajan al fondo</td><td>físico</td></tr>
+        <tr><td>3. Filtración</td><td>Arena, grava y antracita retienen lo que queda</td><td>físico</td></tr>
+        <tr><td>4. Desinfección</td><td>El cloro elimina microorganismos (0,3 a 2,0 mg/L de cloro libre en Colombia)</td><td>químico</td></tr>
+      </tbody>
+    </table></div>
+    <div class="warn-box">⚠️ Agua <strong>transparente</strong> no es lo mismo que agua <strong>potable</strong>: los microorganismos y las sales disueltas no se ven y pasan por un filtro de tela.</div>
+  </div>
+
+  <div class="sect">
+    <h2>Densidad: la cédula de una sustancia <button class="tts-btn" onclick="speakText(this)" data-text="La densidad es la masa dividida entre el volumen. No depende del tamaño de la muestra. Un cuerpo flota si es menos denso que el líquido.">🔊 Escuchar</button></h2>
+    <div class="meta">Al terminar podrás identificar un material midiendo masa y volumen.</div>
+    <div class="big-formula"><div class="lhs">ρ = m ÷ V</div><div class="sub">1 g/mL = 1 g/cm³</div></div>
+    <div style="overflow-x:auto"><table class="tbl">
+      <thead><tr><th>Material</th><th>ρ (g/cm³) a 20 °C</th><th>Material</th><th>ρ (g/cm³) a 20 °C</th></tr></thead>
+      <tbody>
+        <tr><td>Etanol</td><td>0,79</td><td>Aluminio</td><td>2,70</td></tr>
+        <tr><td>Hielo (0 °C)</td><td>0,92</td><td>Hierro</td><td>7,87</td></tr>
+        <tr><td>Agua</td><td>1,00</td><td>Cobre</td><td>8,96</td></tr>
+        <tr><td>Glicerina</td><td>1,26</td><td>Plomo</td><td>11,3</td></tr>
+      </tbody>
+    </table></div>
+    <p style="font-size:.8rem">Valores aproximados de tablas de química general.</p>
+    <div class="pasos">
+      <div class="pasos-h">Ejemplo resuelto: un trozo de metal de 54,0 g hace subir el agua de la probeta de 50,0 mL a 70,0 mL. ¿Qué metal puede ser?</div>
+      <ol>
+        <li><strong>Volumen.</strong> 70,0 − 50,0 = 20,0 mL = 20,0 cm³.</li>
+        <li><strong>Densidad.</strong> ρ = 54,0 ÷ 20,0 = <strong>2,70 g/cm³</strong>.</li>
+        <li><strong>Compara con la tabla.</strong> Coincide con el aluminio.</li>
+      </ol>
+    </div>
+    <div id="pb-ma"></div>
+  </div>
+
+  <div class="sect quiz-sect" id="practica">
+    <h2>✅ Practica — La materia y las mezclas <button class="tts-btn" onclick="speakText(this)" data-text="Ocho preguntas al azar del banco del Juego.">🔊 Escuchar</button></h2>
+    <div id="prac-ma"></div>
+  </div>
+
+  <footer>
+    <a href="juego.html?g=materia">🎮 Practica en el Juego →</a> &nbsp;|&nbsp; <a href="index.html">IonNom</a> · Química para Colombia<br><br>
+    <p><a href="https://hbarcenasm863.github.io/ionom/index.html" style="color:var(--dim);text-decoration:none;font-weight:600">Ionom</a> © 2026 by <a href="https://hbarcenasm863.github.io/ionom/index.html" style="color:var(--dim);text-decoration:none;font-weight:600">Harvey Barcenas</a> is licensed under <a href="https://creativecommons.org/licenses/by-nc/4.0/" style="color:var(--dim);text-decoration:none">Creative Commons Attribution-NonCommercial 4.0 International</a></p>
+  </footer>
+</div>
+
+<a href="index.html" id="menu-float-btn" class="menu-float-btn" title="Volver al menú principal" aria-label="Volver al menú principal">🏠</a>
+<button id="tts-float-btn" onclick="speakPage()" style="position:fixed;bottom:80px;right:18px;z-index:50;padding:12px 16px;background:#0d4a73;border:none;border-radius:100px;color:#fff;font-size:.82rem;font-weight:700;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.3)">🔊 Leer</button>
+<button id="tts-stop-btn" onclick="stopTTS()" style="display:none;position:fixed;bottom:140px;right:18px;z-index:50;padding:12px 16px;background:#dc2626;border:none;border-radius:100px;color:#fff;font-size:.82rem;font-weight:700;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.3)">⏹ Detener</button>
+<script>
+let _ttsUtt=null;
+function speak(text){
+  if(!window.speechSynthesis) return;
+  window.speechSynthesis.cancel();
+  document.getElementById('tts-stop-btn').style.display='block';
+  _ttsUtt=new SpeechSynthesisUtterance(text);
+  _ttsUtt.lang='es-CO'; _ttsUtt.rate=0.88; _ttsUtt.pitch=1.0;
+  _ttsUtt.onend=()=>{ document.getElementById('tts-stop-btn').style.display='none'; };
+  function pickVoice(){
+    const v=window.speechSynthesis.getVoices();
+    // Prioridad: es-CO > es-US > es-419 > es-ES > es-MX > cualquier es-XX (no pt)
+    const prefs=['es-CO','es-US','es-419','es-ES','es-MX','es-AR','es-CL','es-PE'];
+    for(const lang of prefs){
+      const found=v.find(x=>x.lang.toLowerCase()===lang.toLowerCase());
+      if(found){ _ttsUtt.voice=found; break; }
+    }
+    // Fallback: cualquier voz cuyo lang empiece por 'es' y NO sea portugués
+    if(!_ttsUtt.voice){
+      const fallback=v.find(x=>/^es/i.test(x.lang)&&!/^pt/i.test(x.lang));
+      if(fallback) _ttsUtt.voice=fallback;
+    }
+    window.speechSynthesis.speak(_ttsUtt);
+  }
+  if(window.speechSynthesis.getVoices().length) pickVoice();
+  else window.speechSynthesis.onvoiceschanged=pickVoice;
+}
+function stopTTS(){
+  window.speechSynthesis && window.speechSynthesis.cancel();
+  document.getElementById('tts-stop-btn').style.display='none';
+}
+function speakText(btn){ speak(btn.getAttribute('data-text')); }
+function speakPage(){
+  const btns=[...document.querySelectorAll('[data-text]')];
+  if(!btns.length){ speak(document.body.innerText.slice(0,3000)); return; }
+  const parts=btns.map(b=>b.getAttribute('data-text')).filter(Boolean);
+  speak(parts.join('. '));
+}
+(function(){const saved=localStorage.getItem('ionom-theme');if(saved)document.documentElement.setAttribute('data-theme',saved);})();
+document.getElementById('theme-btn').addEventListener('click',function(){
+  const cur=document.documentElement.getAttribute('data-theme');
+  const next=cur==='dark'?'light':'dark';
+  document.documentElement.setAttribute('data-theme',next);
+  localStorage.setItem('ionom-theme',next);
+var btn=document.getElementById('theme-btn');if(btn)btn.textContent=(document.documentElement.getAttribute('data-theme')==='dark'?'☀️':'🌙');});
+
+// ── Hamburger nav ──
+(function(){
+  var ham=document.getElementById('ham-btn');
+  var drawer=document.getElementById('nav-drawer');
+  var overlay=document.getElementById('nav-overlay');
+  var closeBtn=document.getElementById('drawer-close');
+  function openDrawer(){drawer.classList.add('open');overlay.classList.add('open');document.body.style.overflow='hidden';}
+  function closeDrawer(){drawer.classList.remove('open');overlay.classList.remove('open');document.body.style.overflow='';}
+  if(ham) ham.addEventListener('click',openDrawer);
+  if(closeBtn) closeBtn.addEventListener('click',closeDrawer);
+  if(overlay) overlay.addEventListener('click',closeDrawer);
+  document.querySelectorAll('.drawer-links a').forEach(function(a){a.addEventListener('click',closeDrawer);});
+})();
+</script>
+<script>
+// ── Tamaño de letra persistente ──
+(function(){
+  var STEPS=[13,14,15,16,17,18,20,22];
+  var idx=parseInt(localStorage.getItem('ionom-fsidx')||'3',10);
+  function apply(){
+    document.documentElement.style.fontSize=STEPS[idx]+'px';document.documentElement.style.setProperty('--base-fs',STEPS[idx]+'px');
+    var d=document.getElementById('font-disp');
+    if(d)d.textContent='A'+STEPS[idx];
+  }
+  window.fontInc=function(){if(idx<STEPS.length-1){idx++;localStorage.setItem('ionom-fsidx',idx);apply();}};
+  window.fontDec=function(){if(idx>0){idx--;localStorage.setItem('ionom-fsidx',idx);apply();}};
+  window.addEventListener('DOMContentLoaded',apply);
+})();
+</script>
+<script src="banco.js"></script>
+<script src="assets/saber-icfes.js"></script>
+<script src="assets/sed10.js"></script>
+<script src="assets/r3d.js"></script>
+<script src="assets/simx.js"></script>
+<script>
+(function(){
+'use strict';
+function coma(v,d){return (d==null?String(v):v.toFixed(d)).replace('.',',').replace('-','−');}
+function r2(v,d){var f=Math.pow(10,d);return Math.round(v*f)/f;}
+function al(a){return a[Math.floor(Math.random()*a.length)];}
+function $(i){return document.getElementById(i);}
+if(window.SED10&&typeof BANCO_MATERIA!=='undefined')SED10.practica('prac-ma',BANCO_MATERIA,8,'Practica: la materia y las mezclas','materia');
+
+if(window.SED10){
+var A=['elemento','compuesto','mezcla homogénea','mezcla heterogénea'];
+SED10.clasificador('cl-mat',[
+ {t:'<b>Bicarbonato de sodio</b> (NaHCO₃)',ok:'compuesto',fb:'Tiene fórmula: cuatro elementos en proporción fija.',pista:'¿Tiene una fórmula con varios elementos?'},
+ {t:'<b>Vinagre</b> transparente',ok:'mezcla homogénea',fb:'Ácido acético y agua: una sola fase, y la proporción puede variar.',pista:'Se ve igual en todas partes, pero tiene más de una sustancia.'},
+ {t:'<b>Papel aluminio</b>',ok:'elemento',fb:'Es casi todo átomos de aluminio (cerca del 99 %).',pista:'¿Cuántos tipos de átomo tiene?'},
+ {t:'<b>Ensalada de frutas</b>',ok:'mezcla heterogénea',fb:'Se distinguen sus partes a simple vista.',pista:'¿Ves partes diferentes?'},
+ {t:'<b>Aire</b> filtrado',ok:'mezcla homogénea',fb:'Nitrógeno (78 %), oxígeno (21 %) y otros gases en una sola fase.',pista:'Tiene varios gases, pero una sola fase.'},
+ {t:'<b>Agua con hielo</b>',ok:'compuesto',fb:'Hay dos fases, pero una sola sustancia: H₂O. Las fases no siempre indican mezcla.',pista:'¿Cuántas sustancias hay, no cuántas fases?'}
+],A);
+SED10.clasificador('cl-cam',[
+ {t:'La mantequilla se <b>derrite</b> en la sartén.',ok:'físico',fb:'Sigue siendo mantequilla: al enfriarse se vuelve a poner sólida.',pista:'¿Se formó una sustancia nueva?'},
+ {t:'El huevo se <b>cocina</b>.',ok:'químico',fb:'Sus proteínas cambian de forma y se unen entre ellas: quedan con otras propiedades.',pista:'¿Vuelve a estar crudo al enfriarse?'},
+ {t:'La <b>sal se disuelve</b> en la sopa.',ok:'físico',fb:'Los iones Na⁺ y Cl⁻ se separan, pero al evaporar el agua se recupera la misma sal.',pista:'¿Se puede recuperar la sal evaporando?'},
+ {t:'Una <b>pastilla efervescente</b> burbujea en agua.',ok:'químico',fb:'El bicarbonato reacciona con un ácido y forma CO₂, que no estaba antes.',pista:'¿De dónde salió el gas?'},
+ {t:'El agua <b>hierve</b> en la olla.',ok:'físico',fb:'Las burbujas son vapor de agua: las moléculas siguen siendo H₂O.',pista:'¿Qué hay dentro de las burbujas?'},
+ {t:'Una fruta cortada se pone <b>café</b>.',ok:'químico',fb:'Sustancias de la fruta reaccionan con el oxígeno del aire.',pista:'¿Qué hay en el aire que la toca?'}
+],['físico','químico']);
+SED10.problemas('pb-ma',{
+ d:{t:'Densidad',g:function(){var s=al([['aluminio',2.7],['hierro',7.87],['cobre',8.96],['plomo',11.3]]),v=al([20,22,24,25,30]),m=r2(s[1]*v,1);return {q:'Un metal de <b>'+coma(m,1)+' g</b> hace subir el agua de la probeta de <b>30,0 mL</b> a <b>'+coma(30+v,1)+' mL</b>. ¿Cuál es su densidad?',r:m/v,u:'g/mL',tol:.01,sol:'V = '+coma(30+v,1)+' − 30,0 = '+coma(v,1)+' mL. ρ = '+coma(m,1)+' ÷ '+coma(v,1)+' = <b>'+(m/v).toPrecision(3).replace('.',',')+' g/mL</b>: podría ser '+s[0]+'.'};}},
+ m:{t:'Masa',g:function(){var s=al([['etanol',.79],['glicerina',1.26],['aceite de cocina',.92]]),v=al([50,100,250,500]);return {q:'¿Cuántos gramos pesan <b>'+v+' mL de '+s[0]+'</b>? (ρ = '+coma(s[1])+' g/mL)',r:s[1]*v,u:'g',tol:.01,sol:'m = ρ × V = '+coma(s[1])+' × '+v+' = <b>'+coma(r2(s[1]*v,1))+' g</b>.'};}},
+ p:{t:'Porcentaje recuperado',g:function(){var a=al([10,12,20,25]),f=al([.8,.85,.9,.95]);return {q:'Había <b>'+coma(a,1)+' g</b> de sal en la mezcla y después de separar se recuperaron <b>'+coma(r2(a*f,2),2)+' g</b>. ¿Qué porcentaje se recuperó?',r:f*100,u:'%',tol:.01,sol:coma(r2(a*f,2),2)+' ÷ '+coma(a,1)+' × 100 = <b>'+coma(r2(f*100,1))+' %</b>. Lo que falta quedó en el papel, en el recipiente o en las salpicaduras.'};}}
+},'Problemas de densidad y separación');
+}
+})();
+</script>
+<script src="assets/toc.js"></script>
+<script src="assets/ionom-ui.js"></script>
+<script src="assets/fotos-datos.js"></script>
+<script src="assets/fotos.js"></script>
+<script src="assets/pantalla.js"></script>
+<script src="assets/tarjetas.js?v=1"></script>
+</body>
+</html>

@@ -88,7 +88,7 @@ body{background:var(--bg);color:var(--tx);font-family:var(--sans);min-height:100
 /* MM TABLE */
 .tbl{width:100%;border-collapse:collapse;margin-bottom:16px;font-size:.83rem}
 .tbl th,.tbl td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--brd)}
-.tbl th{background:var(--an-b);font-weight:700;color:var(--an-t);font-size:.76rem;text-transform:uppercase;letter-spacing:.04em}
+.tbl th{background:var(--an-b);font-weight:700;color:var(--an-t);font-size:.76rem;letter-spacing:.01em}
 .tbl tr:hover td{background:var(--surf2)}
 .tbl code{background:var(--cat-b);color:var(--cat-t);padding:2px 6px;border-radius:4px;font-family:var(--mono);font-size:.8rem}
 
@@ -148,6 +148,7 @@ html{font-size:var(--base-fs)}
   </div>
   <nav class="drawer-links">
     <a href="index.html"><span class="dl-icon">🏠</span><span class="dl-name">Inicio</span></a>
+    <a href="materia.html"><span class="dl-icon">🧱</span><span class="dl-name">La Materia y sus Mezclas</span></a>
     <a href="atomo.html"><span class="dl-icon">🪐</span><span class="dl-name">Teoría Atómica</span></a>
     <a href="configuracion.html"><span class="dl-icon">🧬</span><span class="dl-name">Configuración Electrónica</span></a>
     <a href="enlace.html"><span class="dl-icon">🔗</span><span class="dl-name">Enlace Químico</span></a>
@@ -163,12 +164,16 @@ html{font-size:var(--base-fs)}
     <a href="estequiometria.html"><span class="dl-icon">🧮</span><span class="dl-name">Estequiometría</span></a>
     <a href="industria.html"><span class="dl-icon">🏭</span><span class="dl-name">Química en la Industria</span></a>
     <a href="balanceo-avanzado.html"><span class="dl-icon">⚡</span><span class="dl-name">Balanceo Avanzado</span></a>
+    <a href="termoquimica.html"><span class="dl-icon">🔥</span><span class="dl-name">Termoquímica</span></a>
+    <a href="velocidad.html"><span class="dl-icon">⏱️</span><span class="dl-name">Velocidad y Equilibrio</span></a>
+    <a href="electroquimica.html"><span class="dl-icon">🔋</span><span class="dl-name">Electroquímica</span></a>
     <a href="funciones.html"><span class="dl-icon">🧪</span><span class="dl-name">Funciones</span></a>
     <a href="juego.html"><span class="dl-icon">🎮</span><span class="dl-name">Juego</span></a>
     <a href="tabla.html"><span class="dl-icon">📊</span><span class="dl-name">Tabla Periódica</span></a>
     <a href="nomenClash.html"><span class="dl-icon">⚔️</span><span class="dl-name">NomenClash</span></a>
     <a href="batalla.html"><span class="dl-icon">⚓</span><span class="dl-name">Batalla periódica</span></a>
     <a href="simulador.html"><span class="dl-icon">🔬</span><span class="dl-name">Simulador</span></a>
+    <a href="seguridad.html"><span class="dl-icon">🦺</span><span class="dl-name">Seguridad y Medición</span></a>
     <a href="laboratorio.html"><span class="dl-icon">🥽</span><span class="dl-name">Laboratorio virtual</span></a>
     <a href="docente.html"><span class="dl-icon">🗂️</span><span class="dl-name">Generador Docente</span></a>
   </nav>
@@ -280,6 +285,29 @@ html{font-size:var(--base-fs)}
     </div>
   </div>
 
+  <div class="sect" id="coligativas">
+    <h2>Propiedades coligativas: importa cuántas partículas hay <button class="tts-btn" onclick="speakText(this)" data-text="Cuando disuelves algo en agua, la solución hierve a mayor temperatura y se congela a menor temperatura. No importa qué partícula sea, sino cuántas hay.">🔊 Escuchar</button></h2>
+    <div class="meta">Al terminar podrás calcular a qué temperatura se congela o hierve una solución.</div>
+    <p>Dependen del <strong>número</strong> de partículas de soluto, no de cuáles son. Por eso 1 mol de NaCl (2 iones) tiene cerca del doble de efecto que 1 mol de azúcar.</p>
+    <div style="overflow-x:auto"><table class="tbl"><thead><tr><th>Propiedad</th><th>¿Qué pasa?</th><th>Ejemplo</th></tr></thead><tbody>
+<tr><td>Presión de vapor</td><td>Baja: menos moléculas de solvente escapan</td><td>La salmuera se evapora más despacio que el agua</td></tr>
+<tr><td>Punto de ebullición</td><td>Sube: ΔTe = i · Ke · m</td><td>El almíbar hierve a más de 100 °C al nivel del mar</td></tr>
+<tr><td>Punto de congelación</td><td>Baja: ΔTc = i · Kc · m</td><td>Hielo con sal para hacer helado; anticongelante del radiador</td></tr>
+<tr><td>Presión osmótica</td><td>El agua pasa, en total, por una membrana semipermeable hacia la solución más concentrada</td><td>La carne salada pierde agua y se conserva; el suero debe ser isotónico</td></tr>
+    </tbody></table></div>
+    <p style="font-size:.85rem">m: molalidad · i: partículas por fórmula (azúcar 1, NaCl 2, CaCl₂ 3; en la práctica un poco menos) · agua: Kc = 1,86 y Ke = 0,512 °C·kg/mol. Aquí Kc es la constante <em>crioscópica</em>, no la de equilibrio.</p>
+    <div class="pasos">
+      <div class="pasos-h">Ejemplo resuelto: ¿a qué temperatura se congela una solución de 58,5 g de NaCl en 1,00 kg de agua?</div>
+      <ol>
+        <li><strong>Moles y molalidad.</strong> 58,5 ÷ 58,5 = 1,00 mol; m = 1,00 mol/kg.</li>
+        <li><strong>Partículas.</strong> NaCl → Na⁺ + Cl⁻: i = 2.</li>
+        <li><strong>Calcula.</strong> ΔTc = 2 × 1,86 × 1,00 = 3,72 °C.</li>
+        <li><strong>Resta de 0 °C.</strong> Se congela cerca de <strong>−3,7 °C</strong>.</li>
+      </ol>
+    </div>
+    <div class="warn-box">⚠️ <strong>Error común:</strong> «la sal hace que el agua hierva más rápido». Al contrario: sube el punto de ebullición. En una olla la diferencia es menor de 1 °C.</div>
+  </div>
+
   <div class="sect">
     <h2>Problemas de concentración al azar <button class="tts-btn" onclick="speakText(this)" data-text="Escoge una unidad y resuelve. Cada problema trae números nuevos y puedes ver la solución completa.">🔊 Escuchar</button></h2>
     <div class="meta">Practica cada unidad hasta que te salgan bien tres seguidos.</div>
@@ -376,6 +404,7 @@ var btn=document.getElementById('theme-btn');if(btn)btn.textContent=(document.do
 })();
 </script>
 <script src="banco.js"></script>
+<script src="assets/saber-icfes.js"></script>
 <script src="assets/sed10.js"></script>
 <script src="assets/r3d.js"></script>
 <script src="assets/sim10.js"></script>

@@ -631,6 +631,7 @@ html{font-size:var(--base-fs)}
   </div>
   <nav class="drawer-links">
     <a href="index.html"><span class="dl-icon">🏠</span><span class="dl-name">Inicio</span></a>
+    <a href="materia.html"><span class="dl-icon">🧱</span><span class="dl-name">La Materia y sus Mezclas</span></a>
     <a href="atomo.html"><span class="dl-icon">🪐</span><span class="dl-name">Teoría Atómica</span></a>
     <a href="configuracion.html"><span class="dl-icon">🧬</span><span class="dl-name">Configuración Electrónica</span></a>
     <a href="enlace.html"><span class="dl-icon">🔗</span><span class="dl-name">Enlace Químico</span></a>
@@ -646,12 +647,16 @@ html{font-size:var(--base-fs)}
         <a href="estequiometria.html"><span class="dl-icon">🧮</span><span class="dl-name">Estequiometría</span></a>
         <a href="industria.html"><span class="dl-icon">🏭</span><span class="dl-name">Química en la Industria</span></a>
     <a href="balanceo-avanzado.html"><span class="dl-icon">⚡</span><span class="dl-name">Balanceo Avanzado</span></a>
+    <a href="termoquimica.html"><span class="dl-icon">🔥</span><span class="dl-name">Termoquímica</span></a>
+    <a href="velocidad.html"><span class="dl-icon">⏱️</span><span class="dl-name">Velocidad y Equilibrio</span></a>
+    <a href="electroquimica.html"><span class="dl-icon">🔋</span><span class="dl-name">Electroquímica</span></a>
     <a href="funciones.html"><span class="dl-icon">🧪</span><span class="dl-name">Funciones</span></a>
     <a href="juego.html" class="active"><span class="dl-icon">🎮</span><span class="dl-name">Juego</span></a>
     <a href="tabla.html"><span class="dl-icon">📊</span><span class="dl-name">Tabla Periódica</span></a>
     <a href="nomenClash.html"><span class="dl-icon">⚔️</span><span class="dl-name">NomenClash</span></a>
     <a href="batalla.html"><span class="dl-icon">⚓</span><span class="dl-name">Batalla periódica</span></a>
     <a href="simulador.html"><span class="dl-icon">🔬</span><span class="dl-name">Simulador</span></a>
+    <a href="seguridad.html"><span class="dl-icon">🦺</span><span class="dl-name">Seguridad y Medición</span></a>
     <a href="laboratorio.html"><span class="dl-icon">🥽</span><span class="dl-name">Laboratorio virtual</span></a>
     <a href="docente.html"><span class="dl-icon">🗂️</span><span class="dl-name">Generador Docente</span></a>
   </nav>
@@ -916,6 +921,42 @@ html{font-size:var(--base-fs)}
         <div class="gb-icon-wrap gic-mol">🧂</div>
         <span class="gb-name">Soluciones</span>
         <span class="gb-sub">Disolución, solubilidad, concentración y dilución</span>
+      </button>
+      <button class="group-btn" onclick="pickGroup('cinetica')">
+        <span class="gb-step">22</span>
+        <div class="gb-icon-wrap gic-mol">⏱️</div>
+        <span class="gb-name">Velocidad de reacción</span>
+        <span class="gb-sub">Choques, factores, catalizador y ley de velocidad</span>
+      </button>
+      <button class="group-btn" onclick="pickGroup('equilibrio')">
+        <span class="gb-step">23</span>
+        <div class="gb-icon-wrap gic-mol">⚖️</div>
+        <span class="gb-name">Equilibrio químico</span>
+        <span class="gb-sub">Le Châtelier, Kc, Q y Kps</span>
+      </button>
+      <button class="group-btn" onclick="pickGroup('termoquimica')">
+        <span class="gb-step">24</span>
+        <div class="gb-icon-wrap gic-mol">🔥</div>
+        <span class="gb-name">Termoquímica</span>
+        <span class="gb-sub">Calor, entalpía, enlaces, Hess y Gibbs</span>
+      </button>
+      <button class="group-btn" onclick="pickGroup('electroquimica')">
+        <span class="gb-step">25</span>
+        <div class="gb-icon-wrap gic-mol">🔋</div>
+        <span class="gb-name">Electroquímica</span>
+        <span class="gb-sub">Pilas, potenciales, electrólisis y corrosión</span>
+      </button>
+      <button class="group-btn" onclick="pickGroup('materia')">
+        <span class="gb-step">26</span>
+        <div class="gb-icon-wrap gic-mol">🧱</div>
+        <span class="gb-name">Materia y mezclas</span>
+        <span class="gb-sub">Mezclas, separación, cambios y densidad</span>
+      </button>
+      <button class="group-btn" onclick="pickGroup('laboratorio')">
+        <span class="gb-step">27</span>
+        <div class="gb-icon-wrap gic-mol">🦺</div>
+        <span class="gb-name">Seguridad y medición</span>
+        <span class="gb-sub">Pictogramas, residuos, instrumentos y cifras</span>
       </button>
       <button class="group-btn" onclick="pickGroup('ahorcado')">
         <span class="gb-step">21</span>
@@ -1971,7 +2012,8 @@ function startGame(group){
   }
   const BANCOS_MC={atomo:typeof BANCO_ATOMO!=='undefined'?BANCO_ATOMO:null,enlace:typeof BANCO_ENLACE!=='undefined'?BANCO_ENLACE:null,
     acidobase:typeof BANCO_PH!=='undefined'?BANCO_PH:null,industria:typeof BANCO_INDUSTRIA!=='undefined'?BANCO_INDUSTRIA:null,modelos:typeof BANCO_MODELOS!=='undefined'?BANCO_MODELOS:null,
-    gases:typeof BANCO_GASES!=='undefined'?BANCO_GASES:null,soluciones:typeof BANCO_SOLUCIONES!=='undefined'?BANCO_SOLUCIONES:null,estequiometria:typeof BANCO_ESTEQUIOMETRIA!=='undefined'?BANCO_ESTEQUIOMETRIA:null};
+    gases:typeof BANCO_GASES!=='undefined'?BANCO_GASES:null,soluciones:typeof BANCO_SOLUCIONES!=='undefined'?BANCO_SOLUCIONES:null,estequiometria:typeof BANCO_ESTEQUIOMETRIA!=='undefined'?BANCO_ESTEQUIOMETRIA:null,
+    cinetica:typeof BANCO_CINETICA!=='undefined'?BANCO_CINETICA:null,equilibrio:typeof BANCO_EQUILIBRIO!=='undefined'?BANCO_EQUILIBRIO:null,termoquimica:typeof BANCO_TERMO!=='undefined'?BANCO_TERMO:null,electroquimica:typeof BANCO_ELECTRO!=='undefined'?BANCO_ELECTRO:null,materia:typeof BANCO_MATERIA!=='undefined'?BANCO_MATERIA:null,laboratorio:typeof BANCO_LABO!=='undefined'?BANCO_LABO:null};
   if(group in BANCOS_MC){
     const banco=BANCOS_MC[group];
     const pool=banco||[];
@@ -1981,10 +2023,13 @@ function startGame(group){
     // escribir) por partida, si el banco las tiene; el resto, opción múltiple.
     const inter=pool.filter(a=>a.tipo&&a.tipo!=='mc'), mcs=pool.filter(a=>!a.tipo||a.tipo==='mc');
     const nInter=Math.min(inter.length,6);
-    const elegidas=(inter.length&&mcs.length>=20-nInter)?shuffle([...shuffle(inter).slice(0,nInter),...shuffle(mcs).slice(0,20-nInter)]):buildQuestionQueue(pool,20);
+    const elegidas=(inter.length&&mcs.length>=20-nInter)?shuffle([...shuffle(inter).slice(0,nInter),...shuffle(mcs).slice(0,20-nInter)]):(pool.length<20&&pool.length>=15)?shuffle(pool):buildQuestionQueue(pool,20);
     let lista=elegidas.map(a=>({...a,isAtom:true,qtype,group,formula:a.id,trad:[respuestaTexto(a)],stock:[],sist:[],hint:''}));
     // Tres «cazar errores» del mismo tema reemplazan tres de opción múltiple.
-    const cz=preguntasCazar(group,3);
+    // Si el tema tiene menos de 20 preguntas, los «cazar errores» completan la partida sin repetir.
+    const faltan=20-lista.length;
+    if(faltan>0)lista=shuffle(lista.concat(preguntasCazar(group,faltan)));
+    const cz=faltan>0?[]:preguntasCazar(group,3);
     if(cz.length){let k=0;lista=lista.map(q=>(k<cz.length&&(!q.tipo||q.tipo==='mc'))?cz[k++]:q);lista=shuffle(lista);}
     ST.questions=lista;
     ST.idx=0;ST.score=0;ST.correct=0;ST.totalAttempts=0;ST.attempts=0;ST.errors=[];ST.answered=false;ST.streak=0;_sessionSent=false;_nuevaSesionCodigo();
@@ -2390,7 +2435,7 @@ function renderElProperty(q){
 // ── Teoría atómica y configuración (BANCO_ATOMO) ──
 // Mismo flujo de opción múltiple que las preguntas de la tabla periódica:
 // checkElMC() califica (3 intentos) y showElFeedback() muestra la explicación.
-const ATOM_TEMA={cazar:'🔎 Cazar errores',variables:'📏 Variables y unidades de los gases',leyes:'🎈 Leyes de los gases',ideal:'🧮 Gas ideal (PV = nRT)',dalton:'🫁 Ley de Dalton',disolucion:'💧 Proceso de disolución',solubilidad:'📈 Solubilidad',concentracion:'🧪 Unidades de concentración',dilucion:'🚰 Dilución',teorias:'🧪 Teorías ácido-base',escala:'🌡️ Escala de pH',fuerza:'💪 Fuerza y neutralización',cuerpo:'🫀 pH en el cuerpo y los alimentos',ambiente:'🌎 pH en el ambiente y el territorio',
+const ATOM_TEMA={cazar:'🔎 Cazar errores',velocidad:'⏱️ Velocidad de reacción',colisiones:'💥 Teoría de las colisiones',factores:'✖️ Factores',catalizador:'⚗️ Catalizadores',ley:'📐 Ley de velocidad',dinamico:'⚖️ Equilibrio dinámico',kc:'🧮 Constante de equilibrio',lechatelier:'↔️ Principio de Le Châtelier',kps:'💎 Producto de solubilidad',calor:'🌡️ Calor y temperatura',entalpia:'🔥 Entalpía',enlaces:'🔗 Energía de enlace',hess:'🧩 Ley de Hess',calorimetria:'🥤 Calorimetría',gibbs:'🎲 Espontaneidad',redox:'⚡ Oxidación y reducción',pilas:'🔋 Pilas',potencial:'🔌 Potenciales',electrolisis:'🫧 Electrólisis',corrosion:'🛠️ Corrosión y pilas usadas',clasificar:'🧱 Clasificar la materia',cambios:'🔄 Cambios físicos y químicos',separar:'🧲 Separación de mezclas',densidad:'⚓ Densidad',agua:'🚰 Agua potable',seguridad:'🦺 Seguridad',medicion:'📏 Medición',residuos:'♻️ Residuos',practicas:'🥽 Prácticas de laboratorio',coligativas:'🧊 Propiedades coligativas',variables:'📏 Variables y unidades de los gases',leyes:'🎈 Leyes de los gases',ideal:'🧮 Gas ideal (PV = nRT)',dalton:'🫁 Ley de Dalton',disolucion:'💧 Proceso de disolución',solubilidad:'📈 Solubilidad',concentracion:'🧪 Unidades de concentración',dilucion:'🚰 Dilución',teorias:'🧪 Teorías ácido-base',escala:'🌡️ Escala de pH',fuerza:'💪 Fuerza y neutralización',cuerpo:'🫀 pH en el cuerpo y los alimentos',ambiente:'🌎 pH en el ambiente y el territorio',
   conservacion:'⚖️ Conservación de masa y carga',razon:'🔗 Razón molar',masas:'🔢 Masa molar y moles',ruta:'🗺️ Ruta estequiométrica',factores:'✖️ Factores de conversión',rendimiento:'🎯 Rendimiento y pureza',procesos:'🏭 Procesos industriales',limitante:'🧮 Razón molar y reactivo limitante',pureza:'🎯 Pureza y rendimiento',
   naturaleza:'🔭 Teorías, leyes y modelos',gases:'🎈 Leyes de los gases',datos:'📈 Datos, variables y predicción',
   modelos:'🕰️ Modelos atómicos',estructura:'⚛️ Estructura del átomo',config:'🧬 Configuración electrónica',tabla:'📊 Tabla periódica: historia y propiedades',cuanticos:'🔢 Números cuánticos',iones:'🧮 A, Z, neutrones e iones',
@@ -2404,6 +2449,8 @@ function renderAtomMC(q){
       const e=t=>String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
       const SI=window.SABER_ICFES;
       pr.innerHTML='<div class="saber-ctx">'+e(q.ctx)+'</div>'+((SI&&(q.icfes||q.tabla||q.graf||q.esq))?SI.extraHTML(q):'')+'<div class="saber-q">'+e(q.q)+'</div>'+((SI&&q.opsGraf)?SI.opsImgHTML(q):'')+((SI&&(q.icfes||q.fuente))?SI.creditoHTML(q):'');
+    } else if(q.af&&(q.ctx||q.tabla||q.graf)){
+      const SI=window.SABER_ICFES;pr.innerHTML=(q.ctx?'<div class="saber-ctx">'+q.ctx+'</div>':'')+(SI?SI.extraHTML(q):'')+'<div class="saber-q">'+q.q+'</div>';
     } else pr.textContent=q.q;
     const options=q.opsGraf?[q.ok,...q.d].sort():shuffle([q.ok,...q.d]);
     const mc=document.getElementById('q-mc-opts');
@@ -3640,9 +3687,9 @@ function endGame(){
   if(GAME_MODE==='student' && CODE_VERIFIED) sendResults(grade,level,pct);
 }
 
-const GROUP_LABELS={all:'Todos los grupos',ahorcado:'Ahorcado',crucigrama:'Crucigrama',sopa:'Sopa de letras',cazar:'Cazar errores','ox-anh':'Óxidos y Anhídridos',hidru:'Hidruros','ac-hid':'Ácidos hídricos',base:'Bases','ac-ox':'Ácidos oxácidos','sal-bin':'Sales binarias','sal-ox':'Sales oxigenadas','sal-ac':'Sales ácidas',elemento:'Tabla periódica y configuración electrónica',atomo:'Teoría atómica y configuración electrónica',enlace:'Enlace químico',modelos:'Teorías, leyes, modelos y datos',acidobase:'Ácidos, bases y pH',industria:'Química en la industria',gases:'Leyes de los gases',soluciones:'Soluciones y concentración',reaccion:'Tipos de reacción',balanceo:'Balanceo de ecuaciones','mol-masa':'Mol y masa molar',estequiometria:'Estequiometría',reactividad:'Cadena de reactividad'};
+const GROUP_LABELS={all:'Todos los grupos',ahorcado:'Ahorcado',crucigrama:'Crucigrama',sopa:'Sopa de letras',cazar:'Cazar errores','ox-anh':'Óxidos y Anhídridos',hidru:'Hidruros','ac-hid':'Ácidos hídricos',base:'Bases','ac-ox':'Ácidos oxácidos','sal-bin':'Sales binarias','sal-ox':'Sales oxigenadas','sal-ac':'Sales ácidas',elemento:'Tabla periódica y configuración electrónica',atomo:'Teoría atómica y configuración electrónica',enlace:'Enlace químico',modelos:'Teorías, leyes, modelos y datos',acidobase:'Ácidos, bases y pH',industria:'Química en la industria',gases:'Leyes de los gases',soluciones:'Soluciones y concentración',cinetica:'Velocidad de reacción',equilibrio:'Equilibrio químico',termoquimica:'Termoquímica',electroquimica:'Electroquímica',materia:'Materia y mezclas',laboratorio:'Seguridad y medición',reaccion:'Tipos de reacción',balanceo:'Balanceo de ecuaciones','mol-masa':'Mol y masa molar',estequiometria:'Estequiometría',reactividad:'Cadena de reactividad'};
 
-const STUDY_TIPS={'crucigrama':'Empieza por las palabras que ya sabes: sus letras te ayudan con las que se cruzan. Antes de comprobar, llena todas las casillas.','sopa':'Primero piensa la palabra con la pista y cuenta sus letras; luego busca su primera letra en la cuadrícula.','ahorcado':'Empieza por las vocales y por las letras más comunes (S, R, N, L, C). Pide la segunda pista antes de arriesgar: la tercera te deja solo 1 punto.','cazar':'Lee la afirmación completa y busca el único dato o la única palabra que está mal: un signo, una unidad, un número, un nombre o una relación invertida.','gases':'Temperatura siempre en K. Boyle P₁V₁ = P₂V₂; Charles V/T; Gay-Lussac P/T; combinada P₁V₁/T₁ = P₂V₂/T₂; ideal PV = nRT con R = 0,082.','soluciones':'% m/m divide entre g de solución; M = mol ÷ L de solución; m = mol ÷ kg de solvente; ppm = mg/L; al diluir C₁V₁ = C₂V₂.','acidobase':'Ácido dona H⁺ y base lo acepta (Brønsted-Lowry). Cada unidad de pH es un factor de 10. La sangre se mantiene entre 7,35 y 7,45 gracias a los amortiguadores.','estequiometria':'Ruta: gramos → moles → razón molar → gramos. El limitante es el reactivo que se acaba primero: compara moles, no gramos. Rendimiento = real ÷ teórico × 100.','industria':'Balancea masa y carga, pasa gramos a moles, usa la razón molar y vuelve a gramos. Pureza: multiplica por el %; rendimiento: real ÷ teórico × 100.','modelos':'Ley = describe (P·V = constante); teoría = explica (partículas en movimiento); modelo = representa. Cambia una sola variable y controla las demás.','ox-bas':'Metal + O. El EO del metal determina la fórmula y el nombre (nomenclatura Stock).','anhid':'No metal + O. En Colombia se llaman "óxidos ácidos". El EO del no metal varía según la fórmula.','hidru':'Metal + H⁻. El hidrógeno tiene estado de oxidación −1 en hidruros metálicos.','ac-hid':'HX sin oxígeno. Se nombran "ácido X-hídrico" (trad.) o "haluro/sulfuro de hidrógeno" (Stock).','base':'Metal + OH⁻. El número de grupos hidroxilo iguala la carga del catión.','ac-ox':'H + oxoanión. El EO del átomo central varía; más oxígenos implica mayor estado de oxidación.','sal-bin':'Metal + halógeno/S. Intercambio de valencias para balancear la fórmula.','sal-ox':'Metal + oxoanión. Identifica el anión, balancea cargas del catión con la carga del anión.','sal-ac':'El ácido poliprótico no cedió todos sus H⁺. El anión conserva H: HCO₃⁻, H₂PO₄⁻, HPO₄²⁻. Nombre trad: prefijo bi-. Nombre Stock: hidrogeno- + nombre del oxoanión.','elemento':'Repasa la tabla periódica: símbolos, nombres, número atómico, categorías y configuración electrónica.','atomo':'Repasa la línea del tiempo de los modelos atómicos (atomo.html) y las reglas de Aufbau, Pauli y Hund con el diagrama de Moeller (configuracion.html).','enlace':'Repasa en enlace.html cómo decidir el tipo de enlace con la ΔEN (apolar < 0,4; iónico ≥ 1,7 entre metal y no metal), las estructuras de Lewis y cómo las propiedades (fusión, conductividad, maleabilidad) delatan el enlace.','reaccion':'Recuerda los 5 tipos: síntesis (A+B→AB), descomposición (AB→A+B), sustitución simple (A+BC→AC+B), doble sustitución (AB+CD→AD+CB), combustión (compuesto orgánico+O₂→CO₂+H₂O).','balanceo':'Usa el método de tanteo: balancea primero los átomos que aparecen menos veces, deja H y O para el final. Los coeficientes deben ser los mínimos enteros posibles.'};
+const STUDY_TIPS={cinetica:'v = −Δ[reactivo] ÷ Δt. Más choques con energía suficiente = más rápida. El catalizador baja la Eₐ, pero no cambia ΔH ni la cantidad final.',equilibrio:'En el equilibrio las velocidades son iguales, no las concentraciones. Kc = productos ÷ reactivos, con los coeficientes como exponentes. Solo la temperatura cambia Kc.',termoquimica:'q = m·c·ΔT. ΔH < 0 libera calor. Romper enlaces absorbe energía; formarlos la libera. En Hess, si inviertes una ecuación cambia el signo.',electroquimica:'Ánodo = oxidación, cátodo = reducción, siempre. E° celda = E° cátodo − E° ánodo, sin multiplicar. m = I·t·M ÷ (n·F), con t en segundos.',materia:'Pregunta primero cuántas SUSTANCIAS hay, no cuántas fases. Cambio químico = sustancia nueva. ρ = m ÷ V.',laboratorio:'El ácido sobre el agua. Exacto = cerca del valor aceptado; preciso = medidas parecidas. El % de error se divide entre el valor aceptado.','crucigrama':'Empieza por las palabras que ya sabes: sus letras te ayudan con las que se cruzan. Antes de comprobar, llena todas las casillas.','sopa':'Primero piensa la palabra con la pista y cuenta sus letras; luego busca su primera letra en la cuadrícula.','ahorcado':'Empieza por las vocales y por las letras más comunes (S, R, N, L, C). Pide la segunda pista antes de arriesgar: la tercera te deja solo 1 punto.','cazar':'Lee la afirmación completa y busca el único dato o la única palabra que está mal: un signo, una unidad, un número, un nombre o una relación invertida.','gases':'Temperatura siempre en K. Boyle P₁V₁ = P₂V₂; Charles V/T; Gay-Lussac P/T; combinada P₁V₁/T₁ = P₂V₂/T₂; ideal PV = nRT con R = 0,082.','soluciones':'% m/m divide entre g de solución; M = mol ÷ L de solución; m = mol ÷ kg de solvente; ppm = mg/L; al diluir C₁V₁ = C₂V₂.','acidobase':'Ácido dona H⁺ y base lo acepta (Brønsted-Lowry). Cada unidad de pH es un factor de 10. La sangre se mantiene entre 7,35 y 7,45 gracias a los amortiguadores.','estequiometria':'Ruta: gramos → moles → razón molar → gramos. El limitante es el reactivo que se acaba primero: compara moles, no gramos. Rendimiento = real ÷ teórico × 100.','industria':'Balancea masa y carga, pasa gramos a moles, usa la razón molar y vuelve a gramos. Pureza: multiplica por el %; rendimiento: real ÷ teórico × 100.','modelos':'Ley = describe (P·V = constante); teoría = explica (partículas en movimiento); modelo = representa. Cambia una sola variable y controla las demás.','ox-bas':'Metal + O. El EO del metal determina la fórmula y el nombre (nomenclatura Stock).','anhid':'No metal + O. En Colombia se llaman "óxidos ácidos". El EO del no metal varía según la fórmula.','hidru':'Metal + H⁻. El hidrógeno tiene estado de oxidación −1 en hidruros metálicos.','ac-hid':'HX sin oxígeno. Se nombran "ácido X-hídrico" (trad.) o "haluro/sulfuro de hidrógeno" (Stock).','base':'Metal + OH⁻. El número de grupos hidroxilo iguala la carga del catión.','ac-ox':'H + oxoanión. El EO del átomo central varía; más oxígenos implica mayor estado de oxidación.','sal-bin':'Metal + halógeno/S. Intercambio de valencias para balancear la fórmula.','sal-ox':'Metal + oxoanión. Identifica el anión, balancea cargas del catión con la carga del anión.','sal-ac':'El ácido poliprótico no cedió todos sus H⁺. El anión conserva H: HCO₃⁻, H₂PO₄⁻, HPO₄²⁻. Nombre trad: prefijo bi-. Nombre Stock: hidrogeno- + nombre del oxoanión.','elemento':'Repasa la tabla periódica: símbolos, nombres, número atómico, categorías y configuración electrónica.','atomo':'Repasa la línea del tiempo de los modelos atómicos (atomo.html) y las reglas de Aufbau, Pauli y Hund con el diagrama de Moeller (configuracion.html).','enlace':'Repasa en enlace.html cómo decidir el tipo de enlace con la ΔEN (apolar < 0,4; iónico ≥ 1,7 entre metal y no metal), las estructuras de Lewis y cómo las propiedades (fusión, conductividad, maleabilidad) delatan el enlace.','reaccion':'Recuerda los 5 tipos: síntesis (A+B→AB), descomposición (AB→A+B), sustitución simple (A+BC→AC+B), doble sustitución (AB+CD→AD+CB), combustión (compuesto orgánico+O₂→CO₂+H₂O).','balanceo':'Usa el método de tanteo: balancea primero los átomos que aparecen menos veces, deja H y O para el final. Los coeficientes deben ser los mínimos enteros posibles.'};
 
 function generateStudyFeedback(){
   const pct  = Math.round((ST.score/(ST.questions.length*2||40))*100);
@@ -4712,7 +4759,7 @@ window.parseFormula = parseFormula;
   const GRUPO_TEMAS={'ox-anh':['ox-bas','anhid'],hidru:['hidru'],'ac-hid':['ac-hid'],base:['base'],'ac-ox':['ac-ox'],
     'sal-bin':['sal-bin'],'sal-ox':['sal-ox'],'sal-ac':['sal-ac'],elemento:['elemento'],atomo:['atomo','config-e'],
     enlace:['enlace'],modelos:['modelos'],acidobase:['acidobase'],industria:['industria'],estequiometria:['estequiometria'],gases:['gases'],
-    soluciones:['soluciones'],reaccion:['reaccion'],balanceo:['balanceo'],'mol-masa':['mol-masa'],reactividad:['reactividad']};
+    soluciones:['soluciones'],cinetica:['cinetica'],equilibrio:['equilibrio'],termoquimica:['termoquimica'],electroquimica:['electroquimica'],materia:['materia'],laboratorio:['laboratorio'],reaccion:['reaccion'],balanceo:['balanceo'],'mol-masa':['mol-masa'],reactividad:['reactividad']};
   const N_SABER=5, SI=window.SABER_ICFES;
   const NOMC={uso:'uso comprensivo del conocimiento científico',exp:'explicación de fenómenos',ind:'indagación'};
   function poolSaber(group){
@@ -4729,7 +4776,7 @@ window.parseFormula = parseFormula;
     const pool=poolSaber(group);
     if(!pool.length||!ST.questions||ST.questions.length<10)return;
     const elegidas=SI.elegir(pool,N_SABER,Math.random,{prioIcfes:true});
-    const pos=[...ST.questions.keys()].sort(()=>Math.random()-0.5).slice(0,elegidas.length);
+    const pos=shuffle([...ST.questions.keys()]).slice(0,elegidas.length);
     elegidas.forEach((a,k)=>{ST.questions[pos[k]]={...a,isAtom:true,qtype:'enlace-mc',group,formula:'saber-'+group+'-'+(a.icfes||k)+'-'+k,trad:[a.ok],stock:[],sist:[],hint:''};});
   }
   const baseStart=startGame, baseLoad=loadQuestion;

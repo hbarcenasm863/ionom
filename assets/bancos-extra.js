@@ -1691,7 +1691,7 @@ window.AHORCADO_GRUPOS=[
 ['nom','🏷️ Nomenclatura',['ox-bas','anhid','base','hidru','ac-ox','ac-hid','sal-ox','sal-bin','sal-ac']],
 ['rx','⚗️ Reacciones y pH',['reaccion','balanceo','acidobase']],
 ['calc','🧮 Mol, estequiometría e industria',['mol-masa','estequiometria','industria']],
-['gas','🎈 Gases y soluciones',['gases','soluciones']],
+['gas','🎈 Gases y soluciones',['gases','soluciones']],['cineq','⏱️ Velocidad y equilibrio',['cinetica','equilibrio']],['energia','🔥 Calor y electricidad',['termoquimica','electroquimica']],['mat','🧱 Materia y laboratorio',['materia','laboratorio']],
 ['mod','🔭 Modelos y datos',['modelos']]
 ];
 
@@ -2600,3 +2600,37 @@ window.DETECTIVE=[
 ]
 ]
 ];
+
+/* Temas agregados el 24-12-2026. */
+Object.assign(window.BANCO_CAZAR,{"cinetica":[["Un catalizador aumenta la cantidad de producto en el equilibrio.","El catalizador solo hace que se llegue antes al mismo equilibrio."],["Todos los choques entre partículas producen reacción.","Solo reaccionan los choques con energía suficiente y buena orientación."],["Al moler un sólido aumentan sus moles y por eso reacciona más rápido.","Al molerlo aumenta la superficie de contacto; los moles son los mismos."],["Una reacción que libera mucho calor siempre es rápida.","La rapidez depende de la energía de activación, no del calor que libera."],["Los órdenes de la ley de velocidad son siempre los coeficientes de la ecuación.","Los órdenes se hallan con experimentos."]],
+"equilibrio":[["En el equilibrio las reacciones se detienen.","Siguen ocurriendo las dos, a la misma velocidad."],["En el equilibrio todas las concentraciones son iguales.","Las concentraciones son constantes, no necesariamente iguales."],["Al agregar un reactivo cambia el valor de Kc.","Kc solo cambia si cambia la temperatura."],["En Kc de CaCO₃(s) ⇌ CaO(s) + CO₂(g) se incluyen los sólidos.","Los sólidos puros no se incluyen: Kc = [CO₂]."],["Si Q es menor que Kc, el sistema avanza hacia los reactivos.","Avanza hacia los productos, porque todavía faltan."]],
+"termoquimica":[["Al romper enlaces se libera energía.","Romper enlaces absorbe energía; formarlos la libera."],["En una reacción exotérmica ΔH es positivo.","ΔH es negativo: el sistema libera calor."],["Calor y temperatura son lo mismo.","El calor es energía que se transfiere; la temperatura se relaciona con la energía media de las partículas."],["El agua se calienta más rápido que el hierro porque su calor específico es mayor.","Se calienta más despacio: necesita más energía por gramo y por grado."],["Al invertir una ecuación, el ΔH queda igual.","El ΔH cambia de signo."]],
+"electroquimica":[["En el ánodo ocurre la reducción.","En el ánodo ocurre siempre la oxidación."],["Los electrones viajan por el puente salino.","Los electrones viajan por el cable; por el puente viajan iones."],["Al multiplicar una semirreacción por 2, su potencial E° también se multiplica por 2.","E° no se multiplica: no depende de la cantidad de sustancia."],["El agente reductor es el que se reduce.","El agente reductor se oxida y hace que otro se reduzca."],["La electrólisis es una reacción espontánea.","Necesita una fuente de energía eléctrica."]],
+"materia":[["Si un material tiene dos fases, siempre es una mezcla.","Agua con hielo tiene dos fases y una sola sustancia."],["Las burbujas del agua que hierve son de aire.","Son de vapor de agua."],["Al partir un objeto por la mitad, su densidad también se reduce a la mitad.","La densidad no cambia: baja la masa y también el volumen."],["El agua transparente siempre es potable.","Puede tener microorganismos o sales que no se ven."],["La filtración separa la sal disuelta del agua.","La sal disuelta pasa por el filtro; se separa evaporando o destilando."]],
+"laboratorio":[["Para diluir un ácido se agrega el agua sobre el ácido.","El ácido se agrega sobre el agua, despacio y agitando."],["Si un ácido cae en la piel se echa una base para neutralizarlo.","Se lava con mucha agua: neutralizar libera más calor."],["Las medidas precisas siempre son exactas.","Pueden parecerse entre ellas y estar lejos del valor aceptado."],["El volumen se lee en el borde superior del menisco.","En líquidos como el agua se lee en el fondo del menisco."],["El reactivo que sobra se devuelve al frasco para no desperdiciar.","No se devuelve: puede contaminar todo el frasco."]]});
+window.BANCO_AHORCADO.push(
+["CATALIZADOR","cinetica","Acelera una reacción sin gastarse.","Baja la energía de activación.","Las enzimas son un ejemplo biológico."],
+["COLISION","cinetica","Choque entre partículas.","Da nombre a la teoría que explica la velocidad de reacción.","Debe tener energía y orientación."],
+["VELOCIDAD","cinetica","Cambio de concentración por unidad de tiempo.","Aumenta con la temperatura.","Se mide en mol/(L·s)."],
+["ENZIMA","cinetica","Proteína que acelera reacciones en los seres vivos.","Se daña con el calor.","La catalasa es una."],
+["EQUILIBRIO","equilibrio","Las dos velocidades son iguales.","Es dinámico.","Le Châtelier explica cómo se desplaza."],
+["REVERSIBLE","equilibrio","Reacción que ocurre en los dos sentidos.","Se escribe con doble flecha.","Lo contrario de completa."],
+["AMONIACO","equilibrio","Se produce con nitrógeno e hidrógeno.","El proceso Haber lo fabrica.","Sirve para hacer fertilizantes."],
+["ENTALPIA","termoquimica","Su cambio es el calor a presión constante.","Se escribe con la letra H.","Es negativa en su cambio si la reacción es exotérmica."],
+["EXOTERMICA","termoquimica","Reacción que libera calor.","La combustión es una.","Su ΔH es menor que cero."],
+["CALORIMETRO","termoquimica","Aparato para medir calor.","Un vaso de icopor con tapa puede servir.","Tiene un termómetro."],
+["ENTROPIA","termoquimica","Se escribe con la letra S.","Mide cuántas formas hay de repartir la energía.","Aumenta cuando un líquido se evapora."],
+["ANODO","electroquimica","Electrodo donde ocurre la oxidación.","En una pila es el polo negativo.","El de sacrificio protege los barcos."],
+["CATODO","electroquimica","Electrodo donde ocurre la reducción.","En una pila es el polo positivo.","Ahí se deposita el metal en la electrólisis."],
+["ELECTROLISIS","electroquimica","Usa electricidad para producir una reacción.","Descompone el agua en dos gases.","La ley de Faraday permite calcular la masa."],
+["CORROSION","electroquimica","Daño de un metal por oxidación.","La sal del mar la acelera.","La pintura la evita."],
+["MEZCLA","materia","Varias sustancias juntas.","Puede ser homogénea o heterogénea.","Se separa con métodos físicos."],
+["DESTILACION","materia","Separa por punto de ebullición.","Se evapora y se condensa.","Se usa para refinar petróleo."],
+["DECANTACION","materia","Separa líquidos que no se mezclan.","Aprovecha la densidad.","Sirve para agua y aceite."],
+["DENSIDAD","materia","Masa dividida entre volumen.","Decide si un cuerpo flota.","La del agua es 1 g/mL."],
+["CROMATOGRAFIA","materia","Separa los colores de una tinta.","Se puede hacer con papel.","Cada componente sube a distinta altura."],
+["PICTOGRAMA","laboratorio","Dibujo que avisa un peligro.","En el SGA va en un rombo rojo.","Aparece en las etiquetas."],
+["MENISCO","laboratorio","Curva que forma el líquido en la probeta.","Se lee en el fondo.","Los ojos deben estar a su altura."],
+["EXACTITUD","laboratorio","Cercanía al valor aceptado.","No es lo mismo que precisión.","Se pierde si la balanza no está calibrada."],
+["PIPETA","laboratorio","Instrumento para tomar volúmenes exactos.","Nunca se usa con la boca.","La aforada mide un solo volumen."],
+["COMBURENTE","laboratorio","Aviva el fuego de otros materiales.","El oxígeno lo es.","Su pictograma es una llama sobre un círculo."]);

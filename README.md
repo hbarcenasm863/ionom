@@ -29,6 +29,11 @@ Herramienta web interactiva para el aprendizaje de nomenclatura química inorgá
 | `industria.html` | Química en la industria | Conservación de masa y carga, procesos industriales colombianos, limitante, pureza, rendimiento y experimento con cáscara de huevo (SED 10.°) |
 | `gases.html` | Leyes de los gases | Laboratorio de gases con Boyle, Charles, Gay-Lussac, Avogadro, gas ideal y Dalton; problemas al azar |
 | `soluciones.html` | Soluciones y concentración | Disolución animada, solubilidad, % m/m, % m/v, % v/v, ppm, M, m, X, N y dilución; problemas al azar |
+| `velocidad.html` | Velocidad y equilibrio | Teoría de choques, ley de velocidad, catalizadores, Kc, Q, Le Châtelier y Kps, con simulaciones |
+| `termoquimica.html` | Termoquímica | Calor y temperatura, entalpía, ley de Hess, energías de enlace, entropía y energía libre |
+| `electroquimica.html` | Electroquímica | Oxidación y reducción, pilas, potenciales, electrólisis, Faraday y corrosión |
+| `materia.html` | Materia y mezclas (repaso) | Sustancias puras, mezclas, cambios físicos y químicos, separación y densidad |
+| `seguridad.html` | Seguridad y medición | Pictogramas SGA, accidentes, residuos, exactitud, menisco y cifras significativas |
 | `laboratorio.html` | Laboratorio virtual | 20 prácticas en 3D (modelos hechos en Blender): protocolo paso a paso o diseño propio, muestra distinta por estudiante, ensayos repetidos, incertidumbre, vista de partículas e informe para imprimir o abrir en Word. El docente comprueba los datos con el número de muestra en `docente.html#laboratorio` |
 | `banco.js` | Banco | 681 compuestos y ejercicios (nomenclatura, reacciones, balanceo, mol/masa) + `BANCO_ATOMO` (49 preguntas de teoría atómica y configuración) + `BANCO_ENLACE` (47 preguntas de enlace químico) + `BANCO_PH`, `BANCO_INDUSTRIA`, `BANCO_MODELOS`, `BANCO_GASES` y `BANCO_SOLUCIONES` (135 preguntas de ampliación para 10.°) |
 | `ionom-analytics.gs` | Registro | Google Apps Script para registrar resultados del Modo Estudiante en Google Sheets |
@@ -69,3 +74,7 @@ El proyecto incluye `manifest.json` y `sw.js` para instalación como Progressive
 ---
 
 Desarrollado por **Harvey Bárcenas Morales** · Licencia CC BY-NC 4.0
+
+## Revisar antes de publicar
+
+`node herramientas/revisar-sitio.js` revisa, sin instalar nada, que ninguna página pida un archivo que no existe, que el código no tenga errores de sintaxis y que cada pregunta Saber esté completa.

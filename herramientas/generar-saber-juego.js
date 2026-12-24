@@ -6,7 +6,7 @@
 const fs=require('fs'),vm=require('vm');
 const c={console};c.window=c;vm.createContext(c);
 vm.runInContext(fs.readFileSync('assets/saber-icfes.js','utf8'),c);
-vm.runInContext(fs.readFileSync('banco.js','utf8')+';this.__B={BANCO_ATOMO,BANCO_ENLACE,BANCO_PH,BANCO_INDUSTRIA,BANCO_MODELOS,BANCO_GASES,BANCO_SOLUCIONES}',c);
+vm.runInContext(fs.readFileSync('banco.js','utf8')+';this.__B={BANCO_ATOMO,BANCO_ENLACE,BANCO_PH,BANCO_INDUSTRIA,BANCO_MODELOS,BANCO_GASES,BANCO_SOLUCIONES,BANCO_CINETICA,BANCO_EQUILIBRIO,BANCO_TERMO,BANCO_ELECTRO,BANCO_MATERIA,BANCO_LABO}',c);
 vm.runInContext(fs.readFileSync('assets/docente-datos.js','utf8'),c);
 vm.runInContext(fs.readFileSync('assets/revision-ref.js','utf8'),c);
 const SI=c.SABER_ICFES;

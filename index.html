@@ -620,6 +620,7 @@ html{font-size:var(--base-fs)}
   </div>
   <nav class="drawer-links">
     <a href="index.html" class="active"><span class="dl-icon">🏠</span><span class="dl-name">Inicio</span></a>
+    <a href="materia.html"><span class="dl-icon">🧱</span><span class="dl-name">La Materia y sus Mezclas</span></a>
     <a href="atomo.html"><span class="dl-icon">🪐</span><span class="dl-name">Teoría Atómica</span></a>
     <a href="configuracion.html"><span class="dl-icon">🧬</span><span class="dl-name">Configuración Electrónica</span></a>
     <a href="enlace.html"><span class="dl-icon">🔗</span><span class="dl-name">Enlace Químico</span></a>
@@ -635,12 +636,16 @@ html{font-size:var(--base-fs)}
     <a href="estequiometria.html"><span class="dl-icon">🧮</span><span class="dl-name">Estequiometría</span></a>
     <a href="industria.html"><span class="dl-icon">🏭</span><span class="dl-name">Química en la Industria</span></a>
     <a href="balanceo-avanzado.html"><span class="dl-icon">⚡</span><span class="dl-name">Balanceo Avanzado</span></a>
+    <a href="termoquimica.html"><span class="dl-icon">🔥</span><span class="dl-name">Termoquímica</span></a>
+    <a href="velocidad.html"><span class="dl-icon">⏱️</span><span class="dl-name">Velocidad y Equilibrio</span></a>
+    <a href="electroquimica.html"><span class="dl-icon">🔋</span><span class="dl-name">Electroquímica</span></a>
     <a href="funciones.html"><span class="dl-icon">🧪</span><span class="dl-name">Funciones</span></a>
     <a href="juego.html"><span class="dl-icon">🎮</span><span class="dl-name">Juego</span></a>
     <a href="tabla.html"><span class="dl-icon">📊</span><span class="dl-name">Tabla Periódica</span></a>
     <a href="nomenClash.html"><span class="dl-icon">⚔️</span><span class="dl-name">NomenClash</span></a>
     <a href="batalla.html"><span class="dl-icon">⚓</span><span class="dl-name">Batalla periódica</span></a>
     <a href="simulador.html"><span class="dl-icon">🔬</span><span class="dl-name">Simulador</span></a>
+    <a href="seguridad.html"><span class="dl-icon">🦺</span><span class="dl-name">Seguridad y Medición</span></a>
     <a href="laboratorio.html"><span class="dl-icon">🥽</span><span class="dl-name">Laboratorio virtual</span></a>
     <a href="docente.html"><span class="dl-icon">🗂️</span><span class="dl-name">Generador Docente</span></a>
   </nav>
@@ -1429,6 +1434,7 @@ window.addEventListener('appinstalled', () => {
   ];
   // r: orden en la ruta recomendada (null = desvío opcional: Guía y Simulador)
   var ST=[
+    {id:'materia.html',r:0,n:1,e:'🧱',t:'La Materia y sus Mezclas',d:'Repaso: sustancias puras, mezclas, separación, cambios físicos y químicos y densidad.',nuevo:true},
     {id:'atomo.html',r:1,n:1,e:'🪐',t:'Teoría Atómica',d:'Modelos atómicos, experimentos de Thomson, Rutherford y Bohr, y constructor de átomos.',nuevo:true},
     {id:'configuracion.html',r:2,n:1,e:'🧬',t:'Configuración Electrónica',d:'Números cuánticos, Aufbau, Pauli y Hund, diagrama de Moeller, configurador de cualquier elemento o ion y práctica de orbitales.',nuevo:true},
     {id:'tabla.html',r:3,n:1,e:'📊',t:'Tabla Periódica',d:'118 elementos, historia de la tabla, grupos, periodos, bloques y propiedades periódicas.'},
@@ -1442,22 +1448,26 @@ window.addEventListener('appinstalled', () => {
     {id:'balanceo.html',r:10,n:3,e:'⚖️',t:'Balanceo',d:'Ajusta coeficientes por tanteo, paso a paso.'},
     {id:'ph.html',r:11,n:3,e:'🧪',t:'Ácidos, Bases y pH',d:'Escala de pH, neutralización y el pH del cuerpo, los alimentos y el territorio.',nuevo:true},
     {id:'simulador.html',r:null,n:3,e:'🔬',t:'Simulador',d:'Predice productos de reacción y usa el laboratorio de pH.'},
+    {id:'seguridad.html',r:null,n:4,e:'🦺',t:'Seguridad y Medición',d:'Pictogramas, primeros auxilios, residuos, instrumentos y cifras significativas.',nuevo:true},
     {id:'laboratorio.html',r:null,n:4,e:'🥽',t:'Laboratorio virtual',d:'Veinte prácticas en 3D: mides, registras tus datos y sacas el informe de laboratorio.',nuevo:true},
     {id:'moles.html',r:12,n:4,e:'⚛️',t:'Mol y Masa Molar',d:'n = m/M con factores de conversión.'},
     {id:'gases.html',r:13,n:4,e:'🎈',t:'Leyes de los Gases',d:'Boyle, Charles, Gay-Lussac, Avogadro, gas ideal y Dalton con un laboratorio de partículas.',nuevo:true},
     {id:'soluciones.html',r:14,n:4,e:'🧂',t:'Soluciones y Concentración',d:'Disolución animada, solubilidad, %, ppm, M, m, X, N y dilución.',nuevo:true},
     {id:'estequiometria.html',r:15,n:4,e:'🧮',t:'Estequiometría',d:'Reactivo limitante y rendimiento con cadenas de factores.'},
     {id:'industria.html',r:16,n:4,e:'🏭',t:'Química en la Industria',d:'Masa y carga, limitante, pureza y rendimiento en procesos industriales colombianos.',nuevo:true},
-    {id:'balanceo-avanzado.html',r:17,n:4,e:'⚡',t:'Balanceo Algebraico y Redox',d:'La cumbre: método algebraico y semirreacciones.'}
+    {id:'balanceo-avanzado.html',r:17,n:4,e:'⚡',t:'Balanceo Algebraico y Redox',d:'La cumbre: método algebraico y semirreacciones.'},
+    {id:'termoquimica.html',r:18,n:4,e:'🔥',t:'Termoquímica',d:'Calor, calorimetría, entalpía, energías de enlace, Hess y Gibbs.',nuevo:true},
+    {id:'velocidad.html',r:19,n:4,e:'⏱️',t:'Velocidad y Equilibrio',d:'Choques efectivos, catalizadores, Le Châtelier, Kc y Kps con simulaciones.',nuevo:true},
+    {id:'electroquimica.html',r:20,n:4,e:'🔋',t:'Electroquímica',d:'Pilas, potenciales, electrólisis, Faraday y corrosión.',nuevo:true}
   ];
   // El Juego no es una estación: tiene preguntas de todos los niveles. Cada
   // panel de nivel enlaza a sus temas con juego.html?g=<grupo>, que resalta
   // ese tema en la portada del Juego.
   var JUEGO={
-    1:[['atomo','🪐 Teoría atómica'],['elemento','⚛️ Tabla periódica'],['enlace','🧲 Enlace químico'],['modelos','🔭 Modelos y datos']],
+    1:[['materia','🧱 Materia y mezclas'],['atomo','🪐 Teoría atómica'],['elemento','⚛️ Tabla periódica'],['enlace','🧲 Enlace químico'],['modelos','🔭 Modelos y datos']],
     2:[['ox-anh','💨 Óxidos'],['sal-bin','🔵 Sales binarias'],['ac-ox','⚡ Ácidos oxácidos'],['sal-ox','🟠 Sales oxigenadas'],['all','🔬 Repaso: todos']],
     3:[['reaccion','⚗️ Tipos de reacción'],['reactividad','🔗 Cadena de reactividad'],['balanceo','⚖️ Balanceo'],['acidobase','🧪 Ácidos y bases']],
-    4:[['mol-masa','🔢 Mol y masa molar'],['industria','🏭 Industria'],['gases','🎈 Gases'],['soluciones','🧂 Soluciones']]
+    4:[['mol-masa','🔢 Mol y masa molar'],['industria','🏭 Industria'],['gases','🎈 Gases'],['soluciones','🧂 Soluciones'],['termoquimica','🔥 Termoquímica'],['cinetica','⏱️ Velocidad'],['equilibrio','⚖️ Equilibrio'],['electroquimica','🔋 Electroquímica'],['laboratorio','🦺 Seguridad y medición']]
   };
   var visitas={};
   try{ visitas=JSON.parse(localStorage.getItem('ionom-visitas')||'{}')||{}; }catch(e){}

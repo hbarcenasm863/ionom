@@ -1,5 +1,7 @@
 # IonNom — Estado del Proyecto
 
+> **ARCHIVO HISTÓRICO (septiembre de 2026).** Las cifras y los pendientes de abajo son de esa fecha: el panel docente, el modo sin internet y los temas de 10.° y 11.° ya existen. El estado actual está en `README.md` y los cambios, en `CHANGELOG.md`.
+
 **Colegio Rufino José Cuervo I.E.D. · Bogotá, Colombia**
 **Última actualización:** 2026-09-10
 

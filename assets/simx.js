@@ -6,6 +6,9 @@
    - cambioEstado  (modelos.html)    curva de calentamiento del agua con partículas
    - colisiones    (reacciones.html) choques efectivos, temperatura y catalizador
    - cristal       (enlace.html)     cristal de NaCl en 3D que se gira con el dedo
+   - equilibrio    (velocidad.html)  N₂O₄ ⇌ 2 NO₂: velocidades, Q, Kc y Le Châtelier
+   - perfil        (velocidad, termoquimica) perfil de energía, Eₐ, ΔH y catalizador
+   - electrolisis  (electroquimica.html) celda electrolítica y ley de Faraday
    Se pausan solas cuando no se ven y arrancan en pausa si el sistema pide «reducir movimiento».
    Son MODELOS: simplifican la realidad para mostrar la idea central. ═══ */
 (function(){
@@ -27,7 +30,7 @@ var css='.sx{margin:14px 0;border:1.5px solid #cbd5e1;border-radius:14px;backgro
 '@media(max-width:520px){.sx .sx-rng{flex-wrap:wrap;max-width:100%}.sx .sx-rng input{width:100%;max-width:100%;flex:1 1 160px}}';
 var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 function el(tag,attrs,html){var x=document.createElement(tag);for(var k in attrs||{})x.setAttribute(k,attrs[k]);if(html!=null)x.innerHTML=html;return x;}
-function coma(v,d){return v.toFixed(d).replace('.',',');}
+function coma(v,d){return v.toFixed(d).replace('.',',').replace('-','−');}
 function rnd(a,b){return a+Math.random()*(b-a);}
 function cl(x,a,b){return x<a?a:x>b?b:x;}
 function sm(a,b,x){var t=cl((x-a)/(b-a),0,1);return t*t*(3-2*t);}
@@ -143,7 +146,7 @@ SIMX.pila=function(box){
   function sup(q){return q===1?'⁺':'²⁺';}
   function paso(dt){
     var W=L.W,H=L.H,an=M[par[0]],ca=M[par[1]],V=ca.E-an.E;
-    if(cerrado){mas=Math.min(1,mas+dt*.02);t+=dt;if(Math.random()<dt*(5+V*3))El.push(0);}
+    if(cerrado){mas=Math.min(1,mas+dt*.02);t+=dt;}
     ctx.clearRect(0,0,W,H);ctx.fillStyle='#f8fbff';ctx.fillRect(0,0,W,H);
     var by=H*.5,bh=H*.42,bw=W*.3,x1=W*.08,x2=W*.62;
     [[x1,an,par[0]],[x2,ca,par[1]]].forEach(function(s,i){var x=s[0],m=s[1],nom=s[2];
@@ -151,7 +154,7 @@ SIMX.pila=function(box){
       var ancho=W*.035,ew=i===0?ancho*(1-.5*mas):ancho*(1+.5*mas);var eh=H*.3+bh*.84,yi=by-H*.3;
       if(!R3D.img(ctx,'barra',x+bw*.5-ew/2,yi,ew,eh,{c:m.c})){ctx.fillStyle=m.c;ctx.fillRect(x+bw*.5-ew/2,yi,ew,eh);}
       ctx.fillStyle=m.sol==='#f1f5f9'?'#dcebf7':m.sol;ctx.globalAlpha=.38;ctx.fillRect(x+bw*.5-ew/2,by+bh*.2,ew,eh+yi-by-bh*.2);ctx.globalAlpha=1;
-      txt(ctx,i===0?'ÁNODO (−) · oxidación':'CÁTODO (+) · reducción',x+bw/2,by+bh+16,i===0?'#b91c1c':'#15803d','800 '+Math.max(10,Math.round(W/62))+'px sans-serif','center');
+      txt(ctx,i===0?'ÁNODO (−) · oxidación':'CÁTODO (+) · reducción',x+bw/2,Math.min(by+bh+16,H-5),i===0?'#b91c1c':'#15803d','800 '+Math.max(10,Math.round(W/62))+'px sans-serif','center');
       var ft='800 '+Math.max(11,Math.round(W/50))+'px sans-serif';txt(ctx,nom,x+bw*.5+(i===0?-1:1)*W*.045,by-H*.12,'#0d2d42',ft,i===0?'right':'left');
       /* iones en la solución */
       var n=7;for(var k=0;k<n;k++){var ph=t*(.6+k*.07)+k*1.7,px=x+bw*(.12+.76*((k*.37+(i?0:0))%1)),py=by+bh*(.38+.5*((k*.53)%1)),ox=Math.sin(ph)*5,oy=Math.cos(ph*1.3)*5;
@@ -163,16 +166,16 @@ SIMX.pila=function(box){
     /* puente salino */
     var py=H*.36,sx1=x1+bw*.78,sx2=x2+bw*.22;var gp=(sx2-sx1)/.9*.1;
     if(!R3D.img(ctx,'puente',sx1-gp/2,py-gp*.55,(sx2-sx1)/.9,by+bh*.45-py+gp*.55)){ctx.strokeStyle='#a16207';ctx.lineWidth=H*.045;ctx.beginPath();ctx.moveTo(sx1,by+bh*.4);ctx.lineTo(sx1,py);ctx.lineTo(sx2,py);ctx.lineTo(sx2,by+bh*.4);ctx.stroke();}
-    txt(ctx,'puente salino',(sx1+sx2)/2,py+H*.075,'#a16207','700 11px sans-serif','center');
-    if(cerrado){for(var u=0;u<3;u++){var ph2=((t*.25+u/3)%1);bola(ctx,sx1+(sx2-sx1)*ph2,py-3,6,'#2563eb');bola(ctx,sx2-(sx2-sx1)*ph2,py+3,6,'#ef4444');}}
+    txt(ctx,'puente salino',(sx1+sx2)/2,py+Math.max(24,H*.1),'#a16207','700 11px sans-serif','center');
+    if(cerrado){for(var u=0;u<3;u++){var ph2=((t*.25+u/3)%1);[[sx1+(sx2-sx1)*ph2,py-5,'#7c3aed','+'],[sx2-(sx2-sx1)*ph2,py+7,'#475569','−']].forEach(function(o){bola(ctx,o[0],o[1],6,o[2]);txt(ctx,o[3],o[0],o[1]+4,'#fff','800 11px sans-serif','center');});}}
     /* cable y electrones */
     var wy=by-H*.3,ax=x1+bw*.5,cx=x2+bw*.5,vx=(ax+cx)/2;R3D.vara(ctx,ax,wy,cx,wy,6,'#475569');
-    El=El.map(function(e){return e+dt*(.3);}).filter(function(e){return e<1;});
-    if(cerrado)El.forEach(function(e){var x=ax+(cx-ax)*e;bola(ctx,x,wy,6.5,'#facc15');txt(ctx,'e⁻',x,wy-8,'#a16207','700 10px sans-serif','center');});
+    El=[];for(var ne=W<460?5:8,ie=0;ie<ne;ie++)El.push((t*.22+ie/ne)%1);
+    if(cerrado)El.forEach(function(e){var x=ax+(cx-ax)*e;bola(ctx,x,wy,6.5,'#facc15');if(Math.abs(x-vx)>H*.1+10)txt(ctx,'e⁻',x,wy-8,'#a16207','700 10px sans-serif','center');});
     var rv=H*.1;if(!R3D.img(ctx,'voltimetro',vx-rv,wy-rv,rv*2,rv*2.1)){ctx.fillStyle='#fff';ctx.strokeStyle='#0d2d42';ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(vx,wy,H*.085,0,PI2);ctx.fill();ctx.stroke();}
     txt(ctx,coma(V,2)+' V',vx,wy+5,'#0d2d42','800 '+Math.max(11,Math.round(W/55))+'px sans-serif','center');txt(ctx,'voltímetro',vx,wy-H*.115,'#475569','700 10px sans-serif','center');
     var qa=an.q,qc=ca.q,ea=qa+'e',cat=ca.q,an_=an.q;
-    msg.innerHTML='<b>Ánodo ('+par[0]+'):</b> '+par[0]+' → '+par[0]+sup(an.q)+' + '+an.q+' e⁻ (el electrodo se desgasta). <b>Cátodo ('+par[1]+'):</b> '+par[1]+sup(ca.q)+' + '+ca.q+' e⁻ → '+par[1]+' (el electrodo crece). Los electrones van <b>del ánodo al cátodo</b> por el cable y los iones del puente cierran el circuito. Voltaje = E°cátodo − E°ánodo = '+coma(ca.E,2)+' − ('+coma(an.E,2)+') = <b>'+coma(V,2)+' V</b>.'+(cerrado?'':' Con el circuito abierto el voltímetro marca el potencial, pero no hay corriente.');
+    msg.innerHTML='<b>Ánodo ('+par[0]+'):</b> '+par[0]+' → '+par[0]+sup(an.q)+' + '+an.q+' e⁻ (el electrodo se desgasta). <b>Cátodo ('+par[1]+'):</b> '+par[1]+sup(ca.q)+' + '+ca.q+' e⁻ → '+par[1]+' (el electrodo crece). Los electrones van <b>del ánodo al cátodo</b> por el cable y los iones del puente cierran el circuito: los negativos (−) hacia el ánodo y los positivos (+) hacia el cátodo. Voltaje = E°cátodo − E°ánodo = '+coma(ca.E,2)+' − ('+coma(an.E,2)+') = <b>'+coma(V,2)+' V</b>.'+(cerrado?'':' Con el circuito abierto el voltímetro marca el potencial, pero no hay corriente.');
   }
   var A=animar(L,paso);
 };
@@ -212,15 +215,15 @@ SIMX.cambioEstado=function(box){
       bola(ctx,p.x,p.y,r,modo===0?'#7dd3fc':modo===1?'#3b82f6':'#94a3b8');});
     R3D.vaso(ctx,bx,by,bw,bh);
     if(auto){var fh=H*.075;for(var f=0;f<3;f++)R3D.llama(ctx,bx+bw*(.12+f*.38),by+bh+fh+6,fh,performance.now()/1000+f);}
-    txt(ctx,fase(Q),bx+bw/2,by+bh+H*.115,'#0d2d42','800 '+Math.max(11,Math.round(W/55))+'px sans-serif','center');
+    txt(ctx,fase(Q),bx+bw/2,by+bh+H*.17-Math.max(15,H*.055),'#0d2d42','800 '+Math.max(11,Math.round(W/55))+'px sans-serif','center');
     txt(ctx,coma(tp,1)+' °C',bx+bw/2,by+bh+H*.17,'#b91c1c','800 '+Math.max(13,Math.round(W/45))+'px sans-serif','center');
     /* curva de calentamiento */
     var gx=W*.52,gw=W*.43,gy=H*.82,gh=H*.68;ctx.fillStyle='#fff';ctx.fillRect(gx,gy-gh,gw,gh);ctx.strokeStyle='#94a3b8';ctx.lineWidth=1.5;ctx.strokeRect(gx,gy-gh,gw,gh);
     function X(q){return gx+gw*q/QS[5];}function Y(t){return gy-gh*(t+30)/160;}
-    [-20,0,50,100,120].forEach(function(v){txt(ctx,v+'°',gx-4,Y(v)+4,'#64748b','10px sans-serif','right');ctx.strokeStyle='#e2e8f0';ctx.beginPath();ctx.moveTo(gx,Y(v));ctx.lineTo(gx+gw,Y(v));ctx.stroke();});
+    [-20,0,50,100,120].forEach(function(v){txt(ctx,String(v).replace('-','−')+'°',gx-4,Y(v)+4,'#64748b','10px sans-serif','right');ctx.strokeStyle='#e2e8f0';ctx.beginPath();ctx.moveTo(gx,Y(v));ctx.lineTo(gx+gw,Y(v));ctx.stroke();});
     ctx.strokeStyle='#2563eb';ctx.lineWidth=2.5;ctx.beginPath();for(var q=0;q<=QS[5];q+=10){q?ctx.lineTo(X(q),Y(T(q))):ctx.moveTo(X(q),Y(T(q)));}ctx.stroke();
     bola(ctx,X(Q),Y(tp),7.5,'#dc2626');
-    txt(ctx,'Temperatura',gx,gy-gh-6,'#475569','700 11px sans-serif');txt(ctx,'calor agregado a 1 g de agua (J) →',gx+gw,gy+16,'#475569','700 11px sans-serif','right');
+    txt(ctx,'Temperatura (°C)',gx,gy-gh-6,'#475569','700 11px sans-serif');txt(ctx,W<460?'calor (J/g) →':'calor agregado a 1 g de agua (J) →',gx+gw,gy+16,'#475569','700 11px sans-serif','right');
     txt(ctx,'fusión',X((QS[1]+QS[2])/2),Y(0)-8,'#0369a1','700 10px sans-serif','center');txt(ctx,'ebullición',X((QS[3]+QS[4])/2),Y(100)-8,'#0369a1','700 10px sans-serif','center');
     msg.innerHTML=(Q>QS[1]&&Q<QS[2])?'<b>Fusión:</b> la temperatura se queda en 0 °C mientras entra calor. Ese calor (334 J por gramo) rompe las atracciones del cristal de hielo; las partículas no se mueven más rápido todavía.':
       (Q>QS[3]&&Q<QS[4])?'<b>Ebullición:</b> se queda en 100 °C. Aquí se invierte la mayor cantidad de energía (2256 J por gramo): las partículas se separan por completo y salen como gas.':
@@ -234,16 +237,16 @@ SIMX.cambioEstado=function(box){
    activación). Subir T, concentrar o usar catalizador (Ea menor) aumenta los
    choques efectivos. */
 SIMX.colisiones=function(box){
-  var L=lienzo(box,0.56,'Partículas rojas y azules que chocan; solo reaccionan cuando el choque tiene suficiente energía'),ctx=L.ctx;
+  var L=lienzo(box,box.clientWidth<460?.95:.6,'Partículas rojas y azules que chocan; solo reaccionan cuando el choque tiene suficiente energía'),ctx=L.ctx;
   var Tk=300,n=18,cat=false,P=[],eff=0,tot=0,hist=[],acu=0;
   var c1=fila(box);
-  deslizador(c1,'Temperatura',250,450,10,Tk,function(v){Tk=v;return Math.round(v-273)+' °C';});
+  deslizador(c1,'Temperatura',250,450,10,Tk,function(v){Tk=v;return String(Math.round(v-273)).replace('-','−')+' °C';});
   deslizador(c1,'Cantidad de cada reactivo',6,34,1,n,function(v){var d=v!==n;n=v;if(d)ini();return v+' + '+v;});
   var c2=fila(box);boton(c2,'⚗️ Catalizador: no',function(b){cat=!cat;b.textContent='⚗️ Catalizador: '+(cat?'sí':'no');});
   boton(c2,'↺ Reiniciar',function(){ini();});
   var msg=nota(box,'');
   function gs(){return (Math.random()+Math.random()+Math.random()-1.5)*1.15;}
-  function ph(){return L.H*.7;}
+  function ph(){return L.H*.66;}
   function ini(){P=[];eff=0;tot=0;hist=[];for(var i=0;i<n;i++)['A','B'].forEach(function(k){P.push({k:k,x:rnd(10,L.W-10),y:rnd(10,ph()-10),vx:gs()*90,vy:gs()*90});});}
   ini();
   function paso(dt){
@@ -260,13 +263,13 @@ SIMX.colisiones=function(box){
     ctx.clearRect(0,0,W,H);ctx.fillStyle='#f8fbff';ctx.fillRect(0,0,W,H);
     ctx.fillStyle='#fff';ctx.fillRect(0,0,W,Hh);
     P.forEach(function(p){if(p.k==='C')bola(ctx,p.x,p.y,r*1.25,'#a855f7');else bola(ctx,p.x,p.y,r,p.k==='A'?'#ef4444':'#3b82f6');});R3D.marco(ctx,5,5,W-10,Hh-10,5);
-    txt(ctx,'rojo = A · azul = B · morado = C (producto)',8,Hh+13,'#0d2d42','700 11px sans-serif');
-    var gx=W*.08,gw=W*.55,gy=H-6,g2=gh-30;ctx.strokeStyle='#94a3b8';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(gx,gy-g2);ctx.lineTo(gx,gy);ctx.lineTo(gx+gw,gy);ctx.stroke();
+    txt(ctx,W<460?'A rojo · B azul · C morado':'rojo = A · azul = B · morado = C (producto)',8,Hh+13,'#0d2d42','700 11px sans-serif');
+    var gx=W*.08+12,gw=W*(W<460?.42:.5),gy=H-18,g2=gh-46;txt(ctx,'100',gx-4,gy-g2+4,'#64748b','10px sans-serif','right');txt(ctx,'0',gx-4,gy+3,'#64748b','10px sans-serif','right');txt(ctx,'tiempo →',gx+gw,H-5,'#475569','700 10px sans-serif','right');ctx.strokeStyle='#94a3b8';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(gx,gy-g2);ctx.lineTo(gx,gy);ctx.lineTo(gx+gw,gy);ctx.stroke();
     ctx.strokeStyle='#a855f7';ctx.lineWidth=2.5;ctx.beginPath();hist.forEach(function(h,i){var x=gx+gw*i/160,y=gy-g2*h/100;i?ctx.lineTo(x,y):ctx.moveTo(x,y);});ctx.stroke();
-    txt(ctx,'% de producto vs. tiempo',gx+4,gy-g2-3,'#475569','700 10px sans-serif');
+    txt(ctx,'% de producto',gx,gy-g2-6,'#475569','700 10px sans-serif');
     var fs='700 '+Math.max(11,Math.round(W/60))+'px sans-serif';
-    txt(ctx,'Choques A–B: '+tot,W*.68,Hh+22,'#0d2d42',fs);txt(ctx,'Choques efectivos: '+eff,W*.68,Hh+22+gh*.3,'#7e22ce',fs);txt(ctx,'Efectividad: '+(tot?Math.round(eff/tot*100):0)+' %',W*.68,Hh+22+gh*.6,'#7e22ce',fs);
-    msg.innerHTML='No todos los choques producen reacción: solo los que tienen <b>energía suficiente</b> (energía de activación). <b>Más temperatura</b> → partículas más rápidas → más choques efectivos. <b>Más cantidad</b> → más choques por segundo. Un <b>catalizador</b> baja la energía de activación sin gastarse: más choques sirven.';
+    txt(ctx,'Choques A–B: '+tot,W<460?W-8:W*.68,Hh+22,'#0d2d42',fs,W<460?'right':'left');txt(ctx,'Choques efectivos: '+eff,W<460?W-8:W*.68,Hh+22+gh*.3,'#7e22ce',fs,W<460?'right':'left');txt(ctx,'Efectividad: '+(tot?Math.round(eff/tot*100):0)+' %',W<460?W-8:W*.68,Hh+22+gh*.6,'#7e22ce',fs,W<460?'right':'left');
+    msg.innerHTML='No todos los choques producen reacción: solo los que tienen <b>energía suficiente</b> (la de activación) y una <b>orientación adecuada</b>. Este modelo solo tiene en cuenta la energía. <b>Más temperatura</b> → partículas más rápidas → más choques efectivos. <b>Más cantidad</b> → más choques por segundo. Un <b>catalizador</b> baja la energía de activación sin gastarse: más choques sirven.';
   }
   var A=animar(L,paso);
 };
@@ -305,6 +308,106 @@ SIMX.cristal=function(box){
       'Los iones se alternan en las tres direcciones, así las cargas opuestas quedan cerca y las iguales lejos. Por eso el NaCl es <b>duro, frágil</b> y funde a 801 °C. Fórmula: <b>NaCl</b> es solo la proporción 1 : 1. Arrastra para girarlo.';
   }
   var A=animar(L,paso);
+};
+
+/* ── 6. Equilibrio N₂O₄ ⇌ 2 NO₂ (velocidad.html) ────────────────────────
+   Modelo de velocidades: v directa = k₁[N₂O₄], v inversa = k₂[NO₂]² y k₁/k₂ = Kc.
+   Kc(25 °C) = 4,6×10⁻³ (mol/L) y ΔH° = +57,2 kJ (van 't Hoff). Las partículas se
+   dibujan en proporción a los moles (cada una representa 0,0025 mol). */
+SIMX.equilibrio=function(box){
+  var L=lienzo(box,0.6,'Cilindro con émbolo donde N₂O₄ incoloro y NO₂ pardo se transforman uno en otro, con la gráfica de las dos velocidades'),ctx=L.ctx;
+  var Tc=25,V=1,a=.1,b=0,hist=[],P=[],acu=0,tm=0,ant='Al inicio solo hay N₂O₄: únicamente ocurre la reacción directa.';
+  function K(){return 4.6e-3*Math.exp(-57200/8.314*(1/(Tc+273.15)-1/298.15));}
+  var c1=fila(box),rT=deslizador(c1,'Temperatura',0,100,1,Tc,function(v){if(v!==Tc)ant=v>Tc?'Subiste la temperatura: la reacción directa absorbe calor (endotérmica) y se favorece; K aumenta.':'Bajaste la temperatura: se favorece la reacción inversa, que libera calor; K disminuye.';Tc=v;if(A)A.dibujar();return v+' °C';});
+  var rV=deslizador(c1,'Volumen',.5,2,.1,V,function(v){if(v!==V)ant=v<V?'Redujiste el volumen: sube la presión y se favorece el lado con menos moles de gas (N₂O₄). K no cambia.':'Aumentaste el volumen: baja la presión y se favorece el lado con más moles de gas (NO₂). K no cambia.';V=v;if(A)A.dibujar();return coma(v,1)+' L';});
+  var c2=fila(box);
+  boton(c2,'➕ Agregar NO₂',function(){if(2*a+b>.4){ant='Ya no cabe más gas en el modelo: reinicia para volver a probar.';}else{b+=.04;ant='Agregaste NO₂: se consume una parte y se forma N₂O₄, hasta un nuevo equilibrio. K no cambia.';}A.play();});
+  boton(c2,'➕ Agregar N₂O₄',function(){if(2*a+b>.4){ant='Ya no cabe más gas en el modelo: reinicia para volver a probar.';}else{a+=.03;ant='Agregaste N₂O₄: se consume una parte y se forma NO₂, hasta un nuevo equilibrio. K no cambia.';}A.play();});
+  boton(c2,'↺ Reiniciar',function(){a=.1;b=0;hist=[];tm=0;Tc=25;V=1;rT.value=25;rV.value=1;rT._upd();rV._upd();ant='Al inicio solo hay N₂O₄: únicamente ocurre la reacción directa.';A.play();});
+  var msg=nota(box,''),A=null,ult='';
+  function paso(dt){
+    var W=L.W,H=L.H,k=K(),k2=6,k1=k2*k,vd=0,vi=0;
+    var n=Math.max(1,Math.ceil(dt/.002));for(var s=0;s<n;s++){var ca=a/V,cb=b/V;vd=k1*ca;vi=k2*cb*cb;var d=(vd-vi)*V*dt*9/n;d=Math.max(-b/2,Math.min(a,d));a-=d;b+=2*d;}
+    if(dt===0){vd=k1*a/V;vi=k2*Math.pow(b/V,2);}
+    if(dt>0){acu+=dt;tm+=dt;if(acu>.12){acu=0;hist.push([vd,vi]);if(hist.length>150)hist.shift();}}
+    ctx.clearRect(0,0,W,H);ctx.fillStyle='#f8fbff';ctx.fillRect(0,0,W,H);
+    var bx=W*.05,bw=W*.36,yb=H*.86,hc=H*.72*(V/2)+H*.02,yt=yb-hc,cN=b/V;
+    ctx.fillStyle='#fff';ctx.fillRect(bx,yt,bw,hc);ctx.fillStyle='rgba(154,82,20,'+Math.min(.62,cN*2.6).toFixed(3)+')';ctx.fillRect(bx,yt,bw,hc);
+    var nA=Math.round(a/.0025),nB=Math.round(b/.0025),r=Math.max(3.5,W/150);
+    while(P.length<nA+nB)P.push({x:Math.random(),y:Math.random(),vx:rnd(-1,1),vy:rnd(-1,1)});P.length=nA+nB;
+    var sp=.22*Math.sqrt((Tc+273)/298);
+    P.forEach(function(p,i){p.x+=p.vx*sp*dt;p.y+=p.vy*sp*dt;if(p.x<0){p.x=0;p.vx=Math.abs(p.vx);}if(p.x>1){p.x=1;p.vx=-Math.abs(p.vx);}if(p.y<0){p.y=0;p.vy=Math.abs(p.vy);}if(p.y>1){p.y=1;p.vy=-Math.abs(p.vy);}
+      var x=bx+r*2+p.x*(bw-r*4),y=yt+r*2+p.y*(hc-r*4);if(i<nA){bola(ctx,x-r*.7,y,r,'#93c5fd');bola(ctx,x+r*.7,y,r,'#93c5fd');}else bola(ctx,x,y,r,'#b45309');});
+    ctx.strokeStyle='#64748b';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(bx,H*.1);ctx.lineTo(bx,yb);ctx.lineTo(bx+bw,yb);ctx.lineTo(bx+bw,H*.1);ctx.stroke();
+    ctx.fillStyle='#475569';ctx.fillRect(bx+2,yt-H*.03,bw-4,H*.03);ctx.fillRect(bx+bw*.46,H*.03,bw*.08,Math.max(0,yt-H*.06));
+    var f='700 '+Math.max(10,Math.round(W/62))+'px sans-serif';
+    bola(ctx,bx+6,H*.93,4.5,'#93c5fd');bola(ctx,bx+12,H*.93,4.5,'#93c5fd');txt(ctx,W<420?'N₂O₄':'N₂O₄ (incoloro)',bx+21,H*.93+4,'#0d2d42',f);var lx=bx+bw*(W<420?.5:.58);bola(ctx,lx,H*.93,4.5,'#b45309');txt(ctx,W<420?'NO₂':'NO₂ (pardo)',lx+9,H*.93+4,'#0d2d42',f);
+    /* gráfica de velocidades */
+    var gx=W*.5,gw=W*.46,gy=H*.5,gh=H*.4,mx=1e-9;hist.forEach(function(h){mx=Math.max(mx,h[0],h[1]);});
+    ctx.fillStyle='#fff';ctx.fillRect(gx,gy-gh,gw,gh);ctx.strokeStyle='#94a3b8';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(gx,gy-gh);ctx.lineTo(gx,gy);ctx.lineTo(gx+gw,gy);ctx.stroke();
+    [['#1d4ed8',0,[]],['#b45309',1,[6,4]]].forEach(function(s){ctx.strokeStyle=s[0];ctx.setLineDash(s[2]);ctx.lineWidth=2.6;ctx.beginPath();hist.forEach(function(h,i){var x=gx+gw*i/150,y=gy-gh*.9*h[s[1]]/mx;i?ctx.lineTo(x,y):ctx.moveTo(x,y);});ctx.stroke();});ctx.setLineDash([]);
+    txt(ctx,'velocidad (escala relativa)',gx,gy-gh-5,'#475569',f);txt(ctx,'tiempo →',gx+gw,gy+14,'#475569',f,'right');txt(ctx,'— directa',gx+gw-4,gy-gh+14,'#1d4ed8',f,'right');txt(ctx,'- - inversa',gx+gw-4,gy-gh+30,'#92400e',f,'right');
+    /* barras de concentración */
+    var by=H*.88,bh=H*.26,m=.42;[['[N₂O₄]',a/V,'#60a5fa'],['[NO₂]',b/V,'#b45309']].forEach(function(s,i){var x=gx+gw*(.08+i*.26),hh=Math.min(bh,bh*s[1]/m);ctx.fillStyle=s[2];ctx.fillRect(x,by-hh,gw*.15,hh);txt(ctx,s[0],x+gw*.075,by+15,'#0d2d42',f,'center');txt(ctx,coma(s[1],3),x+gw*.075,by-hh-5,'#0d2d42',f,'center');});
+    ctx.strokeStyle='#94a3b8';ctx.beginPath();ctx.moveTo(gx,by);ctx.lineTo(gx+gw*.5,by);ctx.stroke();txt(ctx,'mol/L',gx,by+30,'#475569',f);
+    var Q=a>0?Math.pow(b/V,2)/(a/V):0,q=Math.abs(Q/k-1)<.04;
+    txt(ctx,'Q = '+Q.toPrecision(2).replace('.',','),gx+gw*.56,by-bh*.75,'#0d2d42',f);txt(ctx,'Kc = '+k.toPrecision(2).replace('.',','),gx+gw*.56,by-bh*.45,'#0d2d42',f);txt(ctx,q?'⇌ equilibrio':W<460?(Q<k?'Q < Kc →':'Q > Kc ←'):Q<k?'Q < Kc: avanza →':'Q > Kc: retrocede ←',gx+gw*.56,by-bh*.12,q?'#15803d':'#b91c1c',f);
+    var h=ant+(q?' <b>Ahora hay equilibrio:</b> las dos velocidades son iguales y las concentraciones ya no cambian, pero las dos reacciones siguen ocurriendo.':' <b>Todavía no hay equilibrio:</b> una de las dos velocidades es mayor.');if(h!==ult){ult=h;msg.innerHTML=h;}
+  }
+  A=animar(L,paso);botonPausa(A,c2);
+};
+
+/* ── 7. Perfil de energía: Eₐ, ΔH y catalizador (velocidad, termoquímica) ── */
+SIMX.perfil=function(box){
+  var L=lienzo(box,box.clientWidth<460?.78:.56,'Diagrama de energía de una reacción: reactivos, estado de transición y productos'),ctx=L.ctx;
+  var dH=-80,Ea=70,cat=false,t=0,A=null,ult='';var c1=fila(box);
+  deslizador(c1,'ΔH de la reacción',-130,130,10,dH,function(v){dH=v;if(rE){rE.min=Math.max(20,v+20);if(Ea<+rE.min)Ea=+rE.min;rE.value=Ea;}if(A)A.dibujar();return (v>0?'+':v<0?'−':'')+Math.abs(v)+' kJ';});
+  var rE=deslizador(c1,'Energía de activación',20,170,10,Ea,function(v){Ea=v;if(A)A.dibujar();return Math.max(v,dH>0?dH+20:0)+' kJ';});
+  var c2=fila(box);boton(c2,'⚗️ Catalizador: no',function(b){cat=!cat;b.textContent='⚗️ Catalizador: '+(cat?'sí':'no');A.play();});
+  var msg=nota(box,'');
+  function paso(dt){t+=dt*.22;var W=L.W,H=L.H,E=Math.max(Ea,dH>0?dH+20:0),Ec=Math.max(E*.55,dH>0?dH+8:0);rE.nextSibling.textContent=E+' kJ';
+    ctx.clearRect(0,0,W,H);ctx.fillStyle='#f8fbff';ctx.fillRect(0,0,W,H);
+    var gx=W*.09,gw=W*.86,Y=function(e){return H*.47-e/170*H*.37;},X=function(u){return gx+gw*u;};
+    function cv(e){return function(u){if(u<.22)return 0;if(u>.78)return dH;if(u<.5)return e*sm(.22,.5,u);return dH+(e-dH)*(1-sm(.5,.78,u));};}
+    ctx.strokeStyle='#94a3b8';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(gx,H*.05);ctx.lineTo(gx,H*.9);ctx.lineTo(gx+gw,H*.9);ctx.stroke();
+    function traza(fn,c,d){ctx.strokeStyle=c;ctx.lineWidth=3;ctx.setLineDash(d||[]);ctx.beginPath();for(var u=0;u<=1.001;u+=.01){u?ctx.lineTo(X(u),Y(fn(u))):ctx.moveTo(X(u),Y(fn(u)));}ctx.stroke();ctx.setLineDash([]);}
+    traza(cv(E),'#1d4ed8');if(cat)traza(cv(Ec),'#15803d',[7,5]);
+    var f='700 '+Math.max(10,Math.round(W/60))+'px sans-serif';
+    function flecha(x,e1,e2,c,tx,al){ctx.strokeStyle=c;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x,Y(e1));ctx.lineTo(x,Y(e2));var s=e2>e1?1:-1;ctx.moveTo(x-5,Y(e2)+7*s);ctx.lineTo(x,Y(e2));ctx.lineTo(x+5,Y(e2)+7*s);ctx.stroke();if(al==='c')txt(ctx,tx,x,Y(e2)-10,c,f,'center');else txt(ctx,tx,x+(al==='right'?-8:8),Y((e1+e2)/2)+4,c,f,al);}
+    ctx.strokeStyle='#cbd5e1';ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(X(0),Y(0));ctx.lineTo(X(1),Y(0));ctx.stroke();ctx.setLineDash([]);
+    flecha(X(.5),0,E,'#1d4ed8','Eₐ = '+E+' kJ','c');if(cat){flecha(X(.44),0,Ec,'#15803d','','right');txt(ctx,'Eₐ con catalizador = '+Math.round(Ec)+' kJ',X(.6),Y(0)+(dH>0?32:17),'#15803d',f,'right');}
+    if(dH){flecha(X(.96),0,dH,dH<0?'#b91c1c':'#7e22ce','','right');txt(ctx,'ΔH = '+(dH>0?'+':'−')+Math.abs(dH)+' kJ',X(1),Y(0)+(dH<0?-8:17),dH<0?'#b91c1c':'#7e22ce',f,'right');}
+    txt(ctx,'reactivos',X(.02),Y(0)-8,'#0d2d42',f);txt(ctx,'productos',X(.93),Y(dH)+(dH<0?16:-9),'#0d2d42',f,'right');txt(ctx,'energía',gx+6,H*.05+8,'#475569',f);txt(ctx,'avance de la reacción →',gx+gw,H*.9+16,'#475569',f,'right');
+    var u=t%1;bola(ctx,X(u),Y((cat?cv(Ec):cv(E))(u))-8,8,'#f59e0b');
+    var h=(dH<0?'<b>Exotérmica (ΔH &lt; 0):</b> los productos tienen menos energía que los reactivos; la diferencia sale como calor.':dH>0?'<b>Endotérmica (ΔH &gt; 0):</b> los productos tienen más energía que los reactivos; hay que darle energía al sistema.':'<b>ΔH = 0:</b> reactivos y productos tienen la misma energía.')+' La Eₐ es la «loma» que hay que subir: decide qué tan <b>rápida</b> es la reacción, no cuánto calor libera.'+(cat?' El catalizador ofrece otro camino con menor Eₐ. <b>ΔH no cambia.</b>':'');if(h!==ult){ult=h;msg.innerHTML=h;}
+  }
+  A=animar(L,paso);
+};
+
+/* ── 8. Electrólisis de CuCl₂ con electrodos de grafito (electroquimica.html) ──
+   Ley de Faraday: m = I·t·M ÷ (n·F), con F = 96.485 C/mol y M(Cu) = 63,55 g/mol. */
+SIMX.electrolisis=function(box){
+  var L=lienzo(box,0.6,'Celda electrolítica con una fuente: en el cátodo se deposita cobre y en el ánodo salen burbujas de cloro'),ctx=L.ctx;
+  var I=2,on=true,tr=0,t=0,B=[],Io=[],A=null;for(var i=0;i<18;i++)Io.push({c:i%3===0,x:Math.random(),y:Math.random(),f:Math.random()*6});
+  var c1=fila(box);deslizador(c1,'Corriente',.5,5,.5,I,function(v){I=v;if(A)A.dibujar();return coma(v,1)+' A';});
+  var bO=boton(c1,'🔌 Fuente encendida',function(b){on=!on;b.textContent=on?'🔌 Fuente encendida':'⛔ Fuente apagada';A.play();});
+  boton(c1,'↺ Reiniciar',function(){tr=0;q=0;B=[];A.play();});var msg=nota(box,'');
+  function paso(dt){var act=on&&tr<120;t+=dt;if(act){tr=Math.min(120,tr+dt*4);q+=I*dt*240;}
+    var W=L.W,H=L.H,m=q*63.55/(2*96485);
+    ctx.clearRect(0,0,W,H);ctx.fillStyle='#f8fbff';ctx.fillRect(0,0,W,H);
+    var bx=W*.2,bw=W*.6,by=H*.34,bh=H*.52;R3D.liquido(ctx,bx,by+bh*.16,bw,bh*.84,'#60a5fa',.55);
+    var xa=bx+bw*.24,xc=bx+bw*.76,ew=W*.035,yt=H*.2,yb=by+bh*.86;ctx.fillStyle='#334155';ctx.fillRect(xa-ew/2,yt,ew,yb-yt);ctx.fillRect(xc-ew/2,yt,ew,yb-yt);
+    var g=Math.min(W*.03,2+m*2.2);ctx.fillStyle='#c2410c';if(m>0)ctx.fillRect(xc-ew/2-g/2,by+bh*.25,ew+g,yb-by-bh*.25+2);
+    Io.forEach(function(p){var dir=p.c?1:-1;if(act)p.x+=dir*dt*.07*I*.6;p.f+=dt*2;if(p.x>1)p.x=0;if(p.x<0)p.x=1;var x=xa+ew+(xc-xa-ew*2)*p.x,y=by+bh*(.3+.55*p.y)+Math.sin(p.f)*4;bola(ctx,x,y,W/75,p.c?'#ea8a3a':'#22c55e');txt(ctx,p.c?'2+':'−',x,y+4,'#fff','800 '+Math.max(9,Math.round(W/85))+'px sans-serif','center');});
+    if(act&&Math.random()<dt*I*5)B.push({x:xa+rnd(-1,1)*ew,y:yb-rnd(0,bh*.5)});B=B.filter(function(o){o.y-=dt*H*.18;return o.y>by+bh*.17;});ctx.strokeStyle='#4d7c0f';ctx.lineWidth=1.4;B.forEach(function(o){ctx.beginPath();ctx.arc(o.x,o.y,4,0,PI2);ctx.stroke();});
+    R3D.vaso(ctx,bx,by,bw,bh);
+    var wy=H*.1;ctx.strokeStyle='#475569';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(xa,yt);ctx.lineTo(xa,wy);ctx.lineTo(xc,wy);ctx.lineTo(xc,yt);ctx.stroke();
+    ctx.fillStyle='#0d2d42';ctx.fillRect(W*.5-W*.09,wy-H*.05,W*.18,H*.1);var f='800 '+Math.max(10,Math.round(W/60))+'px sans-serif';txt(ctx,'+  '+(on?coma(I,1)+' A':'0 A')+'  −',W*.5,wy+4,'#fff',f,'center');
+    if(act)for(var k=0;k<3;k++){var u=(t*.35+k/3)%1;bola(ctx,xa,yt-(yt-wy)*u,5,'#facc15');bola(ctx,xc,wy+(yt-wy)*u,5,'#facc15');}
+    txt(ctx,W<420?'ÁNODO (+)':'ÁNODO (+) · oxidación',xa,H*.925,'#b91c1c',f,'center');txt(ctx,W<420?'CÁTODO (−)':'CÁTODO (−) · reducción',xc,H*.925,'#15803d',f,'center');txt(ctx,'2 Cl⁻ → Cl₂ + 2 e⁻',W<420?xa-W*.05:xa,H*.985,'#0d2d42',f,'center');txt(ctx,'Cu²⁺ + 2 e⁻ → Cu',W<420?xc+W*.06:xc,H*.985,'#0d2d42',f,'center');
+    acu2+=dt;if(acu2>.3||!msg.innerHTML||dt===0){acu2=0;msg.innerHTML='Carga que ha pasado: <b>'+Math.round(q).toLocaleString('es-CO')+' C</b> → '+coma(q/96485,4)+' mol de electrones → <b>'+coma(m,2)+' g de cobre</b> depositados. Se divide entre 2 porque cada Cu²⁺ necesita 2 electrones. El tiempo va acelerado: cada segundo tuyo son 4 minutos de la celda'+(tr>=120?' (terminó el ensayo de 2 horas: reinicia).':'.')+' Aquí la electricidad <b>obliga</b> a ocurrir una reacción que no ocurre sola.';}
+  }
+  var q=0,acu2=0;A=animar(L,paso);
 };
 
 function iniciar(){document.querySelectorAll('[data-simx]').forEach(function(b){if(b.dataset.listo)return;b.dataset.listo='1';b.classList.add('sx');

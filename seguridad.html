@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<script>/* iOS: con «Bloquear todas las cookies» o en modo privado, usar localStorage/sessionStorage lanza un error que detenía el script de la página. Si no funcionan, se reemplazan por un almacén en memoria. */(function(){function M(){var d={};return{getItem:function(k){return Object.prototype.hasOwnProperty.call(d,k)?d[k]:null},setItem:function(k,v){d[k]=String(v)},removeItem:function(k){delete d[k]},clear:function(){d={}},key:function(i){return Object.keys(d)[i]||null},get length(){return Object.keys(d).length}}}['localStorage','sessionStorage'].forEach(function(n){try{var s=window[n];s.setItem('__ionom','1');s.removeItem('__ionom')}catch(e){try{Object.defineProperty(window,n,{value:M(),configurable:true})}catch(e2){}}})})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0d4a73">
+<link rel="icon" type="image/png" href="assets/iononpwa.png">
+<link rel="apple-touch-icon" href="assets/iononpwa.png">
+<title>IonNom — Seguridad y medición en el laboratorio</title>
+<meta name="description" content="Normas de seguridad, pictogramas SGA, etiquetas, primeros auxilios, residuos, exactitud, precisión, lectura del menisco y cifras significativas.">
+<link rel="stylesheet" href="assets/shared-tokens.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,700;0,900;1,700&family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+
+
+
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font-family:var(--sans);min-height:100vh;line-height:1.65}
+.app{max-width:100%;margin:0 auto;padding:0 18px 80px}
+
+/* ── HAMBURGER NAV ── */
+.site-nav{display:flex;align-items:center;justify-content:space-between;background:var(--nav);padding:0 16px;height:48px;position:sticky;top:0;z-index:200;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.nav-brand{color:#fff;font-weight:800;font-size:.95rem;font-style:italic;letter-spacing:-.02em;text-decoration:none;white-space:nowrap;display:flex;align-items:center;gap:8px}
+.nav-brand em{color:var(--gold);font-style:normal}
+.nav-brand img{height:30px;vertical-align:middle}
+.nav-right{display:flex;align-items:center;gap:6px}
+.theme-btn,.ham-btn{background:none;border:1.5px solid rgba(255,255,255,.3);border-radius:8px;padding:5px 9px;color:rgba(255,255,255,.85);cursor:pointer;font-size:1rem;line-height:1;transition:background .15s}
+.theme-btn:hover,.ham-btn:hover{background:rgba(255,255,255,.15)}
+/* Drawer overlay */
+.nav-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:300;animation:fadeOverlay .2s ease}
+.nav-overlay.open{display:block}
+@keyframes fadeOverlay{from{opacity:0}to{opacity:1}}
+/* Drawer panel */
+.nav-drawer{position:fixed;top:0;right:-280px;width:260px;height:100vh;background:var(--nav);z-index:301;transition:right .25s cubic-bezier(.4,0,.2,1);overflow-y:auto;display:flex;flex-direction:column;box-shadow:-4px 0 24px rgba(0,0,0,.4)}
+.nav-drawer.open{right:0}
+.drawer-header{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid rgba(255,255,255,.12)}
+.drawer-brand{color:#fff;font-weight:800;font-size:1rem;font-style:italic}
+.drawer-brand em{color:var(--gold);font-style:normal}
+.drawer-close{background:none;border:none;color:rgba(255,255,255,.7);font-size:1.3rem;cursor:pointer;padding:4px 8px;border-radius:6px;line-height:1}
+.drawer-close:hover{background:rgba(255,255,255,.12);color:#fff}
+.drawer-links{display:flex;flex-direction:column;padding:10px 8px;gap:2px;flex:1}
+.drawer-links a{display:flex;align-items:center;gap:10px;color:rgba(255,255,255,.8);text-decoration:none;font-size:.88rem;font-weight:600;padding:10px 12px;border-radius:10px;transition:background .15s,color .15s}
+.drawer-links a:hover{background:rgba(255,255,255,.1);color:#fff}
+.drawer-links a.active{background:rgba(255,255,255,.18);color:#fff}
+.drawer-links a .dl-icon{font-size:1.05rem;width:22px;text-align:center;flex-shrink:0}
+.drawer-links a .dl-name{flex:1}
+
+.page-hdr{padding:32px 0 24px;border-bottom:2px solid var(--brd);margin-bottom:28px}
+.page-hdr h1{font-family:var(--serif);font-size:1.7rem;font-weight:700;font-style:italic;letter-spacing:-.03em;margin-bottom:6px}
+.page-hdr p{font-size:.88rem;color:var(--tx2)}
+.quick-practice{display:inline-flex;align-items:center;gap:6px;margin:-16px 0 24px;padding:9px 16px;background:var(--an);color:#fff;font-size:.84rem;font-weight:700;border:none;border-radius:var(--rs);box-shadow:var(--sh);cursor:pointer;text-decoration:none}
+.quick-practice:hover{filter:brightness(1.08)}
+.menu-float-btn{position:fixed;bottom:18px;right:18px;z-index:50;width:46px;height:46px;display:flex;align-items:center;justify-content:center;background:var(--nav);color:#fff;border-radius:50%;font-size:1.2rem;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.3);text-decoration:none}
+.menu-float-btn:hover{filter:brightness(1.1)}
+
+.sect{background:var(--surf);border:2px solid var(--brd);border-radius:var(--r);padding:24px 28px;margin-bottom:20px;box-shadow:var(--sh)}
+.sect h2{font-size:1.15rem;font-weight:800;color:var(--tx);margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--brd)}
+.sect h3{font-size:.88rem;font-weight:800;color:var(--dimmer);margin:18px 0 8px;text-transform:uppercase;letter-spacing:.06em}
+.sect p{font-size:.88rem;color:var(--tx2);line-height:1.72;margin-bottom:10px}
+.sect ul,.sect ol{margin-left:20px;margin-bottom:12px}
+.sect li{font-size:.86rem;color:var(--tx2);line-height:1.65;margin-bottom:5px}
+.sect strong{color:var(--tx)}
+.sect code{background:var(--cat-b);padding:2px 6px;border-radius:4px;font-family:var(--mono);font-size:.82rem;color:var(--cat-t)}
+
+.info-box{background:var(--an-b);border-left:4px solid var(--an);border-radius:var(--rs);padding:12px 16px;margin:12px 0;font-size:.84rem;color:var(--an-t)}
+.warn-box{background:var(--warn-b);border-left:4px solid var(--warn);border-radius:var(--rs);padding:12px 16px;margin:12px 0;font-size:.84rem;color:var(--warn-t)}
+.ok-box{background:var(--ok-b);border-left:4px solid var(--ok);border-radius:var(--rs);padding:12px 16px;margin:12px 0;font-size:.84rem;color:var(--ok-t)}
+
+/* BIG FORMULA */
+.big-formula{text-align:center;background:var(--an-b);border:2px solid var(--an);border-radius:var(--r);padding:22px;margin:16px 0}
+.big-formula .lhs{font-family:var(--mono);font-size:2rem;font-weight:800;color:var(--an-t)}
+.big-formula .sub{font-size:.8rem;color:var(--an-t);margin-top:6px}
+.big-formula .lhs{text-wrap:balance}
+@media(max-width:480px){.big-formula{padding:16px 10px}.big-formula .lhs{font-size:1.05rem}}
+
+/* FACTOR CHAIN */
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-family:var(--mono);font-size:.85rem;margin:12px 0;padding:12px 16px;background:var(--surf2);border-radius:var(--rs);border:1.5px solid var(--brd2)}
+.chain-val{font-weight:700;color:var(--cat-t);background:var(--cat-b);padding:4px 9px;border-radius:6px;border:1.5px solid var(--cat)}
+.chain-factor{display:inline-flex;flex-direction:column;align-items:center;gap:1px;border:1.5px solid var(--an);border-radius:6px;padding:4px 10px;background:var(--an-b)}
+.chain-num{color:var(--an-t);font-weight:700;border-bottom:1.5px solid var(--an);padding-bottom:2px;width:100%;text-align:center}
+.chain-den{color:var(--an-t)}
+.chain-arrow{color:var(--dim);font-size:1.1rem}
+.chain-result{font-weight:800;color:var(--ok-t);background:var(--ok-b);padding:4px 9px;border-radius:6px;border:1.5px solid var(--ok)}
+
+/* MM TABLE */
+.tbl{width:100%;border-collapse:collapse;margin-bottom:16px;font-size:.83rem}
+.tbl th,.tbl td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--brd)}
+.tbl th{background:var(--an-b);font-weight:700;color:var(--an-t);font-size:.76rem;letter-spacing:.01em}
+.tbl tr:hover td{background:var(--surf2)}
+.tbl code{background:var(--cat-b);color:var(--cat-t);padding:2px 6px;border-radius:4px;font-family:var(--mono);font-size:.8rem}
+
+/* PROGRESS (mismo patrón visual que funciones.html) */
+.progress-bar{height:6px;background:var(--brd);border-radius:3px;margin-bottom:6px;overflow:hidden}
+.progress-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--an),var(--oh));border-radius:3px;transition:width .3s}
+.progress-label{font-size:.75rem;color:var(--dimmer);text-align:right;margin-bottom:12px}
+
+/* QUIZ */
+.quiz-sect{border-top:3px solid var(--ok)!important}
+.mq-q{font-size:.9rem;font-weight:700;color:var(--tx);margin-bottom:12px;line-height:1.5}
+.mq-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.mq-btn{padding:10px 12px;border:2px solid var(--brd);border-radius:8px;background:var(--surf);color:var(--tx);font-family:var(--mono);font-size:.88rem;cursor:pointer;text-align:center;font-weight:700;transition:border-color .15s,background .15s}
+.mq-btn:hover:not(:disabled){border-color:var(--an);background:var(--an-b)}
+.mq-correct{background:var(--ok-b)!important;border-color:var(--ok)!important;color:var(--ok-t)!important}
+.mq-wrong{background:var(--err-b)!important;border-color:var(--err)!important;color:var(--err-t)!important}
+.mq-fb{font-size:.82rem;min-height:20px;color:var(--tx);margin-top:8px}
+.mq-next{margin-top:10px;padding:8px 16px;background:var(--an);color:#fff;border:none;border-radius:8px;font-weight:700;font-size:.82rem;cursor:pointer;display:none}
+
+footer{text-align:center;padding:24px 0;border-top:1px solid var(--brd);font-size:.77rem;color:var(--dimmer);margin-top:16px}
+footer a{color:var(--an-t);text-decoration:none;font-weight:600}
+.tts-btn{background:none;border:1px solid #d0e6f5;border-radius:20px;padding:3px 10px;font-size:.72rem;color:#3a5568;cursor:pointer;margin-left:8px;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center}
+.tts-btn:hover{background:rgba(0,0,0,.05)}
+
+/* ── Tamaño de letra adaptable ── */
+:root{--base-fs:16px}
+html{font-size:var(--base-fs)}
+.font-ctrl{display:flex;align-items:center;gap:2px;background:rgba(255,255,255,.1);border-radius:8px;padding:2px}
+.font-btn{background:none;border:none;color:rgba(255,255,255,.8);font-size:.8rem;font-weight:800;padding:4px 8px;cursor:pointer;border-radius:6px;line-height:1;transition:background .15s;font-family:var(--sans,'Trebuchet MS',sans-serif)}
+.font-btn:hover{background:rgba(255,255,255,.2);color:#fff}
+</style>
+<link rel="stylesheet" href="assets/ionom.css">
+<link rel="stylesheet" href="assets/sed10.css">
+</head>
+<body>
+<nav class="site-nav">
+  <a href="index.html" class="nav-brand">
+    <img src="assets/iononpwa.png" alt="IonNom">
+    Ion<em>Nom</em>
+  </a>
+  <div class="nav-right">
+    <button class="theme-btn" id="theme-btn" aria-label="Cambiar tema" title="Cambiar tema">🌙</button>
+    <div class="font-ctrl" title="Tamaño de letra">
+    <button class="font-btn" onclick="fontDec()" aria-label="Reducir letra">A−</button>
+    <span class="font-btn" id="font-disp" style="pointer-events:none;opacity:.6;font-size:.72rem">A16</span>
+    <button class="font-btn" onclick="fontInc()" aria-label="Aumentar letra">A+</button>
+  </div>
+    <button class="ham-btn" id="ham-btn" aria-label="Menú" title="Menú">☰</button>
+  </div>
+</nav>
+<!-- Overlay + Drawer -->
+<div class="nav-overlay" id="nav-overlay"></div>
+<div class="nav-drawer" id="nav-drawer">
+  <div class="drawer-header">
+    <span class="drawer-brand">Ion<em>Nom</em></span>
+    <button class="drawer-close" id="drawer-close">✕</button>
+  </div>
+  <nav class="drawer-links">
+    <a href="index.html"><span class="dl-icon">🏠</span><span class="dl-name">Inicio</span></a>
+    <a href="materia.html"><span class="dl-icon">🧱</span><span class="dl-name">La Materia y sus Mezclas</span></a>
+    <a href="atomo.html"><span class="dl-icon">🪐</span><span class="dl-name">Teoría Atómica</span></a>
+    <a href="configuracion.html"><span class="dl-icon">🧬</span><span class="dl-name">Configuración Electrónica</span></a>
+    <a href="enlace.html"><span class="dl-icon">🔗</span><span class="dl-name">Enlace Químico</span></a>
+    <a href="modelos.html"><span class="dl-icon">🔭</span><span class="dl-name">Modelos, Leyes y Datos</span></a>
+    <a href="teoria.html"><span class="dl-icon">📖</span><span class="dl-name">Nomenclatura</span></a>
+    <a href="guia.html"><span class="dl-icon">📘</span><span class="dl-name">Guías descargables</span></a>
+    <a href="reacciones.html"><span class="dl-icon">⚗️</span><span class="dl-name">Tipos de Reacción</span></a>
+    <a href="balanceo.html"><span class="dl-icon">⚖️</span><span class="dl-name">Balanceo</span></a>
+    <a href="ph.html"><span class="dl-icon">🧪</span><span class="dl-name">Ácidos, Bases y pH</span></a>
+    <a href="moles.html"><span class="dl-icon">⚛️</span><span class="dl-name">Mol y Masa Molar</span></a>
+    <a href="gases.html"><span class="dl-icon">🎈</span><span class="dl-name">Leyes de los Gases</span></a>
+    <a href="soluciones.html"><span class="dl-icon">🧂</span><span class="dl-name">Soluciones y Concentración</span></a>
+    <a href="estequiometria.html"><span class="dl-icon">🧮</span><span class="dl-name">Estequiometría</span></a>
+    <a href="industria.html"><span class="dl-icon">🏭</span><span class="dl-name">Química en la Industria</span></a>
+    <a href="balanceo-avanzado.html"><span class="dl-icon">⚡</span><span class="dl-name">Balanceo Avanzado</span></a>
+    <a href="termoquimica.html"><span class="dl-icon">🔥</span><span class="dl-name">Termoquímica</span></a>
+    <a href="velocidad.html"><span class="dl-icon">⏱️</span><span class="dl-name">Velocidad y Equilibrio</span></a>
+    <a href="electroquimica.html"><span class="dl-icon">🔋</span><span class="dl-name">Electroquímica</span></a>
+    <a href="funciones.html"><span class="dl-icon">🧪</span><span class="dl-name">Funciones</span></a>
+    <a href="juego.html"><span class="dl-icon">🎮</span><span class="dl-name">Juego</span></a>
+    <a href="tabla.html"><span class="dl-icon">📊</span><span class="dl-name">Tabla Periódica</span></a>
+    <a href="nomenClash.html"><span class="dl-icon">⚔️</span><span class="dl-name">NomenClash</span></a>
+    <a href="batalla.html"><span class="dl-icon">⚓</span><span class="dl-name">Batalla periódica</span></a>
+    <a href="simulador.html"><span class="dl-icon">🔬</span><span class="dl-name">Simulador</span></a>
+    <a href="seguridad.html" class="active"><span class="dl-icon">🦺</span><span class="dl-name">Seguridad y Medición</span></a>
+    <a href="laboratorio.html"><span class="dl-icon">🥽</span><span class="dl-name">Laboratorio virtual</span></a>
+    <a href="docente.html"><span class="dl-icon">🗂️</span><span class="dl-name">Generador Docente</span></a>
+  </nav>
+</div>
+
+<div class="app">
+  <div class="page-hdr">
+    <h1>🦺 Seguridad y medición en el laboratorio</h1>
+    <p>Lo que hay que saber antes de la primera práctica: qué significa cada rombo rojo, qué hacer si algo sale mal, a dónde van los residuos y cómo escribir una medida que otro pueda creer.</p>
+  </div>
+
+  <a href="#practica" class="quick-practice" onclick="document.getElementById('practica').scrollIntoView({behavior:'smooth'});return false;">⬇️ Ir directo a la práctica</a>
+  <div class="sect">
+    <h2>Palabras clave de esta página <button class="tts-btn" onclick="speakText(this)" data-text="Antes de empezar, aprende las palabras clave. Toca cada tarjeta para ver su significado.">🔊 Escuchar</button></h2>
+    <div class="glos">
+      <button type="button"><b>SGA</b><span class="hint">Toca para ver</span><span class="def">Sistema Globalmente Armonizado: los mismos dibujos y frases de peligro en casi todo el mundo. En Colombia lo adoptó el Decreto 1496 de 2018.</span></button>
+      <button type="button"><b>Ficha de datos de seguridad</b><span class="hint">Toca para ver</span><span class="def">Documento con los peligros, primeros auxilios y manejo de un reactivo.</span></button>
+      <button type="button"><b>Peligro y riesgo</b><span class="hint">Toca para ver</span><span class="def">Peligro: el daño que puede causar una sustancia. Riesgo: la probabilidad de que ocurra según cómo la uses.</span></button>
+      <button type="button"><b>Exactitud</b><span class="hint">Toca para ver</span><span class="def">Qué tan cerca está la medida del valor aceptado.</span></button>
+      <button type="button"><b>Precisión</b><span class="hint">Toca para ver</span><span class="def">Qué tan parecidas son las medidas repetidas.</span></button>
+      <button type="button"><b>Incertidumbre</b><span class="hint">Toca para ver</span><span class="def">El rango en el que puede estar el valor real: 25,0 ± 0,1 mL.</span></button>
+      <button type="button"><b>Cifras significativas</b><span class="hint">Toca para ver</span><span class="def">Los dígitos que se conocen con certeza más uno estimado.</span></button>
+    </div>
+  </div>
+
+  <div class="sect">
+    <h2>Diez reglas antes de tocar un reactivo <button class="tts-btn" onclick="speakText(this)" data-text="Usa gafas y bata, recoge el cabello, no pruebes ni huelas directamente los reactivos, y agrega siempre el ácido sobre el agua.">🔊 Escuchar</button></h2>
+    <div class="meta">Al terminar podrás explicar el porqué de cada regla, no solo repetirla.</div>
+    <div style="overflow-x:auto"><table class="tbl">
+      <thead><tr><th>Regla</th><th>¿Por qué?</th></tr></thead>
+      <tbody>
+        <tr><td>Gafas y bata siempre, aunque tú ya hayas terminado</td><td>La salpicadura puede venir de otro equipo</td></tr>
+        <tr><td>Cabello recogido y zapatos cerrados</td><td>El cabello suelto se puede prender con la llama y los derrames caen sobre los pies</td></tr>
+        <tr><td>Lee la etiqueta dos veces</td><td>Los frascos se parecen; los reactivos no</td></tr>
+        <tr><td>No pruebes nada ni pipetees con la boca</td><td>Unas gotas pueden intoxicarte</td></tr>
+        <tr><td>Huele abanicando con la mano, solo si el docente lo indica</td><td>Así llega poco vapor</td></tr>
+        <tr><td><strong>El ácido sobre el agua</strong>, despacio y agitando</td><td>Al diluirse libera mucho calor; si cae agua sobre ácido concentrado, puede hervir y salpicar</td></tr>
+        <tr><td>No devuelvas al frasco lo que sobró</td><td>Contamina todo el frasco</td></tr>
+        <tr><td>El tubo que calientas no apunta a nadie</td><td>El líquido puede salir de golpe</td></tr>
+        <tr><td>Vidrio caliente y vidrio frío se ven iguales: usa pinzas</td><td>Es la quemadura más común</td></tr>
+        <tr><td>Avisa <strong>todo</strong> accidente y lávate las manos al salir</td><td>Actuar en los primeros segundos evita daños</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="sect">
+    <h2>Los nueve pictogramas del SGA <button class="tts-btn" onclick="speakText(this)" data-text="Cada rombo rojo avisa un tipo de peligro. Un producto puede tener varios.">🔊 Escuchar</button></h2>
+    <div class="meta">Al terminar podrás leer el rombo de cualquier producto del laboratorio o de tu casa.</div>
+    <div class="pics"><div class="pic"><svg viewBox="0 0 100 100" width="84" height="84" role="img" aria-label="Pictograma SGA: Inflamable"><path d="M50 4l46 46-46 46L4 50z" fill="#fff" stroke="#d32f2f" stroke-width="6"/><g fill="#111"><path d="M50 22c4 14 17 18 17 34a17 17 0 0 1-34 0c0-8 5-11 7-18 3 5 5 7 7 7 2-7 1-14 3-23z"/><rect x="33" y="76" width="34" height="4"/></g></svg><b>Inflamable</b><span>Se enciende con facilidad.</span><small>Ejemplos: alcohol, gasolina, thinner.<br>Lejos de llamas y chispas.</small></div><div class="pic"><svg viewBox="0 0 100 100" width="84" height="84" role="img" aria-label="Pictograma SGA: Comburente"><path d="M50 4l46 46-46 46L4 50z" fill="#fff" stroke="#d32f2f" stroke-width="6"/><g fill="#111"><circle cx="50" cy="60" r="13" fill="none" stroke="#111" stroke-width="5"/><path d="M50 20c3 10 11 12 11 22a11 11 0 0 1-22 0c0-5 4-7 5-11 2 3 3 4 4 4 1-5 1-9 2-15z"/><rect x="36" y="77" width="28" height="4"/></g></svg><b>Comburente</b><span>Aviva el fuego de otros materiales.</span><small>Ejemplos: agua oxigenada concentrada, KNO₃.<br>No guardarlo junto a inflamables.</small></div><div class="pic"><svg viewBox="0 0 100 100" width="84" height="84" role="img" aria-label="Pictograma SGA: Corrosivo"><path d="M50 4l46 46-46 46L4 50z" fill="#fff" stroke="#d32f2f" stroke-width="6"/><g fill="#111"><path d="M24 32l20-7 2 5-20 7z"/><path d="M76 32l-20-7-2 5 20 7z"/><circle cx="44" cy="40" r="2.5"/><circle cx="43" cy="48" r="2.5"/><circle cx="57" cy="40" r="2.5"/><circle cx="58" cy="48" r="2.5"/><path d="M26 58h30v8h-9l-4-5-4 5H26z"/><path d="M52 71c6-1 9-4 11-9 2 5 6 7 12 8v5H50z"/></g></svg><b>Corrosivo</b><span>Quema la piel, los ojos y los metales.</span><small>Ejemplos: ácido muriático, soda cáustica.<br>Guantes y gafas.</small></div><div class="pic"><svg viewBox="0 0 100 100" width="84" height="84" role="img" aria-label="Pictograma SGA: Tóxico agudo"><path d="M50 4l46 46-46 46L4 50z" fill="#fff" stroke="#d32f2f" stroke-width="6"/><g fill="#111"><path d="M50 24c-13 0-19 8-19 17 0 6 3 9 7 11v7h24v-7c4-2 7-5 7-11 0-9-6-17-19-17z"/><circle cx="42" cy="41" r="5" fill="#fff"/><circle cx="58" cy="41" r="5" fill="#fff"/><path d="M50 46l-3 6h6z" fill="#fff"/><path d="M30 63l40 15M70 63L30 78" stroke="#111" stroke-width="5" stroke-linecap="round"/></g></svg><b>Tóxico agudo</b><span>Puede matar en poca cantidad.</span><small>Ejemplos: metanol, plaguicidas.<br>No se usa en el colegio.</small></div><div class="pic"><svg viewBox="0 0 100 100" width="84" height="84" role="img" aria-label="Pictograma SGA: Peligro para la salud"><path d="M50 4l46 46-46 46L4 50z" fill="#fff" stroke="#d32f2f" stroke-width="6"/><g fill="#111"><circle cx="50" cy="28" r="8"/><path d="M34 74V48c0-7 7-10 16-10s16 3 16 10v26z"/><path d="M50 44l3 8 8-3-4 8 7 4-8 2 1 9-7-6-7 6 1-9-8-2 7-4-4-8 8 3z" fill="#fff"/></g></svg><b>Peligro para la salud</b><span>Daño a largo plazo: cáncer, alergia respiratoria.</span><small>Ejemplos: benceno, asbesto.<br>Evitar toda exposición.</small></div><div class="pic"><svg viewBox="0 0 100 100" width="84" height="84" role="img" aria-label="Pictograma SGA: Irritante / nocivo"><path d="M50 4l46 46-46 46L4 50z" fill="#fff" stroke="#d32f2f" stroke-width="6"/><g fill="#111"><path d="M44 22h12l-3 36h-6z"/><circle cx="50" cy="70" r="6"/></g></svg><b>Irritante / nocivo</b><span>Irrita la piel, los ojos o la garganta.</span><small>Ejemplos: limpiadores, blanqueador diluido.<br>Lavarse; buena ventilación.</small></div><div class="pic"><svg viewBox="0 0 100 100" width="84" height="84" role="img" aria-label="Pictograma SGA: Explosivo"><path d="M50 4l46 46-46 46L4 50z" fill="#fff" stroke="#d32f2f" stroke-width="6"/><g fill="#111"><circle cx="47" cy="58" r="13"/><path d="M50 40l2-16 5 13 9-10-3 13 13-2-11 8 10 7-13 0 5 11-10-7z"/></g></svg><b>Explosivo</b><span>Explota con calor o golpe.</span><small>Ejemplos: pólvora.<br>No manipular.</small></div><div class="pic"><svg viewBox="0 0 100 100" width="84" height="84" role="img" aria-label="Pictograma SGA: Gas a presión"><path d="M50 4l46 46-46 46L4 50z" fill="#fff" stroke="#d32f2f" stroke-width="6"/><g fill="#111"><path d="M27 66l34-26c6-4 13 5 7 10L34 76c-5 4-12-5-7-10z"/><path d="M64 38l6-5 5 7-6 4z"/></g></svg><b>Gas a presión</b><span>El cilindro puede estallar si se calienta.</span><small>Ejemplos: cilindro de oxígeno o de gas.<br>Amarrado y a la sombra.</small></div><div class="pic"><svg viewBox="0 0 100 100" width="84" height="84" role="img" aria-label="Pictograma SGA: Peligro para el ambiente"><path d="M50 4l46 46-46 46L4 50z" fill="#fff" stroke="#d32f2f" stroke-width="6"/><g fill="#111"><path d="M26 74h48v3H26z"/><path d="M38 74V44l-7-8 2-2 6 6 1-12h4l0 14 8-7 2 2-10 10v27z"/><path d="M48 66c7-7 17-7 23-1l6-5v11l-6-4c-6 6-16 5-23-1z"/><circle cx="55" cy="64" r="1.6" fill="#fff"/></g></svg><b>Peligro para el ambiente</b><span>Tóxico para la vida acuática.</span><small>Ejemplos: sulfato de cobre, plaguicidas.<br>No verter por el desagüe.</small></div></div><style>.pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin:12px 0}.pic{border:1.5px solid var(--brd,#cbd5e1);border-radius:12px;background:#fff;padding:10px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:.88rem;line-height:1.45}.pic small{font-size:.8rem;color:#475569}</style>
+    <p style="font-size:.78rem;color:#475569">Dibujos simplificados para estudiar; en la etiqueta se usa el pictograma oficial de las Naciones Unidas.</p>
+  </div>
+
+  <div class="sect">
+    <h2>Leer una etiqueta <button class="tts-btn" onclick="speakText(this)" data-text="La etiqueta trae el nombre, el pictograma, la palabra de advertencia, los peligros y los consejos de prudencia.">🔊 Escuchar</button></h2>
+    <div class="meta">Al terminar podrás encontrar en una etiqueta qué hacer si hay un accidente.</div>
+    <div style="overflow-x:auto"><table class="tbl">
+      <thead><tr><th>Parte</th><th>Ejemplo: ácido muriático (HCl)</th></tr></thead>
+      <tbody>
+        <tr><td>Palabra de advertencia</td><td>PELIGRO (más grave) o ATENCIÓN (menos grave): aquí, <strong>PELIGRO</strong></td></tr>
+        <tr><td>Indicación de peligro (H)</td><td>H314: provoca quemaduras graves en la piel y lesiones oculares graves</td></tr>
+        <tr><td>Consejo de prudencia (P)</td><td>P280: usar guantes, ropa y gafas de protección</td></tr>
+        <tr><td>Primeros auxilios</td><td>Ojos: enjuagar con agua varios minutos y buscar atención médica</td></tr>
+      </tbody>
+    </table></div>
+    <div class="warn-box">☠️ <strong>En casa, nunca mezcles productos de limpieza.</strong> Blanqueador (hipoclorito) con ácido muriático o con vinagre libera cloro, Cl₂; blanqueador con amoniaco libera cloraminas. Los dos gases son tóxicos.</div>
+    <div id="cl-sga"></div>
+  </div>
+
+  <div class="sect">
+    <h2>¿Qué hago si…? <button class="tts-btn" onclick="speakText(this)" data-text="Ante un accidente: avisa, aléjate del peligro y enjuaga con mucha agua.">🔊 Escuchar</button></h2>
+    <div class="meta">Al terminar podrás actuar en los primeros segundos.</div>
+    <div style="overflow-x:auto"><table class="tbl">
+      <thead><tr><th>Accidente</th><th>Primero…</th><th>Lo que NO se hace</th></tr></thead>
+      <tbody>
+        <tr><td>Reactivo en los ojos</td><td>Lavaojos o agua corriente al menos 15 min, con los párpados abiertos; atención médica</td><td>Frotar los ojos</td></tr>
+        <tr><td>Ácido o base en la piel</td><td>Quitar la ropa mojada y lavar con mucha agua, 15 min o más</td><td>Echar una base para «neutralizar» un ácido: libera más calor</td></tr>
+        <tr><td>Quemadura con calor</td><td>Agua fresca (no helada) 10 a 20 min</td><td>Hielo, crema dental o mantequilla</td></tr>
+        <tr><td>Fuego en un vaso</td><td>Taparlo para quitarle el oxígeno; apagar la fuente de calor</td><td>Moverlo o echarle agua si es un solvente o aceite</td></tr>
+        <tr><td>Alguien tragó un reactivo</td><td>Llamar a emergencias (123) y llevar la etiqueta</td><td>Provocar el vómito</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="sect">
+    <h2>Residuos: ¿por el desagüe o al recipiente? <button class="tts-btn" onclick="speakText(this)" data-text="No todo se bota por el desagüe. Cada residuo va al recipiente que indique el docente.">🔊 Escuchar</button></h2>
+    <div class="meta">Al terminar podrás separar los residuos de una práctica.</div>
+    <div style="overflow-x:auto"><table class="tbl">
+      <thead><tr><th>Residuo</th><th>¿A dónde?</th></tr></thead>
+      <tbody>
+        <tr><td>Sales de Cu, Ag, Pb, Ba</td><td>Recipiente de metales pesados: son tóxicas para los peces</td></tr>
+        <tr><td>Ácidos y bases diluidos sin metales tóxicos</td><td>Neutralizar hasta pH 6 a 8 y verter con agua, si el docente lo autoriza</td></tr>
+        <tr><td>Sólidos que no reaccionaron</td><td>Recipiente de sólidos rotulado</td></tr>
+        <tr><td>Vidrio roto</td><td>Caja rígida rotulada, nunca en la bolsa de basura</td></tr>
+        <tr><td>Soluciones de NaCl o azúcar sin contaminar</td><td>Desagüe con agua</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="sect">
+    <h2>Medir bien: exactitud y precisión <button class="tts-btn" onclick="speakText(this)" data-text="Exactitud es acertar al valor aceptado. Precisión es que las medidas repetidas se parezcan.">🔊 Escuchar</button></h2>
+    <div class="meta">Al terminar podrás distinguir un error de la balanza de un error de la mano.</div>
+    <p>Tres equipos miden la densidad del agua a 20 °C (valor aceptado: 1,00 g/mL). Datos de ejemplo:</p>
+    <div style="overflow-x:auto"><table class="tbl">
+      <thead><tr><th>Equipo</th><th>Medidas (g/mL)</th><th>Promedio</th><th>¿Cómo es?</th></tr></thead>
+      <tbody>
+        <tr><td>A</td><td>1,00 · 0,99 · 1,01</td><td>1,00</td><td>exacto y preciso</td></tr>
+        <tr><td>B</td><td>1,12 · 1,12 · 1,13</td><td>1,12</td><td>preciso, pero <strong>no exacto</strong>: algo falla siempre igual (balanza sin calibrar)</td></tr>
+        <tr><td>C</td><td>0,86 · 1,19 · 0,95</td><td>1,00</td><td>promedio cercano, pero <strong>no preciso</strong>: medidas muy dispersas</td></tr>
+      </tbody>
+    </table></div>
+    <div class="big-formula"><div class="lhs">% error = |medido − aceptado| ÷ aceptado × 100</div><div class="sub">Equipo B: |1,12 − 1,00| ÷ 1,00 × 100 = 12 %</div></div>
+  </div>
+
+  <div class="sect">
+    <h2>Escoger el instrumento y leer el volumen <button class="tts-btn" onclick="speakText(this)" data-text="El beaker es para contener, la probeta para medir y la pipeta aforada para medir con exactitud. El volumen se lee en el fondo del menisco, con los ojos a esa altura.">🔊 Escuchar</button></h2>
+    <div class="meta">Al terminar podrás escribir una medida con su incertidumbre.</div>
+    <div style="overflow-x:auto"><table class="tbl">
+      <thead><tr><th>Instrumento</th><th>Incertidumbre típica</th><th>¿Para qué?</th></tr></thead>
+      <tbody>
+        <tr><td>Beaker de 100 mL</td><td>± 5 mL</td><td>Contener y mezclar, no medir</td></tr>
+        <tr><td>Probeta de 50 mL</td><td>± 0,5 mL</td><td>Medir volúmenes sin mucha exactitud</td></tr>
+        <tr><td>Bureta de 50 mL</td><td>± 0,05 mL</td><td>Titular</td></tr>
+        <tr><td>Pipeta aforada de 10 mL</td><td>± 0,02 mL</td><td>Tomar un volumen exacto</td></tr>
+        <tr><td>Balanza de dos decimales</td><td>± 0,01 g</td><td>Pesar reactivos</td></tr>
+      </tbody>
+    </table></div>
+    <p style="font-size:.78rem;color:#475569">Valores típicos; el de tu instrumento está grabado en el vidrio.</p>
+    <div class="calc"><div class="calc-row"><label for="me-v">Mueve el nivel:</label><input type="range" id="me-v" min="200" max="380" value="286"></div><svg id="me-svg" viewBox="0 0 320 230" style="width:100%;max-width:420px;display:block" role="img" aria-label="Probeta con menisco para leer el volumen"></svg><div class="calc-row"><label for="me-r">Tu lectura (mL):</label><input id="me-r" inputmode="decimal"><button type="button" class="btn-s prim" id="me-ok">Revisar</button></div><div class="calc-out" id="me-o" aria-live="polite">Lee el <b>fondo</b> del menisco. Cada raya pequeña vale 1 mL: estima un decimal.</div></div>
+  </div>
+
+  <div class="sect">
+    <h2>Cifras significativas <button class="tts-btn" onclick="speakText(this)" data-text="Son los dígitos que se conocen con certeza más uno estimado. Los ceros a la izquierda no cuentan. Los ceros entre dígitos sí.">🔊 Escuchar</button></h2>
+    <div class="meta">Al terminar podrás dar un resultado con las cifras correctas.</div>
+    <div style="overflow-x:auto"><table class="tbl">
+      <thead><tr><th>Regla</th><th>Ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td>Todo dígito distinto de cero cuenta</td><td>4,18 → 3 cifras</td></tr>
+        <tr><td>Los ceros en medio cuentan</td><td>20,05 → 4 cifras</td></tr>
+        <tr><td>Los ceros a la izquierda no cuentan</td><td>0,0032 → 2 cifras</td></tr>
+        <tr><td>Los ceros al final, después de la coma, cuentan</td><td>2,50 → 3 cifras</td></tr>
+        <tr><td>Multiplicar o dividir: el resultado lleva las cifras de la medida con <strong>menos cifras</strong></td><td>12,5 g ÷ 5,0 mL = 2,5 g/mL</td></tr>
+        <tr><td>Sumar o restar: manda la medida con <strong>menos decimales</strong></td><td>12,34 + 1,2 = 13,5</td></tr>
+      </tbody>
+    </table></div>
+    <div class="warn-box">⚠️ <strong>Error común:</strong> copiar todos los números de la calculadora. Si pesaste con dos decimales, no puedes conocer la densidad con ocho.</div>
+    <div id="pb-me"></div>
+  </div>
+
+  <div class="sect">
+    <h2>Ahora sí, a practicar</h2>
+    <div class="ok-box">🥽 Entra al <a href="laboratorio.html">laboratorio virtual</a>: allí mides, registras tus datos y escribes el informe.</div>
+  </div>
+
+  <div class="sect quiz-sect" id="practica">
+    <h2>✅ Practica — Seguridad y medición <button class="tts-btn" onclick="speakText(this)" data-text="Ocho preguntas al azar del banco del Juego.">🔊 Escuchar</button></h2>
+    <div id="prac-sm"></div>
+  </div>
+
+  <footer>
+    <a href="juego.html?g=laboratorio">🎮 Practica en el Juego →</a> &nbsp;|&nbsp; <a href="index.html">IonNom</a> · Química para Colombia<br><br>
+    <p><a href="https://hbarcenasm863.github.io/ionom/index.html" style="color:var(--dim);text-decoration:none;font-weight:600">Ionom</a> © 2026 by <a href="https://hbarcenasm863.github.io/ionom/index.html" style="color:var(--dim);text-decoration:none;font-weight:600">Harvey Barcenas</a> is licensed under <a href="https://creativecommons.org/licenses/by-nc/4.0/" style="color:var(--dim);text-decoration:none">Creative Commons Attribution-NonCommercial 4.0 International</a></p>
+  </footer>
+</div>
+
+<a href="index.html" id="menu-float-btn" class="menu-float-btn" title="Volver al menú principal" aria-label="Volver al menú principal">🏠</a>
+<button id="tts-float-btn" onclick="speakPage()" style="position:fixed;bottom:80px;right:18px;z-index:50;padding:12px 16px;background:#0d4a73;border:none;border-radius:100px;color:#fff;font-size:.82rem;font-weight:700;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.3)">🔊 Leer</button>
+<button id="tts-stop-btn" onclick="stopTTS()" style="display:none;position:fixed;bottom:140px;right:18px;z-index:50;padding:12px 16px;background:#dc2626;border:none;border-radius:100px;color:#fff;font-size:.82rem;font-weight:700;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.3)">⏹ Detener</button>
+<script>
+let _ttsUtt=null;
+function speak(text){
+  if(!window.speechSynthesis) return;
+  window.speechSynthesis.cancel();
+  document.getElementById('tts-stop-btn').style.display='block';
+  _ttsUtt=new SpeechSynthesisUtterance(text);
+  _ttsUtt.lang='es-CO'; _ttsUtt.rate=0.88; _ttsUtt.pitch=1.0;
+  _ttsUtt.onend=()=>{ document.getElementById('tts-stop-btn').style.display='none'; };
+  function pickVoice(){
+    const v=window.speechSynthesis.getVoices();
+    // Prioridad: es-CO > es-US > es-419 > es-ES > es-MX > cualquier es-XX (no pt)
+    const prefs=['es-CO','es-US','es-419','es-ES','es-MX','es-AR','es-CL','es-PE'];
+    for(const lang of prefs){
+      const found=v.find(x=>x.lang.toLowerCase()===lang.toLowerCase());
+      if(found){ _ttsUtt.voice=found; break; }
+    }
+    // Fallback: cualquier voz cuyo lang empiece por 'es' y NO sea portugués
+    if(!_ttsUtt.voice){
+      const fallback=v.find(x=>/^es/i.test(x.lang)&&!/^pt/i.test(x.lang));
+      if(fallback) _ttsUtt.voice=fallback;
+    }
+    window.speechSynthesis.speak(_ttsUtt);
+  }
+  if(window.speechSynthesis.getVoices().length) pickVoice();
+  else window.speechSynthesis.onvoiceschanged=pickVoice;
+}
+function stopTTS(){
+  window.speechSynthesis && window.speechSynthesis.cancel();
+  document.getElementById('tts-stop-btn').style.display='none';
+}
+function speakText(btn){ speak(btn.getAttribute('data-text')); }
+function speakPage(){
+  const btns=[...document.querySelectorAll('[data-text]')];
+  if(!btns.length){ speak(document.body.innerText.slice(0,3000)); return; }
+  const parts=btns.map(b=>b.getAttribute('data-text')).filter(Boolean);
+  speak(parts.join('. '));
+}
+(function(){const saved=localStorage.getItem('ionom-theme');if(saved)document.documentElement.setAttribute('data-theme',saved);})();
+document.getElementById('theme-btn').addEventListener('click',function(){
+  const cur=document.documentElement.getAttribute('data-theme');
+  const next=cur==='dark'?'light':'dark';
+  document.documentElement.setAttribute('data-theme',next);
+  localStorage.setItem('ionom-theme',next);
+var btn=document.getElementById('theme-btn');if(btn)btn.textContent=(document.documentElement.getAttribute('data-theme')==='dark'?'☀️':'🌙');});
+
+// ── Hamburger nav ──
+(function(){
+  var ham=document.getElementById('ham-btn');
+  var drawer=document.getElementById('nav-drawer');
+  var overlay=document.getElementById('nav-overlay');
+  var closeBtn=document.getElementById('drawer-close');
+  function openDrawer(){drawer.classList.add('open');overlay.classList.add('open');document.body.style.overflow='hidden';}
+  function closeDrawer(){drawer.classList.remove('open');overlay.classList.remove('open');document.body.style.overflow='';}
+  if(ham) ham.addEventListener('click',openDrawer);
+  if(closeBtn) closeBtn.addEventListener('click',closeDrawer);
+  if(overlay) overlay.addEventListener('click',closeDrawer);
+  document.querySelectorAll('.drawer-links a').forEach(function(a){a.addEventListener('click',closeDrawer);});
+})();
+</script>
+<script>
+// ── Tamaño de letra persistente ──
+(function(){
+  var STEPS=[13,14,15,16,17,18,20,22];
+  var idx=parseInt(localStorage.getItem('ionom-fsidx')||'3',10);
+  function apply(){
+    document.documentElement.style.fontSize=STEPS[idx]+'px';document.documentElement.style.setProperty('--base-fs',STEPS[idx]+'px');
+    var d=document.getElementById('font-disp');
+    if(d)d.textContent='A'+STEPS[idx];
+  }
+  window.fontInc=function(){if(idx<STEPS.length-1){idx++;localStorage.setItem('ionom-fsidx',idx);apply();}};
+  window.fontDec=function(){if(idx>0){idx--;localStorage.setItem('ionom-fsidx',idx);apply();}};
+  window.addEventListener('DOMContentLoaded',apply);
+})();
+</script>
+<script src="banco.js"></script>
+<script src="assets/saber-icfes.js"></script>
+<script src="assets/sed10.js"></script>
+<script src="assets/r3d.js"></script>
+<script src="assets/simx.js"></script>
+<script>
+(function(){
+'use strict';
+function coma(v,d){return (d==null?String(v):v.toFixed(d)).replace('.',',').replace('-','−');}
+function r2(v,d){var f=Math.pow(10,d);return Math.round(v*f)/f;}
+function al(a){return a[Math.floor(Math.random()*a.length)];}
+function $(i){return document.getElementById(i);}
+if(window.SED10&&typeof BANCO_LABO!=='undefined')SED10.practica('prac-sm',BANCO_LABO,8,'Practica: seguridad y medición','laboratorio');
+
+function me(){var v=+$('me-v').value/10,s=$('me-svg'),h='',Y=function(x){return 210-(x-18)*8.6;};
+ h+='<rect x="70" y="10" width="90" height="200" fill="#f8fafc"/><path d="M70 '+(Y(v)-9)+'Q74 '+Y(v)+' 115 '+Y(v)+'Q156 '+Y(v)+' 160 '+(Y(v)-9)+'V210H70z" fill="#7cc4ee"/><path d="M70 10V210H160V10" fill="none" stroke="#334155" stroke-width="3"/>';
+ for(var x=19;x<=40;x++){var g=x%10===0,m=x%5===0;h+='<line x1="'+(g?120:m?132:142)+'" y1="'+Y(x)+'" x2="158" y2="'+Y(x)+'" stroke="#0f172a" stroke-width="'+(m?1.8:1)+'"/>';if(m)h+='<text x="168" y="'+(Y(x)+4)+'" font-size="12" font-weight="700" fill="#0f172a">'+x+'</text>';}
+ h+='<line x1="10" y1="'+Y(v)+'" x2="66" y2="'+Y(v)+'" stroke="#b91c1c" stroke-width="1.5" stroke-dasharray="4 3"/><text x="8" y="'+(Y(v)-6)+'" font-size="11" fill="#b91c1c">👁 ojos aquí</text><text x="205" y="24" font-size="12" fill="#334155">Probeta (mL)</text>';s.innerHTML=h;}
+$('me-v').addEventListener('input',function(){me();$('me-o').className='calc-out';$('me-o').innerHTML='Lee el <b>fondo</b> del menisco y escribe tu lectura con un decimal.';});me();
+$('me-ok').addEventListener('click',function(){var v=+$('me-v').value/10,r=parseFloat($('me-r').value.replace(',','.')),o=$('me-o');if(isNaN(r)){o.innerHTML='Escribe un número, por ejemplo 24,5.';return;}
+ var d=Math.abs(r-v),dec=/[.,]\d/.test($('me-r').value);if(d<=.3){o.className='calc-out ok';o.innerHTML='✅ El nivel está en <b>'+coma(v,1)+' mL</b>. Se escribe '+coma(r,1)+' ± 0,5 mL.'+(dec?'':' Ojo: escribe siempre un decimal, porque puedes estimar entre dos rayas.');}
+ else{o.className='calc-out fail';o.innerHTML='🔎 Todavía no. '+(r>v&&d<=1.4?'Parece que leíste el borde de arriba: se lee el <b>fondo</b> de la curva.':'Cuenta las rayas desde el número más cercano: cada una vale 1 mL.');}});
+if(window.SED10){
+SED10.clasificador('cl-sga',[
+ {t:'<b>Thinner</b>: ¿cuál es su pictograma principal?',ok:'llama',fb:'Es un líquido muy inflamable.',pista:'¿Qué pasa si hay una chispa cerca?'},
+ {t:'<b>Soda cáustica</b> para destapar cañerías',ok:'corrosión',fb:'El NaOH quema la piel y los ojos.',pista:'¿Qué le hace a la piel?'},
+ {t:'<b>Plaguicida</b> que mata peces al llegar al río',ok:'árbol y pez',fb:'Es peligroso para el ambiente acuático.',pista:'¿A quién hace daño según la frase?'},
+ {t:'Sustancia que puede causar <b>cáncer</b> tras años de exposición',ok:'silueta con estrella',fb:'Indica un peligro grave para la salud a largo plazo.',pista:'No es un daño inmediato, sino a largo plazo.'}
+],['llama','corrosión','árbol y pez','silueta con estrella']);
+SED10.problemas('pb-me',{
+ c:{t:'Contar cifras',g:function(){var a=al([['0,00450',3],['20,05',4],['3,10',3],['0,070',2],['150,0',4],['1,008',4],['0,5',1]]);return {q:'¿Cuántas cifras significativas tiene <b>'+a[0]+'</b>?',r:a[1],u:'cifras',tol:0,sol:'<b>'+a[1]+'</b>. Los ceros a la izquierda no cuentan; los del medio y los del final después de la coma, sí.'};}},
+ e:{t:'% de error',g:function(){var a=al([[1,.95,'1,00','0,95','g/mL','la densidad del agua'],[2.7,2.81,'2,70','2,81','g/cm³','la densidad del aluminio'],[7.87,7.6,'7,87','7,60','g/cm³','la densidad del hierro'],[78.4,76.9,'78,4','76,9','°C','el punto de ebullición del etanol a 1 atm'],[100,98.5,'100,0','98,5','°C','el punto de ebullición del agua a 1 atm']]),e=Math.abs(a[1]-a[0])/a[0]*100;return {q:'Mides '+a[5]+' y obtienes <b>'+a[3]+' '+a[4]+'</b>. El valor aceptado es <b>'+a[2]+' '+a[4]+'</b>. ¿Cuál es el porcentaje de error?',r:e,u:'%',tol:.03,sol:'|'+a[3]+' − '+a[2]+'| ÷ '+a[2]+' × 100 = <b>'+coma(r2(e,1))+' %</b>.'};}},
+ d:{t:'Dividir con cifras correctas',g:function(){var a=al([['25,40 g','9,5 mL',2.7],['18,3 g','21,5 mL',.851],['54,31 g','6,9 mL',7.9],['31,6 g','25,0 mL',1.26]]);return {q:'Calcula la densidad y da el resultado con las cifras correctas: <b>'+a[0]+' ÷ '+a[1]+'</b>',r:a[2],u:'g/mL',tol:.0005,sol:'El resultado lleva tantas cifras como la medida que tiene menos: <b>'+coma(a[2])+' g/mL</b>.'};}}
+},'Problemas de medición');
+}
+
+})();
+</script>
+<script src="assets/toc.js"></script>
+<script src="assets/ionom-ui.js"></script>
+<script src="assets/fotos-datos.js"></script>
+<script src="assets/fotos.js"></script>
+<script src="assets/pantalla.js"></script>
+<script src="assets/tarjetas.js?v=1"></script>
+</body>
+</html>

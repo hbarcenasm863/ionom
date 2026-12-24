@@ -185,13 +185,13 @@ function contarDisponiblesTema(id){
 // mol-masa/errores) hay disponibles dado el conjunto de temas marcados en
 // este momento -- se recalcula cada vez que cambia la selección de temas,
 // igual que los "(N disponibles)" de ChromaNom.
-const TEMAS_SIN_COMPUESTOS = ['reaccion','balanceo','mol-masa','elemento','reactividad','estequiometria','atomo','config-e','enlace','modelos','acidobase','industria','gases','soluciones'];
+const TEMAS_SIN_COMPUESTOS = ['reaccion','balanceo','mol-masa','elemento','reactividad','estequiometria','atomo','config-e','enlace','modelos','acidobase','industria','gases','soluciones','cinetica','equilibrio','termoquimica','electroquimica','materia','laboratorio'];
 // Mapa tema→tipo de ejercicio "D" que le corresponde. Se usa para
 // auto-marcar el tipo de ejercicio apenas se marca su tema (ver
 // actualizarDisponibilidad) -- evita la trampa de seleccionar p.ej.
 // "Balanceo de ecuaciones" como tema y terminar con "0 ejercicios" en
 // Trabajo práctico porque su casilla "D Balanceo" seguía sin marcar.
-const TEMA_A_TIPO_D = {modelos:'d-sed', acidobase:'d-sed', industria:'d-sed', gases:'d-sed', soluciones:'d-sed', reaccion:'d-reaccion', balanceo:'d-balanceo', 'mol-masa':'d-molmasa', estequiometria:'d-estequiometria', atomo:'d-atomo', 'config-e':['d-config','d-cuanticos'], enlace:'d-enlace', elemento:'d-tabla'};
+const TEMA_A_TIPO_D = {modelos:'d-sed', acidobase:'d-sed', industria:'d-sed', gases:'d-sed', soluciones:'d-sed', cinetica:'d-sed', equilibrio:'d-sed', termoquimica:'d-sed', electroquimica:'d-sed', materia:'d-sed', laboratorio:'d-sed', reaccion:'d-reaccion', balanceo:'d-balanceo', 'mol-masa':'d-molmasa', estequiometria:'d-estequiometria', atomo:'d-atomo', 'config-e':['d-config','d-cuanticos'], enlace:'d-enlace', elemento:'d-tabla'};
 
 // Región «El átomo» (atomo / config-e): no viven en banco.js.
 // ESPECIES_ATOMO: isótopos e iones reales [Z, A, carga] para el ejercicio
@@ -287,7 +287,7 @@ const TIPO_ROTULO = {
   'd-cuanticos':'Números cuánticos',
   'd-tabla':'Ubicación y propiedades periódicas',
   'd-enlace':'Tipo de enlace (ΔEN)',
-  'd-sed':'Preguntas y problemas (modelos, pH, industria, gases, soluciones)',
+  'd-sed':'Preguntas y problemas (modelos, pH, industria, gases, soluciones, velocidad, equilibrio, termoquímica, electroquímica, materia, laboratorio)',
   'x-errores':'Cazar errores',
   'ox-estado':'Estado de oxidación',
   'm-partes':'Partes del compuesto: iones (MDEC)',
@@ -689,7 +689,13 @@ const BANCO_SED = {
   acidobase: () => (typeof BANCO_PH!=='undefined' ? BANCO_PH : []),
   industria: () => (typeof BANCO_INDUSTRIA!=='undefined' ? BANCO_INDUSTRIA : []),
   gases: () => (typeof BANCO_GASES!=='undefined' ? BANCO_GASES : []),
-  soluciones: () => (typeof BANCO_SOLUCIONES!=='undefined' ? BANCO_SOLUCIONES : [])
+  soluciones: () => (typeof BANCO_SOLUCIONES!=='undefined' ? BANCO_SOLUCIONES : []),
+  cinetica: () => (typeof BANCO_CINETICA!=='undefined' ? BANCO_CINETICA : []),
+  equilibrio: () => (typeof BANCO_EQUILIBRIO!=='undefined' ? BANCO_EQUILIBRIO : []),
+  termoquimica: () => (typeof BANCO_TERMO!=='undefined' ? BANCO_TERMO : []),
+  electroquimica: () => (typeof BANCO_ELECTRO!=='undefined' ? BANCO_ELECTRO : []),
+  materia: () => (typeof BANCO_MATERIA!=='undefined' ? BANCO_MATERIA : []),
+  laboratorio: () => (typeof BANCO_LABO!=='undefined' ? BANCO_LABO : [])
 };
 function poolSed(temas){ return temas.filter(t => BANCO_SED[t]).reduce((a,t) => a.concat(BANCO_SED[t]()), []); }
 function tarjetaSed(q, numero, rngFn){
@@ -698,7 +704,7 @@ function tarjetaSed(q, numero, rngFn){
   let cuerpo = '';
   if(!q.tipo || q.tipo==='mc'){
     const op = barajar([q.ok].concat(q.d), rngFn);
-    cuerpo = '<p style="font-size:.9rem;margin:4px 0 8px">'+q.q+'</p>'+op.map((o,i)=>'<p style="font-size:.84rem;margin:2px 0 2px 10px">'+letras[i]+') '+o+'</p>').join('')
+    cuerpo = (q.af?(q.ctx?'<p style="font-size:.88rem;margin:4px 0">'+q.ctx+'</p>':'')+(window.SABER_ICFES?SABER_ICFES.extraHTML(q):''):'')+'<p style="font-size:.9rem;margin:4px 0 8px">'+q.q+'</p>'+op.map((o,i)=>'<p style="font-size:.84rem;margin:2px 0 2px 10px">'+letras[i]+') '+o+'</p>').join('')
       +'<p style="font-size:.82rem;margin:8px 0 4px">Explica por qué escogiste esa opción:</p><div class="cuad" style="height:37.8px"></div>';
   } else if(q.tipo==='calcular'){
     cuerpo = '<p style="font-size:.9rem;margin:4px 0 6px">'+q.q+'</p><p style="font-size:.82rem;margin:4px 0">Procedimiento (con unidades):</p><div class="cuad" style="height:94.5px"></div><p style="font-size:.84rem;margin:6px 0">Resultado:'+linea+'</p>';

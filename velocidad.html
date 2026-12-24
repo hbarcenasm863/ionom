@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<script>/* iOS: con «Bloquear todas las cookies» o en modo privado, usar localStorage/sessionStorage lanza un error que detenía el script de la página. Si no funcionan, se reemplazan por un almacén en memoria. */(function(){function M(){var d={};return{getItem:function(k){return Object.prototype.hasOwnProperty.call(d,k)?d[k]:null},setItem:function(k,v){d[k]=String(v)},removeItem:function(k){delete d[k]},clear:function(){d={}},key:function(i){return Object.keys(d)[i]||null},get length(){return Object.keys(d).length}}}['localStorage','sessionStorage'].forEach(function(n){try{var s=window[n];s.setItem('__ionom','1');s.removeItem('__ionom')}catch(e){try{Object.defineProperty(window,n,{value:M(),configurable:true})}catch(e2){}}})})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0d4a73">
+<link rel="icon" type="image/png" href="assets/iononpwa.png">
+<link rel="apple-touch-icon" href="assets/iononpwa.png">
+<title>IonNom — Velocidad de reacción y equilibrio</title>
+<meta name="description" content="Velocidad de reacción, teoría de las colisiones, energía de activación, catalizadores, equilibrio químico, Le Châtelier, Kc y Kps, con simulaciones.">
+<link rel="stylesheet" href="assets/shared-tokens.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,700;0,900;1,700&family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+
+
+
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font-family:var(--sans);min-height:100vh;line-height:1.65}
+.app{max-width:100%;margin:0 auto;padding:0 18px 80px}
+
+/* ── HAMBURGER NAV ── */
+.site-nav{display:flex;align-items:center;justify-content:space-between;background:var(--nav);padding:0 16px;height:48px;position:sticky;top:0;z-index:200;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.nav-brand{color:#fff;font-weight:800;font-size:.95rem;font-style:italic;letter-spacing:-.02em;text-decoration:none;white-space:nowrap;display:flex;align-items:center;gap:8px}
+.nav-brand em{color:var(--gold);font-style:normal}
+.nav-brand img{height:30px;vertical-align:middle}
+.nav-right{display:flex;align-items:center;gap:6px}
+.theme-btn,.ham-btn{background:none;border:1.5px solid rgba(255,255,255,.3);border-radius:8px;padding:5px 9px;color:rgba(255,255,255,.85);cursor:pointer;font-size:1rem;line-height:1;transition:background .15s}
+.theme-btn:hover,.ham-btn:hover{background:rgba(255,255,255,.15)}
+/* Drawer overlay */
+.nav-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:300;animation:fadeOverlay .2s ease}
+.nav-overlay.open{display:block}
+@keyframes fadeOverlay{from{opacity:0}to{opacity:1}}
+/* Drawer panel */
+.nav-drawer{position:fixed;top:0;right:-280px;width:260px;height:100vh;background:var(--nav);z-index:301;transition:right .25s cubic-bezier(.4,0,.2,1);overflow-y:auto;display:flex;flex-direction:column;box-shadow:-4px 0 24px rgba(0,0,0,.4)}
+.nav-drawer.open{right:0}
+.drawer-header{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid rgba(255,255,255,.12)}
+.drawer-brand{color:#fff;font-weight:800;font-size:1rem;font-style:italic}
+.drawer-brand em{color:var(--gold);font-style:normal}
+.drawer-close{background:none;border:none;color:rgba(255,255,255,.7);font-size:1.3rem;cursor:pointer;padding:4px 8px;border-radius:6px;line-height:1}
+.drawer-close:hover{background:rgba(255,255,255,.12);color:#fff}
+.drawer-links{display:flex;flex-direction:column;padding:10px 8px;gap:2px;flex:1}
+.drawer-links a{display:flex;align-items:center;gap:10px;color:rgba(255,255,255,.8);text-decoration:none;font-size:.88rem;font-weight:600;padding:10px 12px;border-radius:10px;transition:background .15s,color .15s}
+.drawer-links a:hover{background:rgba(255,255,255,.1);color:#fff}
+.drawer-links a.active{background:rgba(255,255,255,.18);color:#fff}
+.drawer-links a .dl-icon{font-size:1.05rem;width:22px;text-align:center;flex-shrink:0}
+.drawer-links a .dl-name{flex:1}
+
+.page-hdr{padding:32px 0 24px;border-bottom:2px solid var(--brd);margin-bottom:28px}
+.page-hdr h1{font-family:var(--serif);font-size:1.7rem;font-weight:700;font-style:italic;letter-spacing:-.03em;margin-bottom:6px}
+.page-hdr p{font-size:.88rem;color:var(--tx2)}
+.quick-practice{display:inline-flex;align-items:center;gap:6px;margin:-16px 0 24px;padding:9px 16px;background:var(--an);color:#fff;font-size:.84rem;font-weight:700;border:none;border-radius:var(--rs);box-shadow:var(--sh);cursor:pointer;text-decoration:none}
+.quick-practice:hover{filter:brightness(1.08)}
+.menu-float-btn{position:fixed;bottom:18px;right:18px;z-index:50;width:46px;height:46px;display:flex;align-items:center;justify-content:center;background:var(--nav);color:#fff;border-radius:50%;font-size:1.2rem;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.3);text-decoration:none}
+.menu-float-btn:hover{filter:brightness(1.1)}
+
+.sect{background:var(--surf);border:2px solid var(--brd);border-radius:var(--r);padding:24px 28px;margin-bottom:20px;box-shadow:var(--sh)}
+.sect h2{font-size:1.15rem;font-weight:800;color:var(--tx);margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--brd)}
+.sect h3{font-size:.88rem;font-weight:800;color:var(--dimmer);margin:18px 0 8px;text-transform:uppercase;letter-spacing:.06em}
+.sect p{font-size:.88rem;color:var(--tx2);line-height:1.72;margin-bottom:10px}
+.sect ul,.sect ol{margin-left:20px;margin-bottom:12px}
+.sect li{font-size:.86rem;color:var(--tx2);line-height:1.65;margin-bottom:5px}
+.sect strong{color:var(--tx)}
+.sect code{background:var(--cat-b);padding:2px 6px;border-radius:4px;font-family:var(--mono);font-size:.82rem;color:var(--cat-t)}
+
+.info-box{background:var(--an-b);border-left:4px solid var(--an);border-radius:var(--rs);padding:12px 16px;margin:12px 0;font-size:.84rem;color:var(--an-t)}
+.warn-box{background:var(--warn-b);border-left:4px solid var(--warn);border-radius:var(--rs);padding:12px 16px;margin:12px 0;font-size:.84rem;color:var(--warn-t)}
+.ok-box{background:var(--ok-b);border-left:4px solid var(--ok);border-radius:var(--rs);padding:12px 16px;margin:12px 0;font-size:.84rem;color:var(--ok-t)}
+
+/* BIG FORMULA */
+.big-formula{text-align:center;background:var(--an-b);border:2px solid var(--an);border-radius:var(--r);padding:22px;margin:16px 0}
+.big-formula .lhs{font-family:var(--mono);font-size:2rem;font-weight:800;color:var(--an-t)}
+.big-formula .sub{font-size:.8rem;color:var(--an-t);margin-top:6px}
+.big-formula .lhs{text-wrap:balance}
+@media(max-width:480px){.big-formula{padding:16px 10px}.big-formula .lhs{font-size:1.05rem}}
+
+/* FACTOR CHAIN */
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-family:var(--mono);font-size:.85rem;margin:12px 0;padding:12px 16px;background:var(--surf2);border-radius:var(--rs);border:1.5px solid var(--brd2)}
+.chain-val{font-weight:700;color:var(--cat-t);background:var(--cat-b);padding:4px 9px;border-radius:6px;border:1.5px solid var(--cat)}
+.chain-factor{display:inline-flex;flex-direction:column;align-items:center;gap:1px;border:1.5px solid var(--an);border-radius:6px;padding:4px 10px;background:var(--an-b)}
+.chain-num{color:var(--an-t);font-weight:700;border-bottom:1.5px solid var(--an);padding-bottom:2px;width:100%;text-align:center}
+.chain-den{color:var(--an-t)}
+.chain-arrow{color:var(--dim);font-size:1.1rem}
+.chain-result{font-weight:800;color:var(--ok-t);background:var(--ok-b);padding:4px 9px;border-radius:6px;border:1.5px solid var(--ok)}
+
+/* MM TABLE */
+.tbl{width:100%;border-collapse:collapse;margin-bottom:16px;font-size:.83rem}
+.tbl th,.tbl td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--brd)}
+.tbl th{background:var(--an-b);font-weight:700;color:var(--an-t);font-size:.76rem;letter-spacing:.01em}
+.tbl tr:hover td{background:var(--surf2)}
+.tbl code{background:var(--cat-b);color:var(--cat-t);padding:2px 6px;border-radius:4px;font-family:var(--mono);font-size:.8rem}
+
+/* PROGRESS (mismo patrón visual que funciones.html) */
+.progress-bar{height:6px;background:var(--brd);border-radius:3px;margin-bottom:6px;overflow:hidden}
+.progress-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--an),var(--oh));border-radius:3px;transition:width .3s}
+.progress-label{font-size:.75rem;color:var(--dimmer);text-align:right;margin-bottom:12px}
+
+/* QUIZ */
+.quiz-sect{border-top:3px solid var(--ok)!important}
+.mq-q{font-size:.9rem;font-weight:700;color:var(--tx);margin-bottom:12px;line-height:1.5}
+.mq-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.mq-btn{padding:10px 12px;border:2px solid var(--brd);border-radius:8px;background:var(--surf);color:var(--tx);font-family:var(--mono);font-size:.88rem;cursor:pointer;text-align:center;font-weight:700;transition:border-color .15s,background .15s}
+.mq-btn:hover:not(:disabled){border-color:var(--an);background:var(--an-b)}
+.mq-correct{background:var(--ok-b)!important;border-color:var(--ok)!important;color:var(--ok-t)!important}
+.mq-wrong{background:var(--err-b)!important;border-color:var(--err)!important;color:var(--err-t)!important}
+.mq-fb{font-size:.82rem;min-height:20px;color:var(--tx);margin-top:8px}
+.mq-next{margin-top:10px;padding:8px 16px;background:var(--an);color:#fff;border:none;border-radius:8px;font-weight:700;font-size:.82rem;cursor:pointer;display:none}
+
+footer{text-align:center;padding:24px 0;border-top:1px solid var(--brd);font-size:.77rem;color:var(--dimmer);margin-top:16px}
+footer a{color:var(--an-t);text-decoration:none;font-weight:600}
+.tts-btn{background:none;border:1px solid #d0e6f5;border-radius:20px;padding:3px 10px;font-size:.72rem;color:#3a5568;cursor:pointer;margin-left:8px;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center}
+.tts-btn:hover{background:rgba(0,0,0,.05)}
+
+/* ── Tamaño de letra adaptable ── */
+:root{--base-fs:16px}
+html{font-size:var(--base-fs)}
+.font-ctrl{display:flex;align-items:center;gap:2px;background:rgba(255,255,255,.1);border-radius:8px;padding:2px}
+.font-btn{background:none;border:none;color:rgba(255,255,255,.8);font-size:.8rem;font-weight:800;padding:4px 8px;cursor:pointer;border-radius:6px;line-height:1;transition:background .15s;font-family:var(--sans,'Trebuchet MS',sans-serif)}
+.font-btn:hover{background:rgba(255,255,255,.2);color:#fff}
+</style>
+<link rel="stylesheet" href="assets/ionom.css">
+<link rel="stylesheet" href="assets/sed10.css">
+</head>
+<body>
+<nav class="site-nav">
+  <a href="index.html" class="nav-brand">
+    <img src="assets/iononpwa.png" alt="IonNom">
+    Ion<em>Nom</em>
+  </a>
+  <div class="nav-right">
+    <button class="theme-btn" id="theme-btn" aria-label="Cambiar tema" title="Cambiar tema">🌙</button>
+    <div class="font-ctrl" title="Tamaño de letra">
+    <button class="font-btn" onclick="fontDec()" aria-label="Reducir letra">A−</button>
+    <span class="font-btn" id="font-disp" style="pointer-events:none;opacity:.6;font-size:.72rem">A16</span>
+    <button class="font-btn" onclick="fontInc()" aria-label="Aumentar letra">A+</button>
+  </div>
+    <button class="ham-btn" id="ham-btn" aria-label="Menú" title="Menú">☰</button>
+  </div>
+</nav>
+<!-- Overlay + Drawer -->
+<div class="nav-overlay" id="nav-overlay"></div>
+<div class="nav-drawer" id="nav-drawer">
+  <div class="drawer-header">
+    <span class="drawer-brand">Ion<em>Nom</em></span>
+    <button class="drawer-close" id="drawer-close">✕</button>
+  </div>
+  <nav class="drawer-links">
+    <a href="index.html"><span class="dl-icon">🏠</span><span class="dl-name">Inicio</span></a>
+    <a href="materia.html"><span class="dl-icon">🧱</span><span class="dl-name">La Materia y sus Mezclas</span></a>
+    <a href="atomo.html"><span class="dl-icon">🪐</span><span class="dl-name">Teoría Atómica</span></a>
+    <a href="configuracion.html"><span class="dl-icon">🧬</span><span class="dl-name">Configuración Electrónica</span></a>
+    <a href="enlace.html"><span class="dl-icon">🔗</span><span class="dl-name">Enlace Químico</span></a>
+    <a href="modelos.html"><span class="dl-icon">🔭</span><span class="dl-name">Modelos, Leyes y Datos</span></a>
+    <a href="teoria.html"><span class="dl-icon">📖</span><span class="dl-name">Nomenclatura</span></a>
+    <a href="guia.html"><span class="dl-icon">📘</span><span class="dl-name">Guías descargables</span></a>
+    <a href="reacciones.html"><span class="dl-icon">⚗️</span><span class="dl-name">Tipos de Reacción</span></a>
+    <a href="balanceo.html"><span class="dl-icon">⚖️</span><span class="dl-name">Balanceo</span></a>
+    <a href="ph.html"><span class="dl-icon">🧪</span><span class="dl-name">Ácidos, Bases y pH</span></a>
+    <a href="moles.html"><span class="dl-icon">⚛️</span><span class="dl-name">Mol y Masa Molar</span></a>
+    <a href="gases.html"><span class="dl-icon">🎈</span><span class="dl-name">Leyes de los Gases</span></a>
+    <a href="soluciones.html"><span class="dl-icon">🧂</span><span class="dl-name">Soluciones y Concentración</span></a>
+    <a href="estequiometria.html"><span class="dl-icon">🧮</span><span class="dl-name">Estequiometría</span></a>
+    <a href="industria.html"><span class="dl-icon">🏭</span><span class="dl-name">Química en la Industria</span></a>
+    <a href="balanceo-avanzado.html"><span class="dl-icon">⚡</span><span class="dl-name">Balanceo Avanzado</span></a>
+    <a href="termoquimica.html"><span class="dl-icon">🔥</span><span class="dl-name">Termoquímica</span></a>
+    <a href="velocidad.html" class="active"><span class="dl-icon">⏱️</span><span class="dl-name">Velocidad y Equilibrio</span></a>
+    <a href="electroquimica.html"><span class="dl-icon">🔋</span><span class="dl-name">Electroquímica</span></a>
+    <a href="funciones.html"><span class="dl-icon">🧪</span><span class="dl-name">Funciones</span></a>
+    <a href="juego.html"><span class="dl-icon">🎮</span><span class="dl-name">Juego</span></a>
+    <a href="tabla.html"><span class="dl-icon">📊</span><span class="dl-name">Tabla Periódica</span></a>
+    <a href="nomenClash.html"><span class="dl-icon">⚔️</span><span class="dl-name">NomenClash</span></a>
+    <a href="batalla.html"><span class="dl-icon">⚓</span><span class="dl-name">Batalla periódica</span></a>
+    <a href="simulador.html"><span class="dl-icon">🔬</span><span class="dl-name">Simulador</span></a>
+    <a href="seguridad.html"><span class="dl-icon">🦺</span><span class="dl-name">Seguridad y Medición</span></a>
+    <a href="laboratorio.html"><span class="dl-icon">🥽</span><span class="dl-name">Laboratorio virtual</span></a>
+    <a href="docente.html"><span class="dl-icon">🗂️</span><span class="dl-name">Generador Docente</span></a>
+  </nav>
+</div>
+
+<div class="app">
+  <div class="page-hdr">
+    <h1>⏱️ Velocidad de reacción y equilibrio químico</h1>
+    <p>¿Por qué la leche dura más en la nevera? ¿Por qué una gaseosa destapada pierde el gas? Aquí ves chocar las partículas, descubres qué hace más rápida una reacción y qué pasa cuando una reacción va y vuelve al mismo tiempo. Grados 10 y 11.</p>
+  </div>
+  <div class="guia-ref" style="margin:0 0 14px;padding:8px 14px;background:#fff;border:2px solid #cbd5e1;border-left:5px solid #0e7490;border-radius:12px"><div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:4px 0"><span style="flex:1 1 260px;font-size:.9rem;color:#1e293b">📑 <b>Guía de referencia:</b> Cinética química</span><a style="display:inline-flex;align-items:center;padding:8px 14px;min-height:44px;border-radius:999px;font:700 .85rem Outfit,sans-serif;text-decoration:none;border:2px solid #0e7490;background:#0e7490;color:#fff" href="guia.html?hoja=cinet">Ver la guía →</a><a style="display:inline-flex;align-items:center;padding:8px 14px;min-height:44px;border-radius:999px;font:700 .85rem Outfit,sans-serif;text-decoration:none;border:2px solid #0e7490;background:#fff;color:#0e7490" href="assets/guia-cinetica.pdf" download>⬇️ PDF</a></div><div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:4px 0"><span style="flex:1 1 260px;font-size:.9rem;color:#1e293b">📑 <b>Guía de referencia:</b> Equilibrio químico (Ka, Kb y Le Châtelier)</span><a style="display:inline-flex;align-items:center;padding:8px 14px;min-height:44px;border-radius:999px;font:700 .85rem Outfit,sans-serif;text-decoration:none;border:2px solid #0e7490;background:#0e7490;color:#fff" href="guia.html?hoja=equil">Ver la guía →</a><a style="display:inline-flex;align-items:center;padding:8px 14px;min-height:44px;border-radius:999px;font:700 .85rem Outfit,sans-serif;text-decoration:none;border:2px solid #0e7490;background:#fff;color:#0e7490" href="assets/guia-equilibrio.pdf" download>⬇️ PDF</a></div></div>
+
+  <a href="#practica" class="quick-practice" onclick="document.getElementById('practica').scrollIntoView({behavior:'smooth'});return false;">⬇️ Ir directo a la práctica</a>
+  <div class="sect">
+    <h2>Palabras clave de esta página <button class="tts-btn" onclick="speakText(this)" data-text="Antes de empezar, aprende las palabras clave. Toca cada tarjeta para ver su significado.">🔊 Escuchar</button></h2>
+    <div class="glos">
+      <button type="button"><b>Velocidad de reacción</b><span class="hint">Toca para ver</span><span class="def">Cuánto cambia la concentración de una sustancia en cada unidad de tiempo: mol/(L·s).</span></button>
+      <button type="button"><b>Choque efectivo</b><span class="hint">Toca para ver</span><span class="def">Choque con energía suficiente y buena orientación: produce reacción.</span></button>
+      <button type="button"><b>Energía de activación (Eₐ)</b><span class="hint">Toca para ver</span><span class="def">La energía mínima que necesitan las partículas para reaccionar.</span></button>
+      <button type="button"><b>Catalizador</b><span class="hint">Toca para ver</span><span class="def">Sustancia que acelera una reacción sin gastarse: ofrece un camino con menor Eₐ.</span></button>
+      <button type="button"><b>Reacción reversible</b><span class="hint">Toca para ver</span><span class="def">Ocurre en los dos sentidos: ⇌.</span></button>
+      <button type="button"><b>Equilibrio químico</b><span class="hint">Toca para ver</span><span class="def">Las dos reacciones siguen ocurriendo, a la misma velocidad. Las concentraciones no cambian.</span></button>
+      <button type="button"><b>Constante de equilibrio (Kc)</b><span class="hint">Toca para ver</span><span class="def">Relación entre productos y reactivos en el equilibrio. Solo cambia con la temperatura.</span></button>
+      <button type="button"><b>Principio de Le Châtelier</b><span class="hint">Toca para ver</span><span class="def">Si se altera un equilibrio, el sistema se desplaza para contrarrestar en parte el cambio.</span></button>
+    </div>
+  </div>
+
+  <div class="sect">
+    <h2>¿Cómo se mide la velocidad de una reacción? <button class="tts-btn" onclick="speakText(this)" data-text="La velocidad dice cuánto cambia la concentración en cierto tiempo. Se calcula con el cambio de concentración dividido entre el tiempo que pasó. Casi siempre es mayor al comienzo y va bajando porque se gastan los reactivos.">🔊 Escuchar</button></h2>
+    <div class="meta">Al terminar podrás calcular la velocidad media con una tabla de datos y explicar por qué va bajando.</div>
+    <p>Una puntilla tarda meses en oxidarse; el gas de la estufa arde en un instante. Para comparar se mide el <strong>cambio de concentración por unidad de tiempo</strong>. La sustancia que se gasta lleva un signo menos para que la velocidad dé positiva:</p>
+    <div class="big-formula"><div class="lhs">v = −Δ[reactivo] ÷ Δt</div><div class="sub">Δ significa «final menos inicial» · unidades: mol/(L·s) o mol/(L·min)</div></div>
+    <p>El agua oxigenada se descompone: 2 H₂O₂(ac) → 2 H₂O(l) + O₂(g). Datos de ejemplo de un ensayo con catalizador:</p>
+    <div style="overflow-x:auto"><table class="tbl">
+      <thead><tr><th>Tiempo (min)</th><th>[H₂O₂] (mol/L)</th><th>Velocidad media en el intervalo</th></tr></thead>
+      <tbody>
+        <tr><td>0</td><td>0,80</td><td>—</td></tr>
+        <tr><td>10</td><td>0,40</td><td>0,040 mol/(L·min)</td></tr>
+        <tr><td>20</td><td>0,20</td><td>0,020 mol/(L·min)</td></tr>
+        <tr><td>30</td><td>0,10</td><td>0,010 mol/(L·min)</td></tr>
+      </tbody>
+    </table></div>
+    <div class="pasos">
+      <div class="pasos-h">Ejemplo resuelto: ¿cuál es la velocidad media entre 0 y 10 min?</div>
+      <ol>
+        <li><strong>Cambio de concentración.</strong> Δ[H₂O₂] = 0,40 − 0,80 = −0,40 mol/L.</li>
+        <li><strong>Cambio de tiempo.</strong> Δt = 10 − 0 = 10 min.</li>
+        <li><strong>Divide y cambia el signo.</strong> v = −(−0,40) ÷ 10 = <strong>0,040 mol/(L·min)</strong>.</li>
+        <li><strong>Interpreta.</strong> En el tercer intervalo la velocidad es cuatro veces menor: queda menos H₂O₂ y hay menos choques por segundo.</li>
+      </ol>
+    </div>
+    <div class="info-box">🔎 <strong>Observa el patrón:</strong> cada 10 min la concentración baja a la mitad. Ese tiempo se llama <strong>vida media</strong>.</div>
+  </div>
+
+  <div class="sect">
+    <h2>🔬 Simulación: los choques que sí sirven <button class="tts-btn" onclick="speakText(this)" data-text="Las partículas rojas y azules chocan todo el tiempo, pero solo reaccionan cuando el choque tiene suficiente energía. Cambia la temperatura, la cantidad y el catalizador y compara los choques efectivos.">🔊 Escuchar</button></h2>
+    <div class="meta">Al terminar podrás explicar con la teoría de las colisiones qué hace más rápida una reacción.</div>
+    <p class="sim-pregunta">si subes la temperatura, ¿habrá más choques, choques con más energía o las dos cosas?</p>
+    <div data-simx="colisiones" data-titulo="Choques efectivos"></div>
+    <div style="overflow-x:auto"><table class="tbl">
+      <thead><tr><th>Factor</th><th>¿Qué pasa con las partículas?</th><th>Ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Temperatura</strong></td><td>Se mueven más rápido: más choques y, sobre todo, más choques con energía suficiente</td><td>La leche se daña en horas en Barranquilla y dura días en la nevera</td></tr>
+        <tr><td><strong>Concentración</strong> (o presión, en gases)</td><td>Más partículas en el mismo volumen: más choques por segundo</td><td>Una cáscara de huevo burbujea más en vinagre concentrado que en vinagre diluido</td></tr>
+        <tr><td><strong>Superficie de contacto</strong></td><td>En un sólido solo reaccionan las partículas de afuera; al molerlo quedan más expuestas</td><td>La antiácida en polvo actúa más rápido que la tableta entera</td></tr>
+        <tr><td><strong>Catalizador</strong></td><td>Otro camino con menor energía de activación</td><td>El convertidor catalítico de los carros; las enzimas del cuerpo</td></tr>
+        <tr><td><strong>Naturaleza de los reactivos</strong></td><td>Unos enlaces se rompen con menos energía que otros</td><td>El sodio reacciona al instante con el agua; el hierro, muy despacio</td></tr>
+      </tbody>
+    </table></div>
+    <div class="warn-box">⚠️ <strong>Error común:</strong> «el catalizador produce más». El catalizador hace que se llegue <strong>antes</strong> al mismo resultado: no cambia la cantidad de producto en el equilibrio ni el ΔH.</div>
+  </div>
+
+  <div class="sect">
+    <h2>🔬 La loma de energía <button class="tts-btn" onclick="speakText(this)" data-text="Para reaccionar, las partículas tienen que subir una loma de energía. Cambia la altura de la loma y prueba el catalizador.">🔊 Escuchar</button></h2>
+    <div class="meta">Al terminar podrás señalar Eₐ y ΔH en un diagrama de energía y decir qué cambia un catalizador.</div>
+    <p class="sim-pregunta">si una reacción libera mucho calor, ¿tiene que ser rápida?</p>
+    <div data-simx="perfil" data-titulo="Perfil de energía"></div>
+  </div>
+
+  <div class="sect">
+    <h2>Profundización: la ley de velocidad <button class="tts-btn" onclick="speakText(this)" data-text="La ley de velocidad dice cuánto depende la velocidad de cada concentración. Los exponentes se hallan con experimentos.">🔊 Escuchar</button></h2>
+    <div class="meta">Al terminar podrás hallar el orden de una reacción comparando dos ensayos.</div>
+    <div class="big-formula"><div class="lhs">v = k [A]ᵐ [B]ⁿ</div><div class="sub">k: constante de velocidad (crece con la temperatura) · m y n: órdenes, que se hallan <strong>con experimentos</strong>, no con los coeficientes</div></div>
+    <div style="overflow-x:auto"><table class="tbl">
+      <thead><tr><th>Ensayo</th><th>[A] (mol/L)</th><th>[B] (mol/L)</th><th>v inicial (mol/(L·s))</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>0,10</td><td>0,10</td><td>0,002</td></tr>
+        <tr><td>2</td><td>0,20</td><td>0,10</td><td>0,004</td></tr>
+        <tr><td>3</td><td>0,10</td><td>0,20</td><td>0,008</td></tr>
+      </tbody>
+    </table></div>
+    <p style="font-size:.78rem;color:var(--dimmer)">Datos de ejemplo.</p>
+    <div class="pasos">
+      <div class="pasos-h">Ejemplo resuelto: ¿cuáles son los órdenes?</div>
+      <ol>
+        <li><strong>Compara 1 y 2</strong> (solo cambia A). [A] se duplica y v se duplica: 2ᵐ = 2, entonces <strong>m = 1</strong>.</li>
+        <li><strong>Compara 1 y 3</strong> (solo cambia B). [B] se duplica y v se multiplica por 4: 2ⁿ = 4, entonces <strong>n = 2</strong>.</li>
+        <li><strong>Escribe la ley.</strong> v = k [A][B]². Orden total: 1 + 2 = 3.</li>
+        <li><strong>Halla k</strong> con el ensayo 1: k = 0,002 ÷ (0,10 × 0,10²) = <strong>2 L²/(mol²·s)</strong>.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="sect">
+    <h2>🔬 Simulación: un equilibrio que no se queda quieto <button class="tts-btn" onclick="speakText(this)" data-text="El tetraóxido de dinitrógeno es incoloro y se transforma en dióxido de nitrógeno, que es pardo. La reacción contraria también ocurre. Espera a que las dos velocidades se igualen: eso es el equilibrio. Después cambia algo y mira qué pasa.">🔊 Escuchar</button></h2>
+    <div class="meta">Al terminar podrás explicar por qué el equilibrio es dinámico y predecir hacia dónde se desplaza.</div>
+    <div class="big-formula"><div class="lhs">N₂O₄(g) ⇌ 2 NO₂(g)</div><div class="sub">incoloro ⇌ pardo · ΔH = +57 kJ (la reacción directa absorbe calor)</div></div>
+    <p class="sim-pregunta">cuando el color deja de cambiar, ¿las reacciones se detuvieron?</p>
+    <div data-simx="equilibrio" data-titulo="Equilibrio N₂O₄ ⇌ 2 NO₂"></div>
+    <p style="font-size:.78rem;color:var(--dimmer)">Modelo: el tiempo está acelerado, la mezcla se comporta como gas ideal y no se tiene en cuenta que, en frío o a mucha presión, parte del N₂O₄ se vuelve líquido. Kc = 4,6 × 10⁻³ a 25 °C.</p>
+    <div class="warn-box">⚠️ <strong>Errores comunes:</strong> en el equilibrio las concentraciones <strong>no cambian</strong>, pero no tienen que ser <strong>iguales</strong>; y las reacciones no se detienen.</div>
+  </div>
+
+  <div class="sect">
+    <h2>Principio de Le Châtelier <button class="tts-btn" onclick="speakText(this)" data-text="Si alteras un equilibrio, el sistema se desplaza para contrarrestar en parte ese cambio. Si agregas un reactivo, se consume una parte. Si calientas, se favorece la reacción que absorbe calor.">🔊 Escuchar</button></h2>
+    <div class="meta">Al terminar podrás predecir el desplazamiento con el ejemplo del amoniaco, que se usa para fabricar fertilizantes.</div>
+    <div class="big-formula"><div class="lhs">N₂(g) + 3 H₂(g) ⇌ 2 NH₃(g)</div><div class="sub">ΔH = −92 kJ (la reacción directa libera calor) · 4 moles de gas ⇌ 2 moles de gas</div></div>
+    <div style="overflow-x:auto"><table class="tbl">
+      <thead><tr><th>Cambio</th><th>El sistema responde…</th><th>¿Hacia dónde?</th><th>¿Cambia K?</th></tr></thead>
+      <tbody>
+        <tr><td>Agregar N₂ o H₂</td><td>gastando parte de lo agregado</td><td>→ más NH₃</td><td>No</td></tr>
+        <tr><td>Retirar NH₃</td><td>produciendo más</td><td>→ más NH₃</td><td>No</td></tr>
+        <tr><td>Aumentar la presión (reducir el volumen)</td><td>yendo al lado con menos moles de gas</td><td>→ más NH₃</td><td>No</td></tr>
+        <tr><td>Aumentar la temperatura</td><td>yendo al lado que absorbe calor</td><td>← menos NH₃</td><td><strong>Sí</strong> (disminuye)</td></tr>
+        <tr><td>Agregar un catalizador</td><td>llegando antes al mismo equilibrio</td><td>no se desplaza</td><td>No</td></tr>
+      </tbody>
+    </table></div>
+    <div class="info-box">🏭 <strong>El problema del ingeniero:</strong> en frío se formaría más amoniaco, pero muy despacio. Por eso la industria trabaja a unos 400–500 °C, con presiones altas (150 a 300 atm) y un catalizador de hierro: es un acuerdo entre <strong>cuánto</strong> y <strong>qué tan rápido</strong>.</div>
+  </div>
+
+  <div class="sect">
+    <h2>Practica: ¿hacia dónde se desplaza? <button class="tts-btn" onclick="speakText(this)" data-text="Decide hacia dónde se mueve cada equilibrio.">🔊 Escuchar</button></h2>
+    <div class="meta">Clasifica cada cambio. Si te equivocas, lee la pista e inténtalo de nuevo.</div>
+    <div id="cl-lech"></div>
+  </div>
+
+  <div class="sect">
+    <h2>La constante de equilibrio, Kc <button class="tts-btn" onclick="speakText(this)" data-text="Kc compara productos y reactivos cuando hay equilibrio. Si es mucho mayor que uno, predominan los productos. Si es mucho menor que uno, predominan los reactivos.">🔊 Escuchar</button></h2>
+    <div class="meta">Al terminar podrás escribir la expresión de Kc, calcularla y usar Q para saber si ya hay equilibrio.</div>
+    <div class="big-formula"><div class="lhs">a A + b B ⇌ c C + d D</div><div class="lhs">Kc = [C]ᶜ [D]ᵈ ÷ ([A]ᵃ [B]ᵇ)</div><div class="sub">Productos arriba, reactivos abajo, cada uno elevado a su coeficiente. Los sólidos y los líquidos puros no se incluyen.</div></div>
+    <div class="pasos">
+      <div class="pasos-h">Ejemplo resuelto: en el equilibrio N₂ + 3 H₂ ⇌ 2 NH₃ se midió [N₂] = 0,50; [H₂] = 0,20 y [NH₃] = 0,10 mol/L. ¿Cuánto vale Kc?</div>
+      <ol>
+        <li><strong>Escribe la expresión.</strong> Kc = [NH₃]² ÷ ([N₂][H₂]³).</li>
+        <li><strong>Reemplaza.</strong> Kc = 0,10² ÷ (0,50 × 0,20³) = 0,010 ÷ 0,0040.</li>
+        <li><strong>Calcula.</strong> Kc = <strong>2,5</strong> a esa temperatura.</li>
+        <li><strong>Interpreta.</strong> Está cerca de 1: en el equilibrio hay cantidades apreciables de reactivos y de producto.</li>
+      </ol>
+    </div>
+    <div style="overflow-x:auto"><table class="tbl">
+      <thead><tr><th>Compara Q con Kc</th><th>¿Qué significa?</th><th>El sistema avanza</th></tr></thead>
+      <tbody>
+        <tr><td>Q &lt; Kc</td><td>Faltan productos</td><td>→ hacia los productos</td></tr>
+        <tr><td>Q = Kc</td><td>Hay equilibrio</td><td>no cambia</td></tr>
+        <tr><td>Q &gt; Kc</td><td>Sobran productos</td><td>← hacia los reactivos</td></tr>
+      </tbody>
+    </table></div>
+    <p><strong>Q</strong> se calcula igual que Kc, pero con las concentraciones de <em>cualquier</em> momento.</p>
+    <div id="pb-eq"></div>
+  </div>
+
+  <div class="sect">
+    <h2>Profundización: equilibrio de solubilidad (Kps) <button class="tts-btn" onclick="speakText(this)" data-text="Una sal poco soluble también está en equilibrio con sus iones. Esa constante se llama producto de solubilidad.">🔊 Escuchar</button></h2>
+    <div class="meta">Al terminar podrás decidir si al mezclar dos soluciones se forma un precipitado.</div>
+    <p>Aunque decimos que el AgCl es «insoluble», un poco se disuelve: <span class="eq">AgCl(s) ⇌ Ag⁺(ac) + Cl⁻(ac)</span>. Como el sólido no entra en la expresión, queda <strong>Kps = [Ag⁺][Cl⁻] = 1,8 × 10⁻¹⁰</strong> a 25 °C.</p>
+    <div style="overflow-x:auto"><table class="tbl">
+      <thead><tr><th>Sal</th><th>Expresión</th><th>Kps a 25 °C</th><th>¿Dónde aparece?</th></tr></thead>
+      <tbody>
+        <tr><td>AgCl</td><td>[Ag⁺][Cl⁻]</td><td>1,8 × 10⁻¹⁰</td><td>Prueba de cloruros en el laboratorio</td></tr>
+        <tr><td>CaCO₃</td><td>[Ca²⁺][CO₃²⁻]</td><td>3,3 × 10⁻⁹</td><td>Sarro de las ollas, cavernas y conchas</td></tr>
+        <tr><td>BaSO₄</td><td>[Ba²⁺][SO₄²⁻]</td><td>1,1 × 10⁻¹⁰</td><td>Contraste para radiografías</td></tr>
+        <tr><td>Mg(OH)₂</td><td>[Mg²⁺][OH⁻]²</td><td>5,6 × 10⁻¹²</td><td>Leche de magnesia</td></tr>
+      </tbody>
+    </table></div>
+    <p style="font-size:.78rem;color:var(--dimmer)">Valores de tablas de química general; cambian un poco según la fuente.</p>
+    <div class="pasos">
+      <div class="pasos-h">Ejemplo resuelto: se mezclan volúmenes iguales de AgNO₃ 0,0020 M y NaCl 0,0020 M. ¿Se forma AgCl?</div>
+      <ol>
+        <li><strong>Diluye.</strong> Al juntar volúmenes iguales, cada concentración baja a la mitad: [Ag⁺] = [Cl⁻] = 0,0010 mol/L.</li>
+        <li><strong>Calcula Q.</strong> Q = 0,0010 × 0,0010 = 1,0 × 10⁻⁶.</li>
+        <li><strong>Compara.</strong> 1,0 × 10⁻⁶ es mucho mayor que 1,8 × 10⁻¹⁰.</li>
+        <li><strong>Concluye.</strong> Q &gt; Kps: <strong>sí se forma precipitado</strong> blanco de AgCl.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="sect quiz-sect" id="practica">
+    <h2>✅ Practica — Velocidad y equilibrio <button class="tts-btn" onclick="speakText(this)" data-text="Diez preguntas al azar del banco del Juego.">🔊 Escuchar</button></h2>
+    <div id="prac-cq"></div>
+  </div>
+
+  <footer>
+    <a href="juego.html?g=cinetica">🎮 Practica en el Juego →</a> &nbsp;|&nbsp; <a href="index.html">IonNom</a> · Química para Colombia<br><br>
+    <p><a href="https://hbarcenasm863.github.io/ionom/index.html" style="color:var(--dim);text-decoration:none;font-weight:600">Ionom</a> © 2026 by <a href="https://hbarcenasm863.github.io/ionom/index.html" style="color:var(--dim);text-decoration:none;font-weight:600">Harvey Barcenas</a> is licensed under <a href="https://creativecommons.org/licenses/by-nc/4.0/" style="color:var(--dim);text-decoration:none">Creative Commons Attribution-NonCommercial 4.0 International</a></p>
+  </footer>
+</div>
+
+<a href="index.html" id="menu-float-btn" class="menu-float-btn" title="Volver al menú principal" aria-label="Volver al menú principal">🏠</a>
+<button id="tts-float-btn" onclick="speakPage()" style="position:fixed;bottom:80px;right:18px;z-index:50;padding:12px 16px;background:#0d4a73;border:none;border-radius:100px;color:#fff;font-size:.82rem;font-weight:700;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.3)">🔊 Leer</button>
+<button id="tts-stop-btn" onclick="stopTTS()" style="display:none;position:fixed;bottom:140px;right:18px;z-index:50;padding:12px 16px;background:#dc2626;border:none;border-radius:100px;color:#fff;font-size:.82rem;font-weight:700;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.3)">⏹ Detener</button>
+<script>
+let _ttsUtt=null;
+function speak(text){
+  if(!window.speechSynthesis) return;
+  window.speechSynthesis.cancel();
+  document.getElementById('tts-stop-btn').style.display='block';
+  _ttsUtt=new SpeechSynthesisUtterance(text);
+  _ttsUtt.lang='es-CO'; _ttsUtt.rate=0.88; _ttsUtt.pitch=1.0;
+  _ttsUtt.onend=()=>{ document.getElementById('tts-stop-btn').style.display='none'; };
+  function pickVoice(){
+    const v=window.speechSynthesis.getVoices();
+    // Prioridad: es-CO > es-US > es-419 > es-ES > es-MX > cualquier es-XX (no pt)
+    const prefs=['es-CO','es-US','es-419','es-ES','es-MX','es-AR','es-CL','es-PE'];
+    for(const lang of prefs){
+      const found=v.find(x=>x.lang.toLowerCase()===lang.toLowerCase());
+      if(found){ _ttsUtt.voice=found; break; }
+    }
+    // Fallback: cualquier voz cuyo lang empiece por 'es' y NO sea portugués
+    if(!_ttsUtt.voice){
+      const fallback=v.find(x=>/^es/i.test(x.lang)&&!/^pt/i.test(x.lang));
+      if(fallback) _ttsUtt.voice=fallback;
+    }
+    window.speechSynthesis.speak(_ttsUtt);
+  }
+  if(window.speechSynthesis.getVoices().length) pickVoice();
+  else window.speechSynthesis.onvoiceschanged=pickVoice;
+}
+function stopTTS(){
+  window.speechSynthesis && window.speechSynthesis.cancel();
+  document.getElementById('tts-stop-btn').style.display='none';
+}
+function speakText(btn){ speak(btn.getAttribute('data-text')); }
+function speakPage(){
+  const btns=[...document.querySelectorAll('[data-text]')];
+  if(!btns.length){ speak(document.body.innerText.slice(0,3000)); return; }
+  const parts=btns.map(b=>b.getAttribute('data-text')).filter(Boolean);
+  speak(parts.join('. '));
+}
+(function(){const saved=localStorage.getItem('ionom-theme');if(saved)document.documentElement.setAttribute('data-theme',saved);})();
+document.getElementById('theme-btn').addEventListener('click',function(){
+  const cur=document.documentElement.getAttribute('data-theme');
+  const next=cur==='dark'?'light':'dark';
+  document.documentElement.setAttribute('data-theme',next);
+  localStorage.setItem('ionom-theme',next);
+var btn=document.getElementById('theme-btn');if(btn)btn.textContent=(document.documentElement.getAttribute('data-theme')==='dark'?'☀️':'🌙');});
+
+// ── Hamburger nav ──
+(function(){
+  var ham=document.getElementById('ham-btn');
+  var drawer=document.getElementById('nav-drawer');
+  var overlay=document.getElementById('nav-overlay');
+  var closeBtn=document.getElementById('drawer-close');
+  function openDrawer(){drawer.classList.add('open');overlay.classList.add('open');document.body.style.overflow='hidden';}
+  function closeDrawer(){drawer.classList.remove('open');overlay.classList.remove('open');document.body.style.overflow='';}
+  if(ham) ham.addEventListener('click',openDrawer);
+  if(closeBtn) closeBtn.addEventListener('click',closeDrawer);
+  if(overlay) overlay.addEventListener('click',closeDrawer);
+  document.querySelectorAll('.drawer-links a').forEach(function(a){a.addEventListener('click',closeDrawer);});
+})();
+</script>
+<script>
+// ── Tamaño de letra persistente ──
+(function(){
+  var STEPS=[13,14,15,16,17,18,20,22];
+  var idx=parseInt(localStorage.getItem('ionom-fsidx')||'3',10);
+  function apply(){
+    document.documentElement.style.fontSize=STEPS[idx]+'px';document.documentElement.style.setProperty('--base-fs',STEPS[idx]+'px');
+    var d=document.getElementById('font-disp');
+    if(d)d.textContent='A'+STEPS[idx];
+  }
+  window.fontInc=function(){if(idx<STEPS.length-1){idx++;localStorage.setItem('ionom-fsidx',idx);apply();}};
+  window.fontDec=function(){if(idx>0){idx--;localStorage.setItem('ionom-fsidx',idx);apply();}};
+  window.addEventListener('DOMContentLoaded',apply);
+})();
+</script>
+<script src="banco.js"></script>
+<script src="assets/saber-icfes.js"></script>
+<script src="assets/sed10.js"></script>
+<script src="assets/r3d.js"></script>
+<script src="assets/simx.js"></script>
+<script>
+(function(){
+'use strict';
+function coma(v,d){return (d==null?String(v):v.toFixed(d)).replace('.',',').replace('-','−');}
+function r2(v,d){var f=Math.pow(10,d);return Math.round(v*f)/f;}
+function al(a){return a[Math.floor(Math.random()*a.length)];}
+function $(i){return document.getElementById(i);}
+if(window.SED10&&typeof BANCO_CINETICA!=='undefined')SED10.practica('prac-cq',BANCO_CINETICA.concat(BANCO_EQUILIBRIO),10,'Practica: velocidad y equilibrio','cinetica');
+
+if(window.SED10){
+SED10.clasificador('cl-lech',[
+ {t:'<b>2 SO₂(g) + O₂(g) ⇌ 2 SO₃(g)</b><br>Se agrega más O₂.',ok:'→ productos',fb:'El sistema consume parte del O₂ agregado y forma más SO₃.',pista:'Piensa: ¿qué reacción gasta el O₂ que sobra?'},
+ {t:'<b>2 SO₂(g) + O₂(g) ⇌ 2 SO₃(g)</b><br>Se reduce el volumen del recipiente.',ok:'→ productos',fb:'Hay 3 moles de gas a la izquierda y 2 a la derecha: se favorece el lado con menos moles.',pista:'Cuenta los moles de gas de cada lado.'},
+ {t:'<b>N₂O₄(g) ⇌ 2 NO₂(g)</b>, ΔH &gt; 0<br>Se enfría el recipiente.',ok:'← reactivos',fb:'Al enfriar se favorece la reacción que libera calor, que aquí es la inversa: el color se aclara.',pista:'Si la directa absorbe calor, ¿cuál lo libera?'},
+ {t:'<b>H₂(g) + I₂(g) ⇌ 2 HI(g)</b><br>Se reduce el volumen del recipiente.',ok:'no se desplaza',fb:'Hay 2 moles de gas en cada lado: la presión no favorece a ninguno.',pista:'Cuenta los moles de gas de cada lado.'},
+ {t:'<b>N₂(g) + 3 H₂(g) ⇌ 2 NH₃(g)</b><br>Se agrega un catalizador de hierro.',ok:'no se desplaza',fb:'Acelera las dos reacciones por igual: se llega antes al mismo equilibrio.',pista:'El catalizador cambia la velocidad, no la cantidad.'},
+ {t:'<b>CO₂(ac) + H₂O(l) ⇌ H⁺(ac) + HCO₃⁻(ac)</b><br>Se destapa la gaseosa y se escapa CO₂.',ok:'← reactivos',fb:'El sistema repone parte del CO₂ perdido: baja la cantidad de H⁺ y la gaseosa queda menos ácida.',pista:'¿Qué reacción repone el CO₂ que se fue?'}
+],['→ productos','← reactivos','no se desplaza']);
+SED10.problemas('pb-eq',{
+ v:{t:'Velocidad media',g:function(){var a=al([0.8,0.6,1,0.5]),b=a*al([0.5,0.25,0.75]),t=al([10,20,40,50]),v=(a-b)/t;return {q:'La concentración de un reactivo baja de <b>'+coma(r2(a,3))+'</b> a <b>'+coma(r2(b,3))+' mol/L</b> en <b>'+t+' s</b>. ¿Cuál es la velocidad media?',r:v,u:'mol/(L·s)',tol:.02,sol:'v = −('+coma(r2(b,3))+' − '+coma(r2(a,3))+') ÷ '+t+' = <b>'+coma(r2(v,5))+' mol/(L·s)</b>.'};}},
+ k:{t:'Kc de A ⇌ 2 B',g:function(){var A=al([0.2,0.4,0.5,0.1]),B=al([0.1,0.2,0.3,0.4]),k=B*B/A;return {q:'En el equilibrio <b>A(g) ⇌ 2 B(g)</b> se midió [A] = <b>'+coma(A)+'</b> y [B] = <b>'+coma(B)+' mol/L</b>. ¿Cuánto vale Kc?',r:k,u:'',tol:.02,sol:'Kc = [B]² ÷ [A] = '+coma(B)+'² ÷ '+coma(A)+' = <b>'+coma(r2(k,3))+'</b>. El coeficiente 2 pasa como exponente.'};}},
+ e:{t:'Concentración en el equilibrio',g:function(){var K=al([4,9,16,25]),A=al([0.1,0.2,0.3]),x=Math.sqrt(K)*A;return {q:'Para <b>H₂(g) + I₂(g) ⇌ 2 HI(g)</b>, Kc = <b>'+K+'</b> a cierta temperatura. En el equilibrio [H₂] = [I₂] = <b>'+coma(A)+' mol/L</b>. ¿Cuál es [HI]?',r:x,u:'mol/L',tol:.02,sol:'Kc = [HI]² ÷ ([H₂][I₂]) → [HI]² = '+K+' × '+coma(A)+' × '+coma(A)+' = '+coma(r2(K*A*A,3))+' → [HI] = <b>'+coma(r2(x,3))+' mol/L</b>.'};}},
+ q:{t:'Q y precipitado',g:function(){var a=al([2,4,6]),b=al([1,2,3]),Q=a*b/4;return {q:'Se mezclan volúmenes <b>iguales</b> de Ag⁺ <b>'+a+' × 10⁻³ M</b> y Cl⁻ <b>'+b+' × 10⁻³ M</b>. ¿Cuánto vale Q? Escribe el número que va antes de × 10⁻⁶.',r:Q,u:'× 10⁻⁶',tol:.02,sol:'Cada concentración baja a la mitad: Q = '+coma(a/2)+' × 10⁻³ × '+coma(b/2)+' × 10⁻³ = <b>'+coma(Q)+' × 10⁻⁶</b>. Es mayor que Kps = 1,8 × 10⁻¹⁰: precipita AgCl.'};}}
+},'Problemas de velocidad y equilibrio');
+}
+})();
+</script>
+<script src="assets/toc.js"></script>
+<script src="assets/ionom-ui.js"></script>
+<script src="assets/fotos-datos.js"></script>
+<script src="assets/fotos.js"></script>
+<script src="assets/pantalla.js"></script>
+<script src="assets/tarjetas.js?v=1"></script>
+</body>
+</html>

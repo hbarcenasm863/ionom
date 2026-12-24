@@ -4,6 +4,37 @@ Resumen de todo lo trabajado entre el **14 y el 21 de septiembre de 2026**, agru
 
 ---
 
+## 24 de diciembre (74) — Lo que faltaba según la revisión de química: cinética, equilibrio, termoquímica, electroquímica, materia y seguridad
+
+**Contexto.** El docente preguntó qué diría que falta un experto en química y pidió hacerlo todo, en el orden recomendado.
+
+**Páginas nuevas**
+- `velocidad.html` (velocidad de reacción, equilibrio, Le Châtelier; Kps como profundización), `termoquimica.html`, `electroquimica.html`, `materia.html` (repaso de 6.° a 8.°) y `seguridad.html` (pictogramas, accidentes, residuos, exactitud, menisco, cifras significativas). Están en todos los menús.
+- Simulaciones nuevas en `assets/simx.js`: equilibrio N₂O₄ ⇌ 2 NO₂, perfil de energía y electrólisis. En celular se corrigieron rótulos que se cortaban en las de choques y de la pila.
+- `moles.html`: fórmula empírica y molecular. `soluciones.html`: propiedades coligativas.
+
+**Preguntas**
+- Seis bancos nuevos en el Juego y en el panel docente, con tablas y gráficas, y preguntas de propiedades coligativas y fórmula empírica.
+- Las opciones se mezclan de verdad al azar y se recortaron respuestas correctas que se delataban por largas. Quedan 56 con más de 15 caracteres de ventaja.
+- 160 preguntas antiguas que no tenían nivel de desempeño ya lo tienen (`revision-ref.js`).
+- 34 explicaciones que faltaban o habían quedado cortadas a una sola letra desde el 8 de diciembre, escritas de nuevo.
+
+**Auditoría con agentes expertos.** Participaron siete agentes independientes entre los dos sitios; cinco revisaron este.
+- *Química inorgánica:* resolvió a ciegas 99 preguntas (99 de 99 con la clave) y halló 16 puntos: una división con cifras mal redondeadas, ΔG = 0 llamado «no espontánea», ánodos de magnesio en barcos, la sangre como coloide y otros. También revisó las 34 explicaciones (2 ajustes).
+- *Evaluación Icfes:* etiquetó las 99 y corrigió 19 opciones o situaciones (datos que faltaban, distractores absurdos, una clave que se delataba). Casi no hay preguntas de nivel 4 entre las nuevas.
+- *Currículo MEN:* cinética, equilibrio y termoquímica quedan sin DBA (ninguno las nombra) y con sus estándares; E° de celda, Faraday, Hess y Kps se marcan como profundización.
+- *Niveles:* 160 preguntas etiquetadas y una corregida (KCl y NaCl comparten el ion Cl⁻).
+- *Datos, tablas y gráficas:* revisó las 21 preguntas con tabla o gráfica de los dos sitios (cuentas, claves y ejes bien) y miró las páginas y simulaciones en computador y celular: 28 hallazgos. Los encabezados de las tablas pasaban las unidades a mayúsculas (kJ → KJ, mL → ML); se corrigió en todas las páginas, menos en las guías, que tienen PDF. También se corrigieron rótulos cortados en las simulaciones de equilibrio, choques, pila, perfil de energía y cambio de estado, y el control de energía de activación, que no respondía en reacciones endotérmicas.
+**Orden del repositorio.** `herramientas/revisar-sitio.js` (nuevo) revisa enlaces, sintaxis y preguntas antes de publicar. `ESTADO_PROYECTO.md` queda marcado como archivo histórico. Se quitó un archivo temporal de Python.
+
+**Pruebas.** Páginas nuevas en computador y celular, juego por tema y panel docente, sin errores; menús de las 52 páginas de los dos sitios; `revisar-sitio.js` sin fallas.
+
+**Service worker.** `ionom-v147`.
+
+**Pasos manuales.** Ninguno: no se tocó `ionom-analytics.gs`.
+
+**Pendiente.** Que el docente revise las páginas nuevas; agregar más preguntas de nivel 4.
+
 ## 23 de diciembre (73) — El laboratorio aparece en «Recursos» de los menús
 
 **Contexto.** El docente no encontraba el laboratorio en los menús y pidió que estuviera en «Recursos». Sí estaba, pero casi al final de una lista larga.
