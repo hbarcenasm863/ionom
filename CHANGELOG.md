@@ -4,6 +4,32 @@ Resumen de todo lo trabajado entre el **14 y el 21 de septiembre de 2026**, agru
 
 ---
 
+## 24 de diciembre (75) — Más preguntas de nivel 4
+
+**Contexto.** El docente pidió completar el banco de preguntas y subir el número de preguntas de nivel 4 (el más exigente del Icfes) en cada sitio.
+
+**Cambios (`assets/docente-datos.js`).**
+- 42 preguntas nuevas de nivel 4 en 19 temas, sobre todo los que tenían 0 o 1: el total pasa de 58 a 100. Todos los temas quedan con 3 o más, salvo hidruros y materia, con 2.
+- Piden decidir si la evidencia basta, juzgar una conclusión, contrastar un modelo con los datos o escoger la medida que falta. Cinco llevan gráfica y 22, tabla.
+- Cada una lleva competencia, afirmación, evidencia, nivel, DBA, curso y explicación.
+- `assets/saber-juego.js` regenerado: también salen en el Juego.
+
+**Auditoría con agentes expertos.** Siete lecturas independientes para los dos sitios:
+- Química inorgánica y química orgánica: ninguna clave errada; 12 preguntas con ajustes de datos o de precisión.
+- Evaluación Saber 11: 17 de las 70 preguntas no llegaban de verdad al nivel 4. Se reescribieron para que lo sean, en vez de bajarles el nivel. También se igualaron opciones que delataban la respuesta.
+- Currículo MEN: 25 ajustes, casi todos de DBA (por ejemplo, la lluvia ácida es del 11.5 y no del 11.1; Bohr y las propiedades coligativas quedan como profundización).
+- Datos, tablas y gráficas: 21 ajustes; siete tablas pasaron a gráfica.
+- Explicaciones de ChromaNom: 23 de 102 corregidas.
+- Segunda lectura a ciegas de la versión final, hecha por otro experto: 42 de 42 en IonNom y 28 de 28 en ChromaNom. Fue necesaria porque en la primera las opciones habían quedado mal barajadas.
+
+**Pruebas.** `herramientas/revisar-sitio.js` sin errores (1669 preguntas, 0 sin explicación); panel docente y Juego abiertos en navegador sin errores; tablas y gráficas nuevas revisadas a la vista.
+
+**Service worker.** `ionom-v148`; `docente-datos.js?v=12`, `saber-juego.js?v=11`.
+
+**Pasos manuales.** Ninguno.
+
+**Pendiente.** 56 preguntas antiguas tienen la respuesta correcta bastante más larga que las otras. Las preguntas nuevas son sobre todo de indagación: para una evaluación completa conviene combinarlas con las de uso y explicación.
+
 ## 24 de diciembre (74) — Lo que faltaba según la revisión de química: cinética, equilibrio, termoquímica, electroquímica, materia y seguridad
 
 **Contexto.** El docente preguntó qué diría que falta un experto en química y pidió hacerlo todo, en el orden recomendado.
