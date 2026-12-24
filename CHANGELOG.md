@@ -4,6 +4,25 @@ Resumen de todo lo trabajado entre el **14 y el 21 de septiembre de 2026**, agru
 
 ---
 
+## 24 de diciembre (76) — El banco por temas, con identificador fijo y revisión automática
+
+**Contexto.** El docente pidió que se arreglara todo lo que un programador y un probador de software sénior corregirían, pensando en que el banco crece constantemente.
+
+**Cambios.**
+- **Banco por temas:** `docente-datos.js` era un archivo de parches sobre parches. Ahora la fuente es `datos/` (un archivo por tema, una pregunta por línea, con `id` fijo) y `herramientas/datos.js` genera lo que carga la página. Se comprobó con programa que el sitio recibe exactamente las mismas preguntas, temas, abiertas y ejemplos. El archivo pasó de 2,30 MB a 1,77 MB.
+- **Revisión automática en GitHub** (`.github/workflows/revisar.yml`) en cada cambio.
+- **82 preguntas nuevas:** velocidad (14), equilibrio (14), termoquímica (13), electroquímica (13), materia (15) y laboratorio (13); los seis temas llegan a 30 o más.
+- **Afirmación del Icfes en las 8 que faltaban** (átomo y configuración electrónica).
+- **125 preguntas** tenían la correcta bastante más larga que las demás: opciones equilibradas y revisadas por otro experto (12 retoques). Doce explicaciones nombraban opciones por letra o posición y se corrigieron.
+- **Agentes expertos:** 41 de 41 y 41 de 41 aciertos a ciegas en los dos lotes de IonNom; Icfes y MEN, datos y gráficas (59 tablas y gráficas dibujadas y miradas en los dos sitios de química).
+- `CLAUDE.md`: cómo agregar preguntas desde ahora. `?v=` y `CACHE` actualizados.
+
+**Pasos manuales.** Ninguno.
+
+**Pendiente.** Los datos citados del CRC Handbook se pusieron de memoria y se contrastaron en la web solo en parte.
+
+---
+
 ## 24 de diciembre (75) — Más preguntas de nivel 4
 
 **Contexto.** El docente pidió completar el banco de preguntas y subir el número de preguntas de nivel 4 (el más exigente del Icfes) en cada sitio.
