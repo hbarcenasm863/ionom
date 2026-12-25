@@ -1,4 +1,4 @@
-"""Material del laboratorio virtual (IonNom y ChromaNom, el mismo archivo en los dos).
+"""Material del laboratorio virtual (IonNom, ChromaNom y BioNom, el mismo archivo en los tres).
 Blender 5.x sin interfaz (pip install bpy):   python3 herramientas/blender/laboratorio_glb.py <salida.glb>
 Convenciones del guion del docente:
   · Cada objeto es un Empty con su nombre en PascalCase con guion bajo (Bureta_50mL, Erlenmeyer_250mL…).
@@ -265,6 +265,42 @@ cil(.24, .42, OSC, (0, .05, .5), n='Bloque_calefactor'); cil(.13, .5, NEG, (0, -
 raiz('Capilar', radio=.2, boca=.8); cil(.045, .8, VID, n='Capilar_vidrio'); cil(.036, .16, TIN, (0, 0, .02), n='Muestra_Capilar')
 raiz('Colorimetro', radio=.7, boca=.8)
 caja(1.2, .9, .45, BLA, b=.06, n='Caja_Colorimetro'); caja(.7, .02, .26, PAN, (-.12, -.455, .1), b=0, n='Pantalla'); cil(.17, .1, NEG, (.2, .1, .45), n='Portaceldas'); socket('Socket_Celda', (.2, .1, .5))
+
+# Biología y metales alcalinos
+raiz('Perla', radio=.1, boca=.16); bola(.08, TIN, (0, 0, .08), n='Perla_metal')
+raiz('Cilindro_Papa', radio=.12, boca=.46); cil(.1, .44, TIN, bis=.012, n='Papa')
+raiz('Elodea', radio=.2, boca=1.0)
+VEG = mat('Mat_Hoja', (58, 140, 62), .5)
+tubo([(0, 0, 0), (.02, .01, .3), (-.02, 0, .6), (.01, 0, .92)], .018, VEG, 8, 'Tallo_Elodea')
+for i in range(11):
+    for j in range(4):
+        a = j*PI/2+i*.6; z = .06+.08*i; ca, sa = math.cos(a), math.sin(a); L_ = .17-.006*i
+        malla(nom('hoja'), [(0, 0, z), (ca*L_*.5-sa*.028, sa*L_*.5+ca*.028, z+.05), (ca*L_, sa*L_, z+.05), (ca*L_*.5+sa*.028, sa*L_*.5-ca*.028, z+.05), (ca*L_*.5, sa*L_*.5, z+.036)], [(0, 1, 4), (1, 2, 4), (2, 3, 4), (3, 0, 4), (4, 1, 0), (4, 2, 1), (4, 3, 2), (4, 0, 3)], VEG, True)
+raiz('Lampara_LED', radio=.4, boca=1.75)
+cil(.34, .08, NEG, bis=.02, n='Base_LED'); tubo([(0, .1, .06), (0, .12, 1.0), (0, .05, 1.45), (0, -.12, 1.6)], .03, MET, n='Brazo_LED')
+torno([(.08, 0), (.1, .02), (.3, .34), (.31, .36), (.28, .34), (.07, .03)], AZU, 'Pantalla_LED', 32, (0, -.16, 1.72), (PI*.72, 0, 0)); bola(.11, TIN, (0, -.32, 1.5), n='Foco_LED')
+raiz('Microscopio', radio=.6, boca=1.9)
+caja(.8, .95, .16, GRI, b=.05, n='Base_Micro'); caja(.24, .22, 1.15, BLA, (0, .32, .14), b=.05, n='Brazo_Micro'); caja(.6, .56, .06, NEG, (0, -.05, .62), b=.015, n='Platina')
+cil(.09, .16, NEG, (0, -.05, .18), n='Luz_Micro'); caja(.3, .5, .2, BLA, (0, .1, 1.2), b=.05, n='Cabeza_Micro'); cil(.13, .07, OSC, (0, -.08, 1.12), n='Revolver')
+for a in (-.5, .5): cil(.04, .22, MET, (a*.12, -.08, .92), (0, a*.5, 0), n=nom('objetivo'))
+cil(.075, .42, NEG, (0, -.02, 1.34), (.45, 0, 0), n='Ocular_Micro'); cil(.11, .1, NEG, (.13, .32, .42), (0, PI/2, 0), n='Macro_Micro'); socket('Socket_Platina', (0, -.05, .69))
+raiz('Portaobjetos', radio=.3, boca=.04); caja(.56, .2, .018, VID, b=0, n='Portaobjetos_vidrio'); caja(.16, .14, .008, TIN, (0, 0, .018), b=0, n='Muestra_Porta')
+raiz('Disco_Papel', radio=.05, boca=.02); cil(.045, .012, TIN, n='Disco')
+raiz('Halo', radio=.1, boca=.02); cil(.1, .004, TIN, seg=40, n='Halo_claro')
+raiz('Fresa', radio=.16, boca=.34)
+torno([(0, 0), (.05, .02), (.12, .12), (.155, .22), (.14, .3), (.07, .335), (0, .335)], TIN, 'Fresa_fruto', 24)
+for i in range(6):
+    a = i*PI/3; malla(nom('sepalo'), [(0, 0, .345), (math.cos(a-.35)*.07, math.sin(a-.35)*.07, .345), (math.cos(a)*.15, math.sin(a)*.15, .32), (math.cos(a+.35)*.07, math.sin(a+.35)*.07, .345)], [(0, 1, 2, 3), (3, 2, 1, 0)], VEG, False)
+# Embudo con papel de filtro o con tela, sobre su propio soporte
+raiz('Embudo_Filtro', radio=.5, boca=1.72, perfil=[[.03, 1.12], [.36, 1.6]], cap=60)
+torno([(.05, .74), (.05, 1.08), (.42, 1.68), (.44, 1.68), (.44, 1.7)], VID, 'Embudo_Filtro_vidrio', 36); torno([(.004, 1.1), (.38, 1.62)], mat('Mat_Papel', (246, 243, 232), .9), 'Papel_Filtro', 36); liquido([(.03, 1.12), (.36, 1.6)], .3)
+aro(.3, .02, MET, (0, 0, 1.46), n='Aro_Embudo'); tubo([(0, .3, 1.46), (0, .62, 1.46)], .02, MET, n='Brazo_Embudo'); tubo([(0, .62, 0), (0, .62, 1.75)], .03, MET, n='Varilla_Embudo'); caja(.6, .4, .06, OSC, (0, .6, 0), b=.02, n='Base_Embudo')
+# Columna para ver cómo pasa el agua por un suelo
+raiz('Columna_Suelo', radio=.36, boca=1.75, perfil=[[.26, .72], [.26, 1.7]], cap=260)
+torno([(.05, .56), (.05, .66), (.27, .7), (.29, .72), (.29, 1.72)], VID, 'Columna_vidrio', 36); aro(.29, .02, VID, (0, 0, 1.72), n='Columna_borde'); liquido([(.26, .72), (.26, 1.7)], .3); cil(.262, .55, TIN, (0, 0, .72), n='Suelo')
+for i in range(3):
+    a = PI/2+i*2*PI/3; tubo([(math.cos(a)*.3, math.sin(a)*.3, .95), (math.cos(a)*.42, math.sin(a)*.42, 0)], .022, OSC, n=nom('pata'))
+aro(.3, .02, OSC, (0, 0, .95), n='Aro_Columna')
 
 bpy.ops.export_scene.gltf(filepath=SAL, export_format='GLB', export_apply=True, export_extras=True, export_yup=True, export_texcoords=False, export_animations=False, export_cameras=False, export_lights=False)
 tri = sum(len(p.vertices)-2 for o in bpy.data.objects if o.type == 'MESH' for p in o.data.polygons)

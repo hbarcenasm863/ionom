@@ -4,6 +4,33 @@ Resumen de todo lo trabajado entre el **14 y el 21 de septiembre de 2026**, agru
 
 ---
 
+## 25 de diciembre (76) — Cuatro prácticas de laboratorio nuevas, el simulador se retira y los resultados los decide el estudiante
+
+**Contexto.** El docente pidió tres cosas: un laboratorio inorgánico más parecido al de ChromaNom, que el sodio con agua sí hiciera su explosión con sonido y una auditoría química muy completa; quitar el simulador viejo ahora que existe el laboratorio virtual; y, en los dos sitios, que el celular pueda usarse en horizontal, que los nombres de los objetos se puedan quitar y que la tabla de datos no entregue sola las conclusiones.
+
+**Prácticas nuevas (`assets/lab3d-practicas3.js`, 21 a 24).**
+- **Metales alcalinos con agua**: litio, sodio, potasio y un metal X. El sodio y el potasio se funden en una bolita, corren por el agua, se encienden con su color de llama y **explotan**, con destello, bola de fuego, chispas, salpicaduras, humo, temblor de cámara y estruendo (`L.estalla` en `lab3d.js` y los sonidos de `lab3d-sonido.js`).
+- **Desplazamiento de metales**: zinc, cobre, hierro y un metal X en CuSO₄, ZnSO₄ y AgNO₃; el estudiante ubica el metal X en la serie de actividad.
+- **¿Qué anión hay?**: dos muestras incoloras y tres reactivos (HCl, BaCl₂, AgNO₃), como en un análisis de aguas.
+- **Hidróxidos anfóteros**: Al(OH)₃, Mg(OH)₂ y el hidróxido X frente a un ácido y a una base en exceso.
+
+**El simulador se retiró.** `simulador.html` quedó como una redirección al laboratorio: se quitó del menú de todas las páginas, de la portada, del README y del service worker. Tenía errores de química que ya no se enseñan en ninguna parte del sitio (Al₂O₃ como óxido básico, NH₃ como «ácido hídrico», NO como anhídrido, aluminio más enérgico que el magnesio con HCl, confusión entre fuerza y pH).
+
+**En los dos sitios (motor `lab3d.js`, el mismo archivo).**
+- **Celular en horizontal**: el laboratorio ocupa toda la pantalla, con la escena a la izquierda y la guía a la derecha. La causa de que la app instalada no girara era `"orientation": "portrait-primary"` en `manifest.json`: ahora es `"any"` (en IonNom y en ChromaNom).
+- **Nombres que se quitan y se ponen**: botón «🏷 Quitar nombres» sobre la escena, que se recuerda entre prácticas.
+- **Los resultados los decide el estudiante**: la tabla ya no escribe sola ninguna conclusión (si algo es saturado o insaturado, si un hidróxido es anfótero, si una bacteria es sensible…). Mientras mide, esas casillas dicen «lo decides al final»; al terminar aparece el paso «Resultados», donde elige o calcula cada una y pulsa «Revisar mis resultados» (−2 puntos por revisión fallida, con pista, y la opción de dejarlos así). Se convirtieron las 24 prácticas de IonNom y las 15 de ChromaNom.
+
+**Auditoría con agentes expertos** (regla del 22-11-2026). **3 agentes independientes**: química inorgánica, currículo MEN/Icfes y, para el lote hermano de BioNom, biología. Correcciones aplicadas en las cuatro prácticas nuevas: la **serie de actividad** tenía el calcio después del sodio (va Li · K · Ca · Na · Mg…, como en la hoja de referencia del sitio); el paso pedía 10 gotas de HCl y el simulador echaba 6; la solución del cálculo del sodio saltaba la división entre 2; con un solo NaOH 6 M no era posible formar el hidróxido sin disolverlo, así que ahora se forma con NaOH 1 M y el exceso es el de 6 M; faltaba la ecuación del Zn(OH)₂ con NaOH; el AgI es amarillo, no amarillo pálido, y se explica que el Ag₂CO₃ se le parece; un metal alcalino encendido se cubre con extintor clase D, ceniza de soda, sal seca o grafito (la arena común, solo como último recurso); se aclara que el litio es el que más fácilmente cede su electrón pero el que menos violentamente reacciona; la pregunta de los sistemas de nomenclatura daba por hecho que el Stock sobraba en uno solo de los dos hidróxidos; las gotas pasan a 0,05 mL (una gota real); y los referentes de `alcalinos` y `anfoteros` se corrigieron (el estándar «modelos ácido-base» es de 8.°–9.°).
+
+**Pruebas.** Las 24 prácticas de IonNom y las 15 de ChromaNom, de principio a fin (`herramientas/probar-laboratorio.js`, 100 puntos cada una); `herramientas/probar-particulas.js` (24 prácticas, 69 etapas, 0 errores); y a mano, con capturas, la explosión del sodio cuadro por cuadro, el celular en vertical (390 px) y en horizontal (844 × 390), el botón de nombres y el paso de resultados.
+
+**Service worker.** `CACHE_NAME` sube a `ionom-v149` (en ChromaNom, `chromanom-v159`, que además suma `lab3d-sonido.js`).
+
+**Pasos manuales.** Ninguno en el repositorio. Quien tenga la app instalada puede necesitar cerrarla y volver a abrirla para que acepte la pantalla horizontal.
+
+---
+
 ## 24 de diciembre (75) — Más preguntas de nivel 4
 
 **Contexto.** El docente pidió completar el banco de preguntas y subir el número de preguntas de nivel 4 (el más exigente del Icfes) en cada sitio.

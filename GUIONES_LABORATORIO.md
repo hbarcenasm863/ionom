@@ -1,8 +1,8 @@
 # Guiones del laboratorio virtual
 
-Archivo generado con `herramientas/guiones-laboratorio.js` a partir de `assets/lab3d-practicas.js`, `assets/lab3d-practicas2.js`, `assets/lab3d-particulas.js`. No editarlo a mano: se cambia la práctica y se vuelve a generar.
+Archivo generado con `herramientas/guiones-laboratorio.js` a partir de `assets/lab3d-practicas.js`, `assets/lab3d-practicas2.js`, `assets/lab3d-practicas3.js`, `assets/lab3d-particulas.js`. No editarlo a mano: se cambia la práctica y se vuelve a generar.
 
-Las piezas 3D se modelan en Blender (`herramientas/blender/laboratorio_glb.py`) y se exportan a `lab3d.glb`. Hay 20 prácticas.
+Las piezas 3D se modelan en Blender (`herramientas/blender/laboratorio_glb.py`) y se exportan a `lab3d.glb`. Hay 24 prácticas.
 
 ---
 
@@ -33,6 +33,8 @@ Las piezas 3D se modelan en Blender (`herramientas/blender/laboratorio_glb.py`) 
 | `STATE_05_VALORACION` | Abre la llave y agrega NaOH. Ve rápido al principio y gota a gota cuando el rosado tarde en desaparecer. Cierra la llave cuando el rosado pálido se quede. | Cada gota deja un destello rosado (#FADADD) que desaparece al agitar. | Llave al 100 %: chorro continuo y sobretitulación. |
 | `STATE_06_EQUIVALENCIA` | Toca la bureta para leer el volumen gastado y anótalo. | La cámara se acerca al menisco y aparece la lupa. | Más de 0,2 mL de exceso: color fucsia y estado «Sobretitulación». |
 | `STATE_CALCULO` | Haz los cálculos en la pestaña Informe. | Cada respuesta se compara con los datos que tomó el estudiante. | Resultado fuera de la tolerancia: se muestra una pista y se vuelve a la lectura. |
+
+Los resultados de la tabla no salen solos: el estudiante los elige o los calcula en el paso `STATE_RESULTADOS`.
 
 **Tabla de datos:** Lectura inicial (mL) · Lectura final (mL) · NaOH gastado (mL) · Color final
 
@@ -79,6 +81,8 @@ Las piezas 3D se modelan en Blender (`herramientas/blender/laboratorio_glb.py`) 
 | `STATE_05_DESCONOCIDA` | Haz lo mismo con la sal desconocida y compara su color con tu tabla. | La llama toma uno de los colores ya vistos. | Identificar sin comparar: el catión elegido no coincide con el color. |
 | `STATE_CALCULO` | Haz los cálculos en la pestaña Informe. | Cada respuesta se compara con los datos que tomó el estudiante. | Resultado fuera de la tolerancia: se muestra una pista y se vuelve a la lectura. |
 
+Los resultados de la tabla no salen solos: el estudiante los elige o los calcula en el paso `STATE_RESULTADOS`.
+
 **Tabla de datos:** Muestra · Color de la llama
 
 **Cálculos:** 1, con tolerancia de 1 %.
@@ -122,6 +126,8 @@ Las piezas 3D se modelan en Blender (`herramientas/blender/laboratorio_glb.py`) 
 | `STATE_04_GAS` | Acerca un fósforo encendido a la boca del tubo del magnesio para identificar el gas. | Se oye un «¡pop!»: el gas es hidrógeno. | Probar en el tubo del cobre: no pasa nada porque no hay gas. |
 | `STATE_CALCULO` | Haz los cálculos en la pestaña Informe. | Cada respuesta se compara con los datos que tomó el estudiante. | Resultado fuera de la tolerancia: se muestra una pista y se vuelve a la lectura. |
 
+Los resultados de la tabla no salen solos: el estudiante los elige o los calcula en el paso `STATE_RESULTADOS`.
+
 **Tabla de datos:** Metal · Lo que se observa · H₂ en 60 s (mL), dato de ejemplo · Fósforo encendido
 
 **Cálculos:** 1, con tolerancia de 3 %.
@@ -161,6 +167,8 @@ Las piezas 3D se modelan en Blender (`herramientas/blender/laboratorio_glb.py`) 
 | `STATE_02_SOLIDOS` | Toca con el sensor los dos sólidos: la sal y la lámina de cobre. | El bombillo enciende con el cobre y queda apagado con la sal sólida. | — |
 | `STATE_03_SOLUCIONES` | Mete el sensor en cada líquido. Enjuágalo con agua destilada entre una muestra y otra. | El bombillo brilla mucho, poco o nada según los iones que haya. | No enjuagar: los iones que quedan en los electrodos contaminan la muestra siguiente. |
 | `STATE_04_CLASIFICACION` | Toca el sensor para resumir: clasifica la sal, el azúcar y la muestra X. | Se registra la clasificación en el cuaderno. | Clasificación que no coincide con los datos. |
+
+Los resultados de la tabla no salen solos: el estudiante los elige o los calcula en el paso `STATE_RESULTADOS`.
 
 **Tabla de datos:** Muestra · Bombillo · ¿Hay cargas libres?
 
@@ -204,6 +212,8 @@ Las piezas 3D se modelan en Blender (`herramientas/blender/laboratorio_glb.py`) 
 | `STATE_04_AZUFRE` | Lleva la cuchara con azufre al mechero y luego métela en el vaso 2, sin tocar el agua, para que el gas se disuelva. | Llama azul y gas SO₂ que se disuelve en el agua. | Meter el azufre sin quemarlo: no reacciona con el agua. |
 | `STATE_05_PH` | Mide el pH de los dos vasos con el papel indicador. Mide también el vaso del óxido X y decide si es el óxido de un metal o de un no metal. | El papel queda azul verdoso en el vaso 1 y rojo anaranjado en el vaso 2. | Leer mal la escala de color. |
 
+Los resultados de la tabla no salen solos: el estudiante los elige o los calcula en el paso `STATE_RESULTADOS`.
+
 **Tabla de datos:** Elemento · Óxido formado · Aspecto al quemarse · pH de la solución · Producto con agua
 
 **Partículas:**
@@ -244,6 +254,8 @@ Las piezas 3D se modelan en Blender (`herramientas/blender/laboratorio_glb.py`) 
 | `STATE_02_CERRADO` | Sistema cerrado. Pon el matraz en la balanza, agrega el bicarbonato (4,20 g) y tapa rápido con el globo. | El globo se infla y la masa no cambia. | Agregar el bicarbonato con el matraz fuera de la balanza: no se conoce la masa inicial. |
 | `STATE_03_ABIERTO` | Sistema abierto. Vacía el matraz en el lavabo, ponle vinagre nuevo, llévalo a la balanza y agrega bicarbonato. Repite: cada vez se usa más (2,10; 4,20; 6,30 y 8,40 g). | Burbujas de CO₂; la balanza baja hasta que termina la reacción. | Usar vinagre ya gastado: el ensayo no se puede comparar. |
 | `STATE_CALCULO` | Haz los cálculos en la pestaña Informe. | Cada respuesta se compara con los datos que tomó el estudiante. | Resultado fuera de la tolerancia: se muestra una pista y se vuelve a la lectura. |
+
+Los resultados de la tabla no salen solos: el estudiante los elige o los calcula en el paso `STATE_RESULTADOS`.
 
 **Tabla de datos:** Ensayo · NaHCO₃ (g) · Masa antes (g) · Masa después (g) · CO₂ que salió (g)
 
@@ -330,6 +342,8 @@ Las piezas 3D se modelan en Blender (`herramientas/blender/laboratorio_glb.py`) 
 | `STATE_03_MEDICIONES` | Mueve el émbolo con el control y toca el sensor para registrar la presión en 60, 50, 40, 30 y 20 mL. Espera a que la lectura se quede quieta. | Al comprimir, la presión sube cada vez más rápido. | Medir apenas se comprime: el gas se calentó y la presión sale más alta. |
 | `STATE_CALCULO` | Haz los cálculos en la pestaña Informe. | Cada respuesta se compara con los datos que tomó el estudiante. | Resultado fuera de la tolerancia: se muestra una pista y se vuelve a la lectura. |
 
+Los resultados de la tabla no salen solos: el estudiante los elige o los calcula en el paso `STATE_RESULTADOS`.
+
 **Tabla de datos:** Volumen (mL) · Presión (kPa) · P × V (kPa·mL)
 
 **Cálculos:** 2, con tolerancia de 1 % y 2 %.
@@ -413,6 +427,8 @@ Las piezas 3D se modelan en Blender (`herramientas/blender/laboratorio_glb.py`) 
 | `STATE_03_TEMPERATURA` | Repite con el vaso de HCl 1,0 M que está a 40 °C en la plancha. | La reacción es mucho más rápida que a 20 °C. | — |
 | `STATE_CALCULO` | Haz los cálculos en la pestaña Informe. | Cada respuesta se compara con los datos que tomó el estudiante. | Resultado fuera de la tolerancia: se muestra una pista y se vuelve a la lectura. |
 
+Los resultados de la tabla no salen solos: el estudiante los elige o los calcula en el paso `STATE_RESULTADOS`.
+
 **Tabla de datos:** HCl (mol/L) · Temperatura (°C) · Tiempo (s) · Rapidez, 1/t (s⁻¹)
 
 **Cálculos:** 1, con tolerancia de 3 %.
@@ -456,6 +472,8 @@ Las piezas 3D se modelan en Blender (`herramientas/blender/laboratorio_glb.py`) 
 | `STATE_04_CELDAS` | Lleva el puente salino a la solución de CuSO₄ (une zinc y cobre) y toca el voltímetro. Repite con la solución de FeSO₄ (hierro y cobre) y con la de ZnSO₄ (zinc y hierro). | El voltímetro marca un valor distinto para cada pareja. | Elegir mal el ánodo: se pide comparar los potenciales de reducción de la tabla. |
 | `STATE_CALCULO` | Haz los cálculos en la pestaña Informe. | Cada respuesta se compara con los datos que tomó el estudiante. | Resultado fuera de la tolerancia: se muestra una pista y se vuelve a la lectura. |
 
+Los resultados de la tabla no salen solos: el estudiante los elige o los calcula en el paso `STATE_RESULTADOS`.
+
 **Tabla de datos:** Celda · Ánodo (−) · Cátodo (+) · Voltaje medido (V)
 
 **Cálculos:** 1, con tolerancia de 1 %.
@@ -494,6 +512,8 @@ Las piezas 3D se modelan en Blender (`herramientas/blender/laboratorio_glb.py`) 
 | `STATE_02_ENSAYO_1` | Pon HCl en el matraz, llévalo a la balanza y agrega la cáscara. Espera a que dejen de salir burbujas y registra. | Efervescencia de CO₂; la balanza baja hasta quedar quieta. | Agregar la cáscara fuera de la balanza: no se conoce la masa inicial. |
 | `STATE_03_ENSAYO_2` | Repite para comparar: vacía el matraz en residuos, pon HCl nuevo y haz un segundo ensayo. | Segundo dato para promediar. | Usar el ácido gastado: puede no alcanzar para toda la cáscara. |
 | `STATE_CALCULO` | Haz los cálculos en la pestaña Informe. | Cada respuesta se compara con los datos que tomó el estudiante. | Resultado fuera de la tolerancia: se muestra una pista y se vuelve a la lectura. |
+
+Los resultados de la tabla no salen solos: el estudiante los elige o los calcula en el paso `STATE_RESULTADOS`.
 
 **Tabla de datos:** Ensayo · Cáscara (g) · Masa antes (g) · Masa después (g) · CO₂ (g)
 
@@ -578,6 +598,8 @@ Las piezas 3D se modelan en Blender (`herramientas/blender/laboratorio_glb.py`) 
 | `STATE_04_BARIO` | Agrega 4 gotas de BaCl₂ al tubo 4 (Na₂SO₄) y al tubo 6 (NaCl). | En el tubo 4 aparece un sólido blanco; el 6 sigue transparente. | Agregar el reactivo a otro tubo: se contamina la muestra. |
 | `STATE_CALCULO` | Haz los cálculos en la pestaña Informe. | Cada respuesta se compara con los datos que tomó el estudiante. | Resultado fuera de la tolerancia: se muestra una pista y se vuelve a la lectura. |
 
+Los resultados de la tabla no salen solos: el estudiante los elige o los calcula en el paso `STATE_RESULTADOS`.
+
 **Tabla de datos:** Tubo · Mezcla · Lo que se observa · Precipitado
 
 **Cálculos:** 1, con tolerancia de 2 %.
@@ -619,6 +641,8 @@ Las piezas 3D se modelan en Blender (`herramientas/blender/laboratorio_glb.py`) 
 | `STATE_03_ASTILLA` | Acerca la astilla con brasa a la boca de cada uno de los cinco tubos, sin tocar el líquido, y registra. | La brasa se aviva en los tubos 2 y 3, y en el 5 si el polvo X es catalizador. | Meter la astilla en el líquido: se apaga y no prueba nada. |
 | `STATE_04_RECUPERADO` | ¿Se gastó el MnO₂? Agrega más H₂O₂ al tubo 2 cuando ya no burbujea. | Vuelven a salir burbujas con el mismo MnO₂. | — |
 | `STATE_CALCULO` | Haz los cálculos en la pestaña Informe. | Cada respuesta se compara con los datos que tomó el estudiante. | Resultado fuera de la tolerancia: se muestra una pista y se vuelve a la lectura. |
+
+Los resultados de la tabla no salen solos: el estudiante los elige o los calcula en el paso `STATE_RESULTADOS`.
 
 **Tabla de datos:** Lo que se agregó · Burbujas · Astilla con brasa
 
@@ -663,6 +687,8 @@ Las piezas 3D se modelan en Blender (`herramientas/blender/laboratorio_glb.py`) 
 | `STATE_04_TEMPERATURA` | Lleva el tubo 5 al baño a 70 °C y el tubo 6 al baño de hielo. | El tubo caliente se aclara; el frío se oscurece. | — |
 | `STATE_05_COLORIMETRO` | Lleva el tubo 1 al colorímetro y anota la concentración de FeSCN²⁺. | El colorímetro muestra la concentración en el equilibrio. | Medir un tubo con cambios: ya no tiene las concentraciones iniciales conocidas. |
 | `STATE_CALCULO` | Haz los cálculos en la pestaña Informe. | Cada respuesta se compara con los datos que tomó el estudiante. | Resultado fuera de la tolerancia: se muestra una pista y se vuelve a la lectura. |
+
+Los resultados de la tabla no salen solos: el estudiante los elige o los calcula en el paso `STATE_RESULTADOS`.
 
 **Tabla de datos:** Tubo · Cambio · Color frente al control · Desplazamiento
 
@@ -794,6 +820,8 @@ Las piezas 3D se modelan en Blender (`herramientas/blender/laboratorio_glb.py`) 
 | `STATE_03_PHMETRO` | Mide cada tubo con el pH-metro (se enjuaga entre una muestra y otra) y clasifica. | La pantalla muestra el pH con un decimal. | — |
 | `STATE_CALCULO` | Haz los cálculos en la pestaña Informe. | Cada respuesta se compara con los datos que tomó el estudiante. | Resultado fuera de la tolerancia: se muestra una pista y se vuelve a la lectura. |
 
+Los resultados de la tabla no salen solos: el estudiante los elige o los calcula en el paso `STATE_RESULTADOS`.
+
 **Tabla de datos:** Muestra · Color con repollo morado · pH · Clasificación
 
 **Cálculos:** 2, con tolerancia de 6 % y 6 %.
@@ -835,6 +863,8 @@ Las piezas 3D se modelan en Blender (`herramientas/blender/laboratorio_glb.py`) 
 | `STATE_02_BANOS` | Lleva la jeringa a cada baño, del más frío al más caliente. Espera a que el émbolo se quede quieto y lee el volumen. | El émbolo sube al calentar y baja al enfriar. | — |
 | `STATE_CALCULO` | Haz los cálculos en la pestaña Informe. | Cada respuesta se compara con los datos que tomó el estudiante. | Resultado fuera de la tolerancia: se muestra una pista y se vuelve a la lectura. |
 
+Los resultados de la tabla no salen solos: el estudiante los elige o los calcula en el paso `STATE_RESULTADOS`.
+
 **Tabla de datos:** Temperatura (°C) · Temperatura (K) · Volumen (mL) · V ÷ T (mL/K)
 
 **Cálculos:** 2, con tolerancia de 1 % y 2 %.
@@ -847,3 +877,187 @@ Las piezas 3D se modelan en Blender (`herramientas/blender/laboratorio_glb.py`) 
 1. Calcula V ÷ T con la temperatura en °C. ¿También es constante? ¿Qué demuestra eso?
 2. Prolonga la recta de tu gráfica hasta V = 0. ¿Qué temperatura marca y qué nombre tiene? ¿Un gas real llegaría a volumen cero?
 3. Explica con el movimiento de las partículas por qué sube el émbolo al calentar.
+
+---
+
+## 21. Sodio y agua: ¿por qué explotan los metales alcalinos?
+
+**Tema:** Tabla periódica · **Tiempo:** 15 min · **Dirección:** `laboratorio.html#alcalinos`
+
+**Pregunta:** ¿Cómo cambia la reactividad de los metales alcalinos al bajar por el grupo 1 de la tabla periódica?
+
+**Objetivo:** Comparar la reacción del litio, el sodio y el potasio con el agua, identificar sus productos y explicar la tendencia con la configuración electrónica.
+
+**Materiales:** Trozos de litio, sodio y potasio del mismo tamaño (como una arveja) y un metal alcalino X, guardados en aceite mineral; cuatro vasos con agua y fenolftaleína.
+
+**Seguridad:**
+- Esta práctica solo se hace en el simulador o en video. Con trozos de este tamaño, el sodio y el potasio explotan y lanzan metal encendido e hidróxido caliente.
+- Si el docente hace una demostración real, usa trozos mucho más pequeños que un grano de arroz, detrás de una pantalla de seguridad, con el grupo lejos.
+- Un metal alcalino encendido no se apaga con agua ni con extintor de CO₂: se cubre con un extintor clase D, ceniza de soda (Na₂CO₃) seca, sal seca o grafito en polvo. La arena común solo sirve como último recurso, porque el metal fundido reacciona con ella.
+- Los metales alcalinos se guardan en aceite mineral porque reaccionan con el aire y con su humedad.
+- Los vasos quedan con hidróxidos, que queman la piel: el docente los neutraliza antes de botarlos.
+
+**Referentes:** DBA 10.3 (distribución electrónica y comportamiento químico) · Estándar: uso la tabla periódica para determinar propiedades físicas y químicas de los elementos · Priorizado: 10.°, propiedades periódicas y reactividad
+
+| Estado | Acción del estudiante | Evento en la escena | Error y aviso |
+|---|---|---|---|
+| `STATE_01_SEGURIDAD` | Ponte la bata y las gafas: tócalas en el mesón. En el laboratorio real usa también guantes. | EPP_Bata y EPP_Gafas se equipan y se habilitan los reactivos. | Tocar cualquier frasco sin protección: «Equipa primero tu bata y gafas de seguridad». |
+| `STATE_02_LITIO` | Lleva el litio al vaso 1 y observa. | El litio flota y burbujea sin encenderse; el agua se pone rosada. | — |
+| `STATE_03_SODIO` | Lleva el sodio al vaso 2. Sube el volumen. | El sodio se derrite en una bolita, corre por el agua, se enciende con llama amarilla y explota. | Echarlo en un vaso usado: ya no se sabe qué metal tiñó el agua. |
+| `STATE_04_POTASIO` | Lleva el potasio al vaso 3. | Se enciende apenas toca el agua, con llama violeta, y explota. | — |
+| `STATE_05_X` | Lleva el metal X al vaso 4 y observa. | Se comporta como uno de los tres metales. | — |
+| `STATE_CALCULO` | Haz los cálculos en la pestaña Informe. | Cada respuesta se compara con los datos que tomó el estudiante. | Resultado fuera de la tolerancia: se muestra una pista y se vuelve a la lectura. |
+
+Los resultados de la tabla no salen solos: el estudiante los elige o los calcula en el paso `STATE_RESULTADOS`.
+
+**Tabla de datos:** Metal · Llama · ¿Explota? · Color del agua al final
+
+**Cálculos:** 1, con tolerancia de 3 %.
+
+**Partículas:**
+- *Sodio y agua, al inicio:* El sodio es un sólido de átomos ordenados. Cada átomo tiene un solo electrón de valencia.
+- *Sodio y agua, después:* Cada átomo de sodio le cedió un electrón al agua: por cada 2 átomos se formaron 2 iones Na⁺, 2 iones OH⁻ y una molécula de H₂. Los OH⁻ ponen rosada la fenolftaleína; el H₂ es el gas que se enciende.
+
+**Preguntas de análisis:**
+1. Ordena los tres metales del menos al más reactivo. ¿Qué observaciones usaste?
+2. Escribe las configuraciones electrónicas del Li, el Na y el K. ¿Por qué es más fácil quitarle el electrón externo al potasio?
+3. ¿Qué evidencia muestra que se formó un hidróxido? Escribe y balancea la ecuación del potasio con el agua y nombra el producto.
+4. ¿De dónde sale el gas que se enciende? ¿Por qué el agua no sirve para apagar sodio encendido?
+
+---
+
+## 22. Un metal que saca a otro: reacciones de desplazamiento
+
+**Tema:** Óxido-reducción · **Tiempo:** 15 min · **Dirección:** `laboratorio.html#desplazamiento`
+
+**Pregunta:** ¿Cómo saber qué metal es más activo mezclándolo con la sal de otro metal?
+
+**Objetivo:** Predecir y comprobar reacciones de desplazamiento entre metales, reconocer qué especie se oxida y cuál se reduce, y calcular la masa de metal depositado.
+
+**Materiales:** Gradilla con 6 tubos: tres con CuSO₄, dos con ZnSO₄ y uno con AgNO₃, todos cerca de 0,1 M. Trozos lijados de zinc, cobre, hierro y un metal X.
+
+**Seguridad:**
+- El AgNO₃ mancha la piel y es corrosivo: usa guantes.
+- El CuSO₄ y el ZnSO₄ son dañinos si se tragan y muy tóxicos para los organismos del agua.
+- Lija los metales antes de usarlos: el óxido de la superficie frena la reacción.
+- Recoge las soluciones de cobre, plata y zinc en el recipiente de metales pesados; nunca al desagüe.
+
+**Referentes:** DBA 10.3 (óxido-reducción) · Estándar: cambios químicos en la vida cotidiana y el ambiente; cálculos cuantitativos (estequiometría) · Priorizado: 10.°, mecanismos de reacción (redox)
+
+| Estado | Acción del estudiante | Evento en la escena | Error y aviso |
+|---|---|---|---|
+| `STATE_01_SEGURIDAD` | Ponte la bata y las gafas: tócalas en el mesón. En el laboratorio real usa también guantes. | EPP_Bata y EPP_Gafas se equipan y se habilitan los reactivos. | Tocar cualquier frasco sin protección: «Equipa primero tu bata y gafas de seguridad». |
+| `STATE_02_CONOCIDOS` | Pon zinc en el tubo 1, cobre en los tubos 2 y 3 y hierro en el tubo 4. Registra cada uno. | Se forman depósitos en los tubos 1, 2 y 4; el 3 no cambia. | Poner el metal en otro tubo: la comparación ya no sirve. |
+| `STATE_03_X` | Pon el metal X en el tubo 5 (CuSO₄) y en el tubo 6 (ZnSO₄). | Según el metal, reacciona en los dos tubos, solo en el 5 o en ninguno. | — |
+| `STATE_CALCULO` | Haz los cálculos en la pestaña Informe. | Cada respuesta se compara con los datos que tomó el estudiante. | Resultado fuera de la tolerancia: se muestra una pista y se vuelve a la lectura. |
+
+Los resultados de la tabla no salen solos: el estudiante los elige o los calcula en el paso `STATE_RESULTADOS`.
+
+**Tabla de datos:** Tubo · Mezcla · Lo que se observa · ¿Hay reacción?
+
+**Cálculos:** 1, con tolerancia de 2 %.
+
+**Partículas:**
+- *Zinc en CuSO₄, al inicio:* El zinc es un sólido. En la solución hay iones Cu²⁺, que dan el color azul, y SO₄²⁻.
+- *Zinc en CuSO₄, después:* Tres átomos de Zn le cedieron 2 electrones cada uno a un Cu²⁺. El cobre quedó como sólido y el zinc pasó a la solución. El SO₄²⁻ no cambió.
+- *Cobre en ZnSO₄:* El cobre es menos activo que el zinc: no le cede electrones al Zn²⁺. Las partículas chocan, pero no reaccionan.
+
+**Preguntas de análisis:**
+1. Escribe la ecuación balanceada de cada tubo en que hubo reacción. Señala qué se oxida y qué se reduce.
+2. ¿Por qué la solución del tubo 2 se puso azul si al inicio no tenía color?
+3. ¿Se puede guardar una solución de CuSO₄ en un recipiente de hierro? Usa tus datos.
+4. En algunas minas se recupera cobre de aguas ácidas con chatarra de hierro. ¿Cuál tubo de tu tabla lo explica?
+
+---
+
+## 23. Muestra misteriosa: ¿qué anión hay en la solución?
+
+**Tema:** Reacciones químicas · **Tiempo:** 20 min · **Dirección:** `laboratorio.html#aniones`
+
+**Pregunta:** ¿Cómo se identifica el anión de una sal disuelta si todas las soluciones son incoloras?
+
+**Objetivo:** Identificar dos aniones desconocidos con pruebas de gas y de precipitación, y justificar por qué una sola prueba no basta.
+
+**Materiales:** Gradilla con 6 tubos: tres con la muestra A y tres con la muestra B (sales de sodio o potasio cerca de 0,2 M), goteros con HCl 3 M, BaCl₂ 0,5 M y AgNO₃ 0,1 M.
+
+**Seguridad:**
+- El HCl 3 M es corrosivo: usa gafas y guantes.
+- El BaCl₂ es tóxico si se traga: lávate las manos al terminar.
+- El AgNO₃ mancha la piel y la ropa.
+- No tapes un tubo que burbujea.
+- Vacía los tubos con plata y con bario en sus recipientes rotulados, sin mezclarlos.
+
+**Referentes:** DBA 10.3 (precipitación) · Estándar: cambios químicos en la vida cotidiana y el ambiente; cálculos cuantitativos (estequiometría) · Priorizado: 10.°, mecanismos de reacción
+
+| Estado | Acción del estudiante | Evento en la escena | Error y aviso |
+|---|---|---|---|
+| `STATE_01_SEGURIDAD` | Ponte la bata y las gafas: tócalas en el mesón. En el laboratorio real usa también guantes. | EPP_Bata y EPP_Gafas se equipan y se habilitan los reactivos. | Tocar cualquier frasco sin protección: «Equipa primero tu bata y gafas de seguridad». |
+| `STATE_02_ACIDO` | Agrega 6 gotas de HCl al tubo 1 (muestra A) y al tubo 4 (muestra B). | Salen burbujas solo si hay carbonato. | Poner dos reactivos en el mismo tubo: no se sabe cuál produjo el cambio. |
+| `STATE_03_BARIO` | Agrega 4 gotas de BaCl₂ al tubo 2 (A) y al tubo 5 (B). | Sólido blanco con sulfato o con carbonato. | — |
+| `STATE_04_PLATA` | Agrega 10 gotas de AgNO₃ al tubo 3 (A) y al tubo 6 (B). | Sólido blanco con cloruro; amarillo con yoduro o carbonato. | — |
+| `STATE_CALCULO` | Haz los cálculos en la pestaña Informe. | Cada respuesta se compara con los datos que tomó el estudiante. | Resultado fuera de la tolerancia: se muestra una pista y se vuelve a la lectura. |
+
+Los resultados de la tabla no salen solos: el estudiante los elige o los calcula en el paso `STATE_RESULTADOS`.
+
+**Tabla de datos:** Muestra · Reactivo · Lo que se observa
+
+**Cálculos:** 1, con tolerancia de 3 %.
+
+**Partículas:**
+- *Sulfato antes del BaCl₂:* En la solución de Na₂SO₄ los iones están separados.
+- *Sulfato con BaCl₂:* Cada Ba²⁺ se une a un SO₄²⁻ y forma BaSO₄, un sólido blanco. El Na⁺ y el Cl⁻ son iones espectadores.
+- *Carbonato antes del ácido:* Solución de Na₂CO₃.
+- *Carbonato con HCl:* Cada CO₃²⁻ recibe 2 iones H⁺ y se convierte en agua y CO₂, el gas de las burbujas.
+
+**Preguntas de análisis:**
+1. ¿Qué prueba fue decisiva para cada muestra? ¿Qué aniones descartaste con cada tubo?
+2. Escribe la ecuación iónica neta de una reacción que hayas visto.
+3. Si una muestra no reacciona con ningún reactivo, ¿puedes asegurar que tiene nitrato? ¿Qué otra evidencia pedirías?
+4. ¿Por qué no sirve usar el HCl antes del AgNO₃ en el mismo tubo para buscar cloruros?
+5. Las burbujas, por sí solas, ¿bastan para decir que el gas es CO₂? ¿Qué prueba añadirías?
+
+---
+
+## 24. Hidróxidos que reaccionan con ácidos y con bases
+
+**Tema:** Funciones químicas · **Tiempo:** 15 min · **Dirección:** `laboratorio.html#anfoteros`
+
+**Pregunta:** ¿Todos los hidróxidos se comportan solo como bases?
+
+**Objetivo:** Distinguir un hidróxido básico de uno anfótero por su reacción con un ácido y con una base fuerte.
+
+**Materiales:** Gradilla con 6 tubos, cada uno con 2 mL de solución: dos con AlCl₃, dos con MgCl₂ y dos con la sal del metal X, todas cerca de 0,1 M; goteros con NaOH 1 M (para formar los hidróxidos), NaOH 6 M (para el exceso) y HCl 6 M.
+
+**Seguridad:**
+- El NaOH 6 M y el HCl 6 M causan quemaduras graves: usa bata, gafas y guantes.
+- Agrega las gotas despacio: la neutralización libera calor.
+- Si te salpicas, lava con agua abundante durante 15 minutos y avisa al docente.
+- Neutraliza los tubos antes de desocuparlos y recoge los de zinc en el recipiente de metales pesados; nunca al desagüe.
+
+**Referentes:** Profundización de 10.°. DBA sin DBA directo; apoya 10.3 y repasa 9.2 (modelos ácido-base) · Estándar: cambios químicos en la vida cotidiana y el ambiente, desde diferentes modelos; cálculos cuantitativos (estequiometría) · Priorizado: 10.°, acidez y basicidad; mecanismos de reacción
+
+| Estado | Acción del estudiante | Evento en la escena | Error y aviso |
+|---|---|---|---|
+| `STATE_01_SEGURIDAD` | Ponte la bata y las gafas: tócalas en el mesón. En el laboratorio real usa también guantes. | EPP_Bata y EPP_Gafas se equipan y se habilitan los reactivos. | Tocar cualquier frasco sin protección: «Equipa primero tu bata y gafas de seguridad». |
+| `STATE_02_FORMAR` | Agrega NaOH 1 M, gota a gota, a los seis tubos: con unas seis gotas aparece el hidróxido. | En todos aparece un sólido blanco gelatinoso. | Agregar ácido primero: no se forma el hidróxido. |
+| `STATE_03_ACIDO` | Agrega HCl a los tubos 1, 3 y 5. | El sólido se disuelve en los tres. | Agregar ácido a los tubos pares: se reservan para la base. |
+| `STATE_04_BASE` | Agrega NaOH 6 M, en exceso, a los tubos 2, 4 y 6. Deja el 6 para el final. | El hidróxido de aluminio se disuelve; el de magnesio no. El X depende de la muestra. | — |
+| `STATE_CALCULO` | Haz los cálculos en la pestaña Informe. | Cada respuesta se compara con los datos que tomó el estudiante. | Resultado fuera de la tolerancia: se muestra una pista y se vuelve a la lectura. |
+
+Los resultados de la tabla no salen solos: el estudiante los elige o los calcula en el paso `STATE_RESULTADOS`.
+
+**Tabla de datos:** Hidróxido · Se agregó · Lo que se observa
+
+**Cálculos:** 1, con tolerancia de 2 %.
+
+**Partículas:**
+- *Hidróxido de aluminio:* El sólido está formado por iones Al³⁺ y OH⁻ unidos. Los Na⁺ y Cl⁻ siguen en la solución.
+- *Con HCl:* Cada OH⁻ del sólido se une a un H⁺ del ácido y forma agua. El Al³⁺ queda libre: el sólido se disolvió.
+- *Hidróxido de aluminio, otra porción:* El mismo sólido, antes de agregar más base.
+- *Con NaOH en exceso:* Cada Al³⁺ se rodea de un cuarto OH⁻ y forma el ion Al(OH)₄⁻, que es soluble: el sólido se disolvió.
+
+**Preguntas de análisis:**
+1. Clasifica los tres hidróxidos como básicos o anfóteros. ¿Qué tubo es la evidencia de cada uno?
+2. ¿Por qué el tubo 1 no basta para saber si un hidróxido es anfótero?
+3. Las ollas de aluminio se dañan si se lavan con limpiahornos, que tiene NaOH. Explícalo con tus resultados, recordando que el metal está cubierto de Al₂O₃.
+4. Nombra Al(OH)₃ y Mg(OH)₂ en los tres sistemas. ¿Por qué en los dos sobra el número romano del sistema Stock?

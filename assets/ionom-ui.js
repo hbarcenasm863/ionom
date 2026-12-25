@@ -70,12 +70,11 @@
     {href:'seguridad.html',ico:ICO.simulador,txt:'Seguridad y Medición'},
     {href:'nomenClash.html',ico:ICO.nomenclash,txt:'NomenClash'},
     {href:'batalla.html',ico:ICO.nomenclash,txt:'Batalla periódica'},
-    {href:'simulador.html',ico:ICO.simulador,txt:'Simulador'},
     {href:'laboratorio.html',ico:ICO.simulador,txt:'Laboratorio virtual'},
     {href:'docente.html',ico:ICO.docente,txt:'Generador Docente'}
   ];
   /* Recursos: van juntos y de primeros en el menú «Más» (celular) y en el menú lateral (computador) */
-  var REC=['laboratorio.html','guia.html','simulador.html','docente.html'];
+  var REC=['laboratorio.html','guia.html','docente.html'];
   function recursos(){
     var nav=document.querySelector('.nav-drawer .drawer-links,.drawer-links');if(!nav||nav.querySelector('.dl-sec'))return;
     var otro=nav.querySelector('a:not(.active)'),col=otro?getComputedStyle(otro).color:'inherit';

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ionom-v148';
+const CACHE_NAME = 'ionom-v149';
 const SCOPE = '/ionom/';
 const ASSETS_TO_CACHE = [
   '/ionom/index.html',
@@ -12,7 +12,6 @@ const ASSETS_TO_CACHE = [
   '/ionom/generador.html',
   '/ionom/nomenClash.html',
   '/ionom/batalla.html',
-  '/ionom/simulador.html',
   '/ionom/reacciones.html',
   '/ionom/balanceo.html',
   '/ionom/moles.html',
@@ -40,6 +39,8 @@ const ASSETS_TO_CACHE = [
   '/ionom/assets/lab3d-mas.js',
   '/ionom/assets/lab3d-practicas.js',
   '/ionom/assets/lab3d-practicas2.js',
+  '/ionom/assets/lab3d-practicas3.js',
+  '/ionom/assets/lab3d-sonido.js',
   '/ionom/assets/lab3d-particulas.js',
   '/ionom/assets/lab3d.glb',
   '/ionom/assets/lab/equilibrio.webp',
@@ -47,6 +48,10 @@ const ASSETS_TO_CACHE = [
   '/ionom/assets/lab/electrolisis.webp',
   '/ionom/assets/lab/indicadores.webp',
   '/ionom/assets/lab/charles.webp',
+  '/ionom/assets/lab/alcalinos.webp',
+  '/ionom/assets/lab/desplazamiento.webp',
+  '/ionom/assets/lab/aniones.webp',
+  '/ionom/assets/lab/anfoteros.webp',
   '/ionom/assets/lab/boyle.webp',
   '/ionom/assets/lab/calentamiento.webp',
   '/ionom/assets/lab/cascara.webp',
@@ -203,7 +208,7 @@ self.addEventListener('fetch', (event) => {
   // docente-app.js/docente-datos.js: network-first, igual que el HTML.
   // Son los dos archivos que cambian cada vez que se corrige un bug o se
   // agrega contenido a docente.html, y a diferencia de banco.js (que
-  // también leen juego.html/generador.html/simulador.html y sí conviene
+  // también leen juego.html/generador.html y sí conviene
   // mantener cache-first para que los estudiantes jueguen sin conexión)
   // estos dos solo los usa la herramienta de la docente -- preferir
   // "siempre la versión más nueva cuando hay internet" es más importante

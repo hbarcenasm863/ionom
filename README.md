@@ -16,7 +16,6 @@ Herramienta web interactiva para el aprendizaje de nomenclatura química inorgá
 | `nomenClash.html` | NomenClash | Juego de cartas por turnos, competencia entre estudiantes (con oponentes IA) |
 | `batalla.html` | Batalla periódica | Battleship sobre la tabla periódica contra la IA: los barcos van en un bloque (fila) o en una familia (columna) y para disparar se resuelve un reto de configuración, oxidación o familia, ubicación o estados de oxidación. La plantilla imprimible está en el Generador docente |
 | `generador.html` | Generador | Generador de talleres para imprimir o proyectar en clase |
-| `simulador.html` | Simulador | Simulador de reacciones y de pH |
 | `tabla.html` | Tabla periódica | Tabla periódica interactiva con calculadora integrada |
 | `moles.html` | Mol y masa molar | Práctica de cálculos de mol y masa molar |
 | `reacciones.html` | Tipos de reacción | Clasificación de reacciones químicas |
@@ -34,7 +33,7 @@ Herramienta web interactiva para el aprendizaje de nomenclatura química inorgá
 | `electroquimica.html` | Electroquímica | Oxidación y reducción, pilas, potenciales, electrólisis, Faraday y corrosión |
 | `materia.html` | Materia y mezclas (repaso) | Sustancias puras, mezclas, cambios físicos y químicos, separación y densidad |
 | `seguridad.html` | Seguridad y medición | Pictogramas SGA, accidentes, residuos, exactitud, menisco y cifras significativas |
-| `laboratorio.html` | Laboratorio virtual | 20 prácticas en 3D (modelos hechos en Blender): protocolo paso a paso o diseño propio, muestra distinta por estudiante, ensayos repetidos, incertidumbre, vista de partículas e informe para imprimir o abrir en Word. El docente comprueba los datos con el número de muestra en `docente.html#laboratorio` |
+| `laboratorio.html` | Laboratorio virtual | 24 prácticas en 3D, con sonido (modelos hechos en Blender): protocolo paso a paso o diseño propio, muestra distinta por estudiante, ensayos repetidos, incertidumbre, vista de partículas e informe para imprimir o abrir en Word. El docente comprueba los datos con el número de muestra en `docente.html#laboratorio` |
 | `banco.js` | Banco | 681 compuestos y ejercicios (nomenclatura, reacciones, balanceo, mol/masa) + `BANCO_ATOMO` (49 preguntas de teoría atómica y configuración) + `BANCO_ENLACE` (47 preguntas de enlace químico) + `BANCO_PH`, `BANCO_INDUSTRIA`, `BANCO_MODELOS`, `BANCO_GASES` y `BANCO_SOLUCIONES` (135 preguntas de ampliación para 10.°) |
 | `ionom-analytics.gs` | Registro | Google Apps Script para registrar resultados del Modo Estudiante en Google Sheets |
 

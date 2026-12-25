@@ -109,6 +109,17 @@ Antes de cerrar cualquier tarea que edite `banco.js`, verificar con `git log -1 
 
 A diferencia de los `.html`/`.js` del sitio (que GitHub Pages sirve directo desde el repo), `ionom-analytics.gs` es el código fuente del backend de Google Apps Script, pero el repo NO está conectado a ese proyecto (no hay `.clasp.json` ni despliegue automático). Editar y subir este archivo a `main` **no cambia nada en producción** hasta que alguien copie el contenido actualizado al editor de Apps Script (script.google.com) y vuelva a implementar la Web App (Implementar → Administrar implementaciones → Editar → Nueva versión). Avisar siempre al usuario de este paso manual cuando se modifique `ionom-analytics.gs`.
 
+## Regla: en el laboratorio virtual los resultados los decide el estudiante
+
+Establecida por el docente (25-12-2026, en los tres sitios). En las tablas de datos del laboratorio
+virtual, la página **nunca** escribe sola una conclusión (si una muestra es saturada o insaturada, si
+un hidróxido es anfótero, si una bacteria es sensible…). Una práctica con `res:1` —o con campos
+`res:1` o `_r` en su tabla— gana el paso `STATE_RESULTADOS`: mientras mide, esa casilla dice «lo
+decides al final», y al terminar el estudiante elige o calcula cada resultado y pulsa «Revisar mis
+resultados» (cada error cuesta 2 puntos y puede corregirlo o dejarlo así). Toda práctica nueva con
+conclusiones se escribe de esa forma. Además, el botón «🏷 Quitar nombres» de la escena deja ver el
+montaje sin los rótulos, y en celular horizontal el laboratorio ocupa toda la pantalla.
+
 - **Simulaciones, pantalla completa y fotos.** Las simulaciones
   nuevas se escriben en `assets/simx.js` (`<div data-simx="nombre" data-titulo="…">`,
   mismo esquema que `assets/sim10.js`, sin depender de `sed10.css`). **Toda simulación

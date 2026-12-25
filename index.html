@@ -644,7 +644,6 @@ html{font-size:var(--base-fs)}
     <a href="tabla.html"><span class="dl-icon">📊</span><span class="dl-name">Tabla Periódica</span></a>
     <a href="nomenClash.html"><span class="dl-icon">⚔️</span><span class="dl-name">NomenClash</span></a>
     <a href="batalla.html"><span class="dl-icon">⚓</span><span class="dl-name">Batalla periódica</span></a>
-    <a href="simulador.html"><span class="dl-icon">🔬</span><span class="dl-name">Simulador</span></a>
     <a href="seguridad.html"><span class="dl-icon">🦺</span><span class="dl-name">Seguridad y Medición</span></a>
     <a href="laboratorio.html"><span class="dl-icon">🥽</span><span class="dl-name">Laboratorio virtual</span></a>
     <a href="docente.html"><span class="dl-icon">🗂️</span><span class="dl-name">Generador Docente</span></a>
@@ -926,23 +925,6 @@ html{font-size:var(--base-fs)}
     </div>
   </a>
 
-  <a class="mod-card verde" href="simulador.html">
-    <div class="mod-top">
-      <span class="mod-icon">🔬</span>
-      <div class="mod-paso">Opcional · n = 3</div>
-      <div class="mod-title">Simulador</div>
-      <div class="mod-subtitle">Aprenderás: a predecir productos de reacciones inorgánicas</div>
-      <div class="mod-desc">Simula reacciones para los 8 grupos. Laboratorio virtual de pH con fenolftaleína y repollo morado.</div>
-    </div>
-    <div class="mod-bottom">
-      <div class="mod-chips"><span class="mc">⚗️ Reacciones</span><span class="mc">🧪 pH virtual</span></div>
-      <div class="mod-meta">
-        <span class="mod-badge medio">Medio</span>
-        <span class="mod-arrow">→</span>
-      </div>
-    </div>
-  </a>
-
 </div>
 
 <div class="mods-nivel" style="--c:#7c3aed"><span class="mn-n">n = 4</span><span class="mn-t">🧮 Cálculos y redox</span></div>
@@ -1059,10 +1041,10 @@ html{font-size:var(--base-fs)}
       <span class="mod-icon">🥽</span>
       <div class="mod-title">Laboratorio virtual</div>
       <div class="mod-subtitle">Aprenderás: a hacer una práctica, tomar datos y escribir el informe de laboratorio</div>
-      <div class="mod-desc">Veinte prácticas en 3D: titulación, ensayo a la llama, reactivo limitante, pila, precipitación y más. Al final descargas tu informe con tus datos.</div>
+      <div class="mod-desc">Veinticuatro prácticas en 3D, con sonido: sodio en agua, titulación, ensayo a la llama, reactivo limitante, pila, precipitación y más. Al final descargas tu informe con tus datos.</div>
     </div>
     <div class="mod-bottom">
-      <div class="mod-chips"><span class="mc">🧪 20 prácticas</span><span class="mc">📋 Tabla de datos</span><span class="mc">📝 Informe</span></div>
+      <div class="mod-chips"><span class="mc">🧪 24 prácticas</span><span class="mc">📋 Tabla de datos</span><span class="mc">📝 Informe</span></div>
       <div class="mod-meta">
         <span class="mod-badge basico">Nuevo</span>
         <span class="mod-arrow">→</span>
@@ -1432,7 +1414,7 @@ window.addEventListener('appinstalled', () => {
     {n:3,k:'rx',t:'Reacciones',e:'⚗️',c:'#b45309',f:'#fcf2db',r:155,q:'¿Qué cambia y qué se conserva cuando las sustancias reaccionan?'},
     {n:4,k:'calc',t:'Cálculos y redox',e:'🧮',c:'#7c3aed',f:'#efe9fd',r:198,q:'¿Cómo predecir cuánto producto se obtendrá de una reacción?'}
   ];
-  // r: orden en la ruta recomendada (null = desvío opcional: Guía y Simulador)
+  // r: orden en la ruta recomendada (null = desvío opcional: Guía, Seguridad y Laboratorio)
   var ST=[
     {id:'materia.html',r:0,n:1,e:'🧱',t:'La Materia y sus Mezclas',d:'Repaso: sustancias puras, mezclas, separación, cambios físicos y químicos y densidad.',nuevo:true},
     {id:'atomo.html',r:1,n:1,e:'🪐',t:'Teoría Atómica',d:'Modelos atómicos, experimentos de Thomson, Rutherford y Bohr, y constructor de átomos.',nuevo:true},
@@ -1447,9 +1429,8 @@ window.addEventListener('appinstalled', () => {
     {id:'reacciones.html',r:9,n:3,e:'⚗️',t:'Tipos de Reacción',d:'Síntesis, descomposición, sustitución, combustión y neutralización.'},
     {id:'balanceo.html',r:10,n:3,e:'⚖️',t:'Balanceo',d:'Ajusta coeficientes por tanteo, paso a paso.'},
     {id:'ph.html',r:11,n:3,e:'🧪',t:'Ácidos, Bases y pH',d:'Escala de pH, neutralización y el pH del cuerpo, los alimentos y el territorio.',nuevo:true},
-    {id:'simulador.html',r:null,n:3,e:'🔬',t:'Simulador',d:'Predice productos de reacción y usa el laboratorio de pH.'},
     {id:'seguridad.html',r:null,n:4,e:'🦺',t:'Seguridad y Medición',d:'Pictogramas, primeros auxilios, residuos, instrumentos y cifras significativas.',nuevo:true},
-    {id:'laboratorio.html',r:null,n:4,e:'🥽',t:'Laboratorio virtual',d:'Veinte prácticas en 3D: mides, registras tus datos y sacas el informe de laboratorio.',nuevo:true},
+    {id:'laboratorio.html',r:null,n:4,e:'🥽',t:'Laboratorio virtual',d:'Veinticuatro prácticas en 3D, con sonido: mides, registras tus datos y sacas el informe de laboratorio.',nuevo:true},
     {id:'moles.html',r:12,n:4,e:'⚛️',t:'Mol y Masa Molar',d:'n = m/M con factores de conversión.'},
     {id:'gases.html',r:13,n:4,e:'🎈',t:'Leyes de los Gases',d:'Boyle, Charles, Gay-Lussac, Avogadro, gas ideal y Dalton con un laboratorio de partículas.',nuevo:true},
     {id:'soluciones.html',r:14,n:4,e:'🧂',t:'Soluciones y Concentración',d:'Disolución animada, solubilidad, %, ppm, M, m, X, N y dilución.',nuevo:true},
