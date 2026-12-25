@@ -1,0 +1,51 @@
+{
+ "lista": "tema",
+ "globales": [],
+ "otros": [
+  "TEMAS",
+  "ABIERTAS",
+  "AJUSTES"
+ ],
+ "saber": [
+  "ox-bas",
+  "balanceo",
+  "anhid",
+  "hidru",
+  "ac-hid",
+  "base",
+  "ac-ox",
+  "sal-bin",
+  "sal-ox",
+  "sal-ac",
+  "reaccion",
+  "mol-masa",
+  "elemento",
+  "reactividad",
+  "estequiometria",
+  "atomo",
+  "config-e",
+  "enlace",
+  "gases",
+  "soluciones",
+  "acidobase",
+  "industria",
+  "modelos",
+  "cinetica",
+  "equilibrio",
+  "termoquimica",
+  "electroquimica",
+  "materia",
+  "laboratorio"
+ ],
+ "derivados": [
+  "cinetica",
+  "equilibrio",
+  "termoquimica",
+  "electroquimica",
+  "materia",
+  "laboratorio",
+  "modelos",
+  "acidobase",
+  "industria"
+ ]
+}
