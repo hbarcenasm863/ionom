@@ -1226,6 +1226,14 @@ function setDiff(val, btn){
   if(btn) btn.classList.add('act');
 }
 
+/* El laboratorio virtual (laboratorio.html) lee a este estudiante para llenar
+   su informe: así no tiene que escribir otra vez su nombre y el docente ve el
+   código en la hoja. Dura 12 horas y se borra al cambiar de estudiante. */
+function guardarEstudianteLab(){
+  try{ localStorage.setItem('ionom_estudiante', JSON.stringify({cod:STUDENT_CODE, nom:STUDENT_NAME, cur:STUDENT_COURSE, t:Date.now()})); }catch(e){}
+}
+function borrarEstudianteLab(){ try{ localStorage.removeItem('ionom_estudiante'); }catch(e){} }
+
 function setMode(mode){
   GAME_MODE = mode;
   document.getElementById('tab-libre').classList.toggle('act', mode==='libre');
@@ -1238,6 +1246,7 @@ function setMode(mode){
     lp.style.display = 'none';
     wi.style.display = 'none';
     CODE_VERIFIED=false; STUDENT_CODE=''; STUDENT_NAME='';
+    borrarEstudianteLab();
     const inp = document.getElementById('code-inp');
     if(inp) inp.value='';
     const errEl = document.getElementById('code-err');
@@ -1280,6 +1289,7 @@ async function validateCode(){
   // la búsqueda de estadísticas sin que el estudiante note por qué.
   STUDENT_COURSE = parseCourse(code);
   CODE_VERIFIED = true;
+  guardarEstudianteLab();
   document.getElementById('login-panel').style.display = 'none';
   const wi = document.getElementById('welcome-inline');
   document.getElementById('wi-name').textContent = STUDENT_NAME;
@@ -1354,7 +1364,7 @@ function loadStudentStats(){
 // Vuelve a mostrar el login de código, para que otro estudiante use el
 // mismo equipo sin recargar la página.
 function cambiarEstudiante(){
-  CODE_VERIFIED = false; STUDENT_CODE=''; STUDENT_NAME=''; STUDENT_COURSE='';
+  CODE_VERIFIED = false; STUDENT_CODE=''; STUDENT_NAME=''; STUDENT_COURSE=''; borrarEstudianteLab();
   document.getElementById('welcome-inline').style.display = 'none';
   document.getElementById('wi-stats').innerHTML = '';
   document.getElementById('login-panel').style.display = 'block';

@@ -4,6 +4,21 @@ Resumen de todo lo trabajado entre el **14 y el 21 de septiembre de 2026**, agru
 
 ---
 
+## 25 de diciembre (78) — El laboratorio reconoce al estudiante del Modo Estudiante
+
+**Contexto.** El docente pidió revisar que el Modo Estudiante funcione con los laboratorios. **No funcionaba**: el juego y el laboratorio no se conocían entre sí. Un estudiante que entraba con su código en `juego.html` tenía que volver a escribir su nombre en el informe del laboratorio, y en el informe no quedaba ningún dato que permitiera saber de quién era.
+
+**Cambios.**
+- `juego.html` guarda al estudiante que entró con su código en `ionom_estudiante` (código, nombre, curso y hora), y lo borra al cambiar de estudiante o volver a Modo libre. Vale 12 horas, una jornada.
+- `assets/lab3d.js` (el mismo archivo en los tres sitios) lo lee: el informe ya no pide el nombre, muestra el aviso «🏫 Modo Estudiante · nombre · curso · código» y la hoja impresa y el Word llevan el **código** en el encabezado. El botón «No soy yo» borra esa identidad, por si el celular es prestado, y devuelve las casillas de nombre y curso.
+
+**Pruebas.** Con el código **110106** y el backend simulado, en los tres sitios: entrar en el juego → abrir el laboratorio → el informe ya trae nombre, curso y código, la hoja los imprime y «No soy yo» los quita. Además, las prácticas siguen llegando al final con 100 puntos.
+
+**Lo que sigue faltando (decisión del docente).** El informe del laboratorio **no se registra solo** en la hoja de cálculo: se entrega impreso, en Word o compartido desde el celular. Para que quede registrado habría que agregar un endpoint al `ionom-analytics.gs` (y a los de los otros dos sitios) y volver a implementar la Web App a mano. Además, el **Modo Estudiante está oculto** este año en los tres sitios (en IonNom el selector de modo tiene `display:none`, en ChromaNom y BioNom `MODO_ESTUDIANTE_ACTIVO=false`) y BioNom todavía no tiene la URL de su Apps Script, así que hoy el estudiante solo ve el Modo libre.
+
+**Pasos manuales.** Ninguno.
+
+
 ## 25 de diciembre (77) — Cuatro prácticas de laboratorio nuevas, el simulador se retira y los resultados los decide el estudiante
 
 **Contexto.** El docente pidió tres cosas: un laboratorio inorgánico más parecido al de ChromaNom, que el sodio con agua sí hiciera su explosión con sonido y una auditoría química muy completa; quitar el simulador viejo ahora que existe el laboratorio virtual; y, en los dos sitios, que el celular pueda usarse en horizontal, que los nombres de los objetos se puedan quitar y que la tabla de datos no entregue sola las conclusiones.
