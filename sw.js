@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ionom-v151';
+const CACHE_NAME = 'ionom-v152';
 const SCOPE = '/ionom/';
 const ASSETS_TO_CACHE = [
   '/ionom/index.html',
@@ -116,6 +116,7 @@ const ASSETS_TO_CACHE = [
   '/ionom/assets/videos-datos.js',
   '/ionom/assets/video/disolucion-sal.webp',
   '/ionom/assets/video/disolucion-azucar.webp',
+  '/ionom/assets/video/reactivo-limitante.webp',
   '/ionom/assets/fotos.js',
   '/ionom/assets/fotos-datos.js',
   '/ionom/banco.js',

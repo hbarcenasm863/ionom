@@ -39,5 +39,33 @@ window.VIDEOS_DATOS={
   ['Una molécula','Una sola molécula con sus ocho grupos −OH resaltados. En uno se ve δ− junto al oxígeno y δ+ junto al hidrógeno. No es el ion OH⁻.','Cada molécula es neutra, pero tiene ocho grupos OH polares, unidos a ella, que atraen al agua.'],
   ['El agua separa las moléculas','Moléculas de agua se unen con líneas punteadas a los −OH de una molécula del borde, que sale entera del cristal.','El agua se une a esos grupos con puentes de hidrógeno y separa una molécula de otra. Ninguna molécula se rompe.'],
   ['Moléculas hidratadas','Las moléculas de sacarosa quedan enteras y repartidas, cada una rodeada de agua. Ya no hay cristal.','Cada molécula queda entera, rodeada de agua. Por eso el azúcar se disuelve sin formar iones.'],
-  ['Los vasos','Dos vasos iguales: en uno hay iones de sal y en el otro, moléculas de azúcar. Llega un tercer vaso, de alcohol, con un signo de pregunta.','Dos vasos iguales a la vista, pero distintos por dentro. El alcohol también se disuelve como moléculas enteras. ¿Su solución conducirá la electricidad?']]}
+  ['Los vasos','Dos vasos iguales: en uno hay iones de sal y en el otro, moléculas de azúcar. Llega un tercer vaso, de alcohol, con un signo de pregunta.','Dos vasos iguales a la vista, pero distintos por dentro. El alcohol también se disuelve como moléculas enteras. ¿Su solución conducirá la electricidad?']]},
+'reactivo-limitante':{tit:"¿Cuál reactivo se acaba primero?",src:'assets/video/reactivo-limitante.mp4',sub:'assets/video/reactivo-limitante.vtt',img:'assets/video/reactivo-limitante.webp',seg:84.3,
+ saltos:[["La receta", 7.3], ["La reacción", 27.8], ["Cómo se calcula", 49.5], ["Cuánto producto", 61.0]],
+ antes:{q:"¿cuál se acaba primero: 6 H₂ o 5 O₂?",o:["El oxígeno, porque hay menos.", "El hidrógeno, aunque hay más.", "Los dos al tiempo.", "No lo sé todavía."]},
+ chk:[
+  {q:"N₂ + 3 H₂ → 2 NH₃. Hay 4 mol de N₂ y 6 mol de H₂. ¿Cuál es el limitante?",o:[
+   ["El H₂, porque 6 ÷ 3 es menor que 4 ÷ 1.", "Correcto: el menor resultado señala el limitante."],
+   ["El N₂, porque 4 mol es menor que 6 mol.", "No: no basta mirar cuál es menor: 4 mol de N₂ necesitarían 12 mol de H₂, y solo hay 6."],
+   ["El H₂, porque tiene el coeficiente mayor.", "No: el coeficiente solo no decide: con 15 mol de H₂ se acabaría primero el N₂."],
+   ["Ninguno: alcanzan los dos.", "No: sobran 2 mol de N₂."]]},
+  {q:"Con 4 mol de N₂ y 6 mol de H₂, ¿cuántos moles de NH₃ se forman como máximo?",o:[
+   ["4 mol.", "Correcto: 6 mol de H₂ × (2 mol de NH₃ ÷ 3 mol de H₂) = 4 mol."],
+   ["8 mol.", "No: ese resultado sale de calcular con el N₂, que sobra."],
+   ["10 mol.", "No: los moles de los reactivos no se suman para hallar el producto."],
+   ["6 mol.", "No: con 3 mol de H₂ se forman 2 mol de NH₃, no 3."]]},
+  {q:"Un grupo mantiene fijo el H₂ en 6 mol y aumenta el O₂: con 1, 2, 3, 4 y 5 mol de O₂ obtiene 2, 4, 6, 6 y 6 mol de agua. ¿Por qué el agua deja de aumentar?",o:[
+   ["Porque con 3 mol de O₂ o más se gasta todo el H₂.", "Correcto: agregar más O₂ ya no forma más agua: queda en exceso."],
+   ["Porque el O₂ deja de reaccionar cuando hay mucho.", "No: reacciona lo que alcanza; lo que falta es H₂."],
+   ["Porque el agua se devuelve a H₂ y O₂.", "No: los datos se explican sin eso: 6 mol de H₂ solo alcanzan para 6 mol de agua."],
+   ["Porque se perdieron átomos en la reacción.", "No: los átomos se conservan; los de O₂ que no reaccionan siguen ahí."]]}],
+ trans:[
+  ["La pregunta", "Una caja con 6 moléculas de H₂ (blancas) y 5 de O₂ (rojas) que se mueven. En pantalla: 6 H₂ y 5 O₂ · ¿Cuál se acaba primero?", "Tenemos seis moléculas de hidrógeno y cinco de oxígeno. Si reaccionan, ¿cuál se acaba primero?"],
+  ["La receta", "5 arepas y 6 tajadas de queso se agrupan de a 1 arepa con 2 tajadas; quedan 2 arepas solas. En pantalla: Receta: 1 arepa + 2 tajadas · Salen 3 · Sobran 2 arepas.", "Piensa en una receta: cada arepa lleva dos tajadas de queso. Con cinco arepas y seis tajadas salen solo tres. El queso se acabó y sobran dos arepas."],
+  ["La ecuación", "La ecuación con sus moléculas debajo; los átomos se reacomodan. En pantalla: 2 H₂ + O₂ → 2 H₂O · Los átomos se reorganizan.", "En química, la receta es la ecuación balanceada. Dos moléculas de hidrógeno reaccionan con una de oxígeno y forman dos de agua."],
+  ["La reacción", "Vuelve la caja: 3 grupos de 2 H₂ + 1 O₂ se vuelven agua, uno por uno; quedan 2 O₂. En pantalla: 1, 2, 3 · H₂ se acabó: limitante · Sobran 2 O₂: en exceso.", "Ahora reaccionan. Un grupo. Dos. Tres. El hidrógeno se acabó: es el reactivo limitante. Sobran dos moléculas de oxígeno: es el reactivo en exceso."],
+  ["¿Por qué no basta contar?", "Dos filas: 6 H₂ y 5 O₂; cada par de H₂ se une con un O₂ y sobran 2 O₂. En pantalla: Había más H₂ que O₂ · 6 H₂ necesitan solo 3 O₂ · No basta mirar cuál es menor.", "Había más hidrógeno que oxígeno, y aun así se acabó primero. Hay que comparar con lo que pide la ecuación."],
+  ["Cómo se calcula", "Los pasos con 6 mol de H₂ y 5 mol de O₂. En pantalla: 1 ¿Hay gramos? Pásalos a moles · 2 Divide entre el coeficiente (número de adelante) · H₂: 6 ÷ 2 = 3 · O₂: 5 ÷ 1 = 5 · El menor resultado: limitante.", "Con moles es igual. Divide los moles de cada reactivo entre su coeficiente: hidrógeno, tres; oxígeno, cinco. El menor resultado señala el limitante."],
+  ["Cuánto producto", "Del H₂ al agua con un factor de conversión. En pantalla: 6 mol H₂ × (2 mol H₂O ÷ 2 mol H₂) = 6 mol H₂O.", "El limitante decide cuánto producto se forma. Aquí la relación es dos a dos: seis moles de hidrógeno producen, como máximo, seis moles de agua."],
+  ["Ahora tú", "Ecuación del amoníaco y las cantidades. En pantalla: N₂ + 3 H₂ → 2 NH₃ · Hay 4 mol de N₂ y 6 mol de H₂ · ¿Limitante?", "Ahora tú: para formar amoníaco hay cuatro moles de nitrógeno y seis de hidrógeno. ¿Cuál es el limitante?"]]}
 };

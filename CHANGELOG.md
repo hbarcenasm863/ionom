@@ -4,6 +4,22 @@ Resumen de todo lo trabajado entre el **14 y el 21 de septiembre de 2026**, agru
 
 ---
 
+## 28 de diciembre (81) — Video del reactivo limitante
+
+**Contexto.** El docente aprobó hacer doce videos nuevos, en tandas de tres (uno por sitio). Este es el primero de IonNom.
+
+**Cambios.**
+- `estequiometria.html`, «Reactivo limitante»: video «¿Cuál reactivo se acaba primero?» (84 s, voz sintética y subtítulos). Va de una receta de arepas con queso a la reacción de 6 H₂ con 5 O₂ y al cálculo. Trae pregunta previa, saltos por parte, tres chequeos y transcripción.
+- **Error corregido en la misma sección (ya estaba publicado el mismo día):** el paso 2 decía cuál es el limitante al revés. Ahora: si A necesita más moles de B de los que hay, el limitante es B.
+- `videos-datos.js`, `assets/video/` y `sw.js` (`ionom-v152`).
+
+**Auditoría.** Cinco agentes expertos. Del guion: biología, química, Icfes y currículo del MEN con didáctica; todas las claves coincidieron resolviendo a ciegas. Se fortalecieron distractores débiles y se emparejó el largo de las opciones. Del video terminado: sin errores científicos; se corrigió una molécula que quedaba encima de otra, se aclaró que cada dibujo del cálculo representa 1 mol y se dejaron del mismo tamaño las moléculas que sobran.
+
+DBA de 10.° del MEN: relaciones cuantitativas en las reacciones.
+
+**Pasos manuales.** Ninguno.
+
+
 ## 28 de diciembre (80) — Voz nueva en los videos de la disolución
 
 **Contexto.** El docente comparó cinco muestras y escogió la voz masculina de Supertonic 3 (`M1`), que le sonó mejor.
