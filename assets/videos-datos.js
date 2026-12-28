@@ -67,5 +67,33 @@ window.VIDEOS_DATOS={
   ["¿Por qué no basta contar?", "Dos filas: 6 H₂ y 5 O₂; cada par de H₂ se une con un O₂ y sobran 2 O₂. En pantalla: Había más H₂ que O₂ · 6 H₂ necesitan solo 3 O₂ · No basta mirar cuál es menor.", "Había más hidrógeno que oxígeno, y aun así se acabó primero. Hay que comparar con lo que pide la ecuación."],
   ["Cómo se calcula", "Los pasos con 6 mol de H₂ y 5 mol de O₂. En pantalla: 1 ¿Hay gramos? Pásalos a moles · 2 Divide entre el coeficiente (número de adelante) · H₂: 6 ÷ 2 = 3 · O₂: 5 ÷ 1 = 5 · El menor resultado: limitante.", "Con moles es igual. Divide los moles de cada reactivo entre su coeficiente: hidrógeno, tres; oxígeno, cinco. El menor resultado señala el limitante."],
   ["Cuánto producto", "Del H₂ al agua con un factor de conversión. En pantalla: 6 mol H₂ × (2 mol H₂O ÷ 2 mol H₂) = 6 mol H₂O.", "El limitante decide cuánto producto se forma. Aquí la relación es dos a dos: seis moles de hidrógeno producen, como máximo, seis moles de agua."],
-  ["Ahora tú", "Ecuación del amoníaco y las cantidades. En pantalla: N₂ + 3 H₂ → 2 NH₃ · Hay 4 mol de N₂ y 6 mol de H₂ · ¿Limitante?", "Ahora tú: para formar amoníaco hay cuatro moles de nitrógeno y seis de hidrógeno. ¿Cuál es el limitante?"]]}
+  ["Ahora tú", "Ecuación del amoníaco y las cantidades. En pantalla: N₂ + 3 H₂ → 2 NH₃ · Hay 4 mol de N₂ y 6 mol de H₂ · ¿Limitante?", "Ahora tú: para formar amoníaco hay cuatro moles de nitrógeno y seis de hidrógeno. ¿Cuál es el limitante?"]]},
+'del-metal-a-la-sal':{tit:"¿Cómo se llega de un metal a una sal?",src:'assets/video/del-metal-a-la-sal.mp4',sub:'assets/video/del-metal-a-la-sal.vtt',img:'assets/video/del-metal-a-la-sal.webp',seg:80.5,
+ saltos:[["Óxido básico", 10.4], ["Hidróxido", 19.5], ["Anhídrido", 27.3], ["Ácido", 39.0], ["Sal", 49.5], ["Mapa", 61.5]],
+ antes:{q:"¿qué par podría formar carbonato de calcio?",o:["Calcio y oxígeno.", "Un hidróxido y un ácido.", "Un óxido y agua.", "No lo sé todavía."]},
+ chk:[
+  {q:"Además de agua, ¿qué producto forman NaOH y HNO₃?",o:[
+   ["NaNO₃, nitrato de sodio.", "Correcto: quedan el catión del hidróxido (Na⁺) y el anión del ácido (NO₃⁻); el H⁺ y el OH⁻ forman agua."],
+   ["NaNO₂, nitrito de sodio.", "No: el nitrito viene del ácido nitroso, HNO₂."],
+   ["Na₃N, nitruro de sodio.", "No: el ácido nítrico aporta el ion nitrato completo, NO₃⁻, no nitrógeno solo."],
+   ["Na₂O, óxido de sodio.", "No: el óxido es el paso anterior al hidróxido, no el producto de la neutralización."]]},
+  {q:"Un óxido desconocido se disuelve en agua y la solución pone rojo el papel tornasol azul. ¿Qué se puede concluir?",o:[
+   ["Es un óxido ácido: con agua formó un ácido.", "Correcto: los ácidos enrojecen el tornasol. Suele ser el óxido de un no metal."],
+   ["Es un óxido básico: con agua formó un hidróxido.", "No: con un hidróxido, el tornasol azul no cambiaría."],
+   ["Es un óxido básico: con agua formó un ácido.", "No: los óxidos básicos forman hidróxidos."],
+   ["Es un óxido neutro: se disolvió sin reaccionar.", "No: si no hubiera reaccionado, el papel no habría cambiado de color."]]},
+  {q:"Al soplar con un pitillo, sin aspirar, en agua de cal, Ca(OH)₂, esta se pone turbia. ¿Por qué?",o:[
+   ["Porque el CO₂ del aliento forma CaCO₃ sólido.", "Correcto: CO₂ + Ca(OH)₂ → CaCO₃ + H₂O. Casi no se disuelve, y es la misma sal de la concha."],
+   ["Porque el aliento enfría el agua.", "No: el enfriamiento no explica un sólido blanco nuevo."],
+   ["Porque el CO₂ queda como burbujas muy pequeñas.", "No: las burbujas se van; la turbidez es un sólido."],
+   ["Porque el O₂ del aliento forma CaO sólido.", "No: el O₂ no reacciona con el agua de cal."]]}],
+ trans:[
+  ["La pregunta", "Una concha y un mapa de reactividad en blanco. En pantalla: ¿Cómo se forma el carbonato de calcio? · Ruta de laboratorio: el molusco la forma con iones del agua.", "Esta concha es casi toda carbonato de calcio, una sal. El molusco la fabrica con iones del agua. ¿Cómo la formaríamos desde los elementos?"],
+  ["Óxido básico", "Calcio y O₂ forman el cristal de óxido; fichas de color Ca²⁺ y O²⁻. En pantalla: Metal + oxígeno → óxido básico · 2 Ca + O₂ → 2 CaO · óxido de calcio.", "Primer camino: el metal. El calcio se une con el oxígeno y forma un óxido básico: óxido de calcio, o cal viva."],
+  ["Hidróxido", "Al CaO le llega agua; aparecen los OH⁻ rosados. En pantalla: Óxido básico + agua → hidróxido · CaO + H₂O → Ca(OH)₂ · hidróxido de calcio.", "Con agua, ese óxido forma un hidróxido: hidróxido de calcio. Lo reconoces por el grupo OH."],
+  ["Óxido ácido o anhídrido", "Carbono y O₂ forman CO₂ (gris: es covalente). En pantalla: No metal + oxígeno → óxido ácido o anhídrido · C + O₂ → CO₂ · anhídrido carbónico · Así son la mayoría de los óxidos de no metales.", "Segundo camino: el no metal. El carbono se une con el oxígeno y forma un óxido ácido, o anhídrido: el anhídrido carbónico, o dióxido de carbono."],
+  ["Ácido oxácido", "El CO₂ con agua; fichas H⁺ ámbar y CO₃²⁻ verde. En pantalla: Anhídrido + agua → ácido oxácido · CO₂ + H₂O → H₂CO₃ · ácido carbónico.", "Con agua forma un ácido oxácido: el ácido carbónico, el de las gaseosas. En verde, su oxoanión: un ion negativo con oxígeno."],
+  ["La sal", "Los dos caminos se encuentran: H⁺ y OH⁻ forman agua; Ca²⁺ y CO₃²⁻ quedan juntos. En pantalla: Hidróxido + ácido → sal + agua · Ca(OH)₂ + H₂CO₃ → CaCO₃ + 2 H₂O.", "Los dos caminos se encuentran. Los hidrógenos del ácido y los grupos OH forman agua. Quedan juntos el catión del hidróxido y el anión del ácido: la sal."],
+  ["El mapa completo", "Mapa completo con las dos rutas y los colores. En pantalla: Metal → óxido básico → hidróxido · No metal → anhídrido → ácido · juntos → sal · Algunos óxidos no reaccionan con el agua.", "Mira el mapa completo. Metal, óxido básico, hidróxido. No metal, anhídrido, ácido. Y juntos, una sal y agua."],
+  ["Ahora tú", "Fichas de NaOH y HNO₃. En pantalla: NaOH + HNO₃ → ¿? + H₂O.", "Ahora tú: ¿qué sal forman el hidróxido de sodio y el ácido nítrico?"]]}
 };

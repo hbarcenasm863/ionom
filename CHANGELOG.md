@@ -4,6 +4,21 @@ Resumen de todo lo trabajado entre el **14 y el 21 de septiembre de 2026**, agru
 
 ---
 
+## 28 de diciembre (82) — Video «del metal a la sal»
+
+**Contexto.** Segunda tanda de los doce videos que aprobó el docente (uno por sitio).
+
+**Cambios.**
+- `funciones.html`, «Mapa de reactividad»: video «¿Cómo se llega de un metal a una sal?» (80 s, voz sintética y subtítulos). Sigue los dos caminos, el del calcio y el del carbono, hasta el carbonato de calcio, con los cuatro colores del método MDEC. Trae pregunta previa, saltos, tres chequeos y transcripción.
+- `videos-datos.js`, `assets/video/` y `sw.js` (`ionom-v153`).
+
+**Auditoría.** Cinco agentes expertos. Del guion: biología, química, Icfes y currículo del MEN con didáctica; todas las claves coincidieron resolviendo a ciegas. Del video animado (un agente): sin errores en fórmulas ni ecuaciones; se corrigió el tamaño de los iones (O²⁻ es mayor que Ca²⁺), el mapa muestra 2 H₂O y los subtítulos escriben «OH».
+
+DBA de 10.° del MEN: tipos de reacciones y formación de compuestos.
+
+**Pasos manuales.** Ninguno.
+
+
 ## 28 de diciembre (81) — Video del reactivo limitante
 
 **Contexto.** El docente aprobó hacer doce videos nuevos, en tandas de tres (uno por sitio). Este es el primero de IonNom.
