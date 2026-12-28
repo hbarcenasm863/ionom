@@ -54,7 +54,7 @@ window.VIDEOS_DATOS={
    ["8 mol.", "No: ese resultado sale de calcular con el N₂, que sobra."],
    ["10 mol.", "No: los moles de los reactivos no se suman para hallar el producto."],
    ["6 mol.", "No: con 3 mol de H₂ se forman 2 mol de NH₃, no 3."]]},
-  {q:"Un grupo mantiene fijo el H₂ en 6 mol y aumenta el O₂: con 1, 2, 3, 4 y 5 mol de O₂ obtiene 2, 4, 6, 6 y 6 mol de agua. ¿Por qué el agua deja de aumentar?",o:[
+  {q:"Un grupo mantiene fijo el H₂ en 6 mol y aumenta el O₂: con 1, 2, 3, 4 y 5 mol de O₂ obtiene 2, 4, 6, 6 y 6 mol de agua (datos de ejemplo). ¿Por qué el agua deja de aumentar?",o:[
    ["Porque con 3 mol de O₂ o más se gasta todo el H₂.", "Correcto: agregar más O₂ ya no forma más agua: queda en exceso."],
    ["Porque el O₂ deja de reaccionar cuando hay mucho.", "No: reacciona lo que alcanza; lo que falta es H₂."],
    ["Porque el agua se devuelve a H₂ y O₂.", "No: los datos se explican sin eso: 6 mol de H₂ solo alcanzan para 6 mol de agua."],
@@ -62,7 +62,7 @@ window.VIDEOS_DATOS={
  trans:[
   ["La pregunta", "Una caja con 6 moléculas de H₂ (blancas) y 5 de O₂ (rojas) que se mueven. En pantalla: 6 H₂ y 5 O₂ · ¿Cuál se acaba primero?", "Tenemos seis moléculas de hidrógeno y cinco de oxígeno. Si reaccionan, ¿cuál se acaba primero?"],
   ["La receta", "5 arepas y 6 tajadas de queso se agrupan de a 1 arepa con 2 tajadas; quedan 2 arepas solas. En pantalla: Receta: 1 arepa + 2 tajadas · Salen 3 · Sobran 2 arepas.", "Piensa en una receta: cada arepa lleva dos tajadas de queso. Con cinco arepas y seis tajadas salen solo tres. El queso se acabó y sobran dos arepas."],
-  ["La ecuación", "La ecuación con sus moléculas debajo; los átomos se reacomodan. En pantalla: 2 H₂ + O₂ → 2 H₂O · Los átomos se reorganizan.", "En química, la receta es la ecuación balanceada. Dos moléculas de hidrógeno reaccionan con una de oxígeno y forman dos de agua."],
+  ["La ecuación", "La ecuación con sus moléculas debajo; los átomos se reacomodan. En pantalla: 2 H₂ + O₂ → 2 H₂O · 4 H y 2 O a cada lado.", "En química, la receta es la ecuación balanceada. Dos moléculas de hidrógeno reaccionan con una de oxígeno y forman dos de agua."],
   ["La reacción", "Vuelve la caja: 3 grupos de 2 H₂ + 1 O₂ se vuelven agua, uno por uno; quedan 2 O₂. En pantalla: 1, 2, 3 · H₂ se acabó: limitante · Sobran 2 O₂: en exceso.", "Ahora reaccionan. Un grupo. Dos. Tres. El hidrógeno se acabó: es el reactivo limitante. Sobran dos moléculas de oxígeno: es el reactivo en exceso."],
   ["¿Por qué no basta contar?", "Dos filas: 6 H₂ y 5 O₂; cada par de H₂ se une con un O₂ y sobran 2 O₂. En pantalla: Había más H₂ que O₂ · 6 H₂ necesitan solo 3 O₂ · No basta mirar cuál es menor.", "Había más hidrógeno que oxígeno, y aun así se acabó primero. Hay que comparar con lo que pide la ecuación."],
   ["Cómo se calcula", "Los pasos con 6 mol de H₂ y 5 mol de O₂. En pantalla: 1 ¿Hay gramos? Pásalos a moles · 2 Divide entre el coeficiente (número de adelante) · H₂: 6 ÷ 2 = 3 · O₂: 5 ÷ 1 = 5 · El menor resultado: limitante.", "Con moles es igual. Divide los moles de cada reactivo entre su coeficiente: hidrógeno, tres; oxígeno, cinco. El menor resultado señala el limitante."],
@@ -77,7 +77,7 @@ window.VIDEOS_DATOS={
    ["NaNO₂, nitrito de sodio.", "No: el nitrito viene del ácido nitroso, HNO₂."],
    ["Na₃N, nitruro de sodio.", "No: el ácido nítrico aporta el ion nitrato completo, NO₃⁻, no nitrógeno solo."],
    ["Na₂O, óxido de sodio.", "No: el óxido es el paso anterior al hidróxido, no el producto de la neutralización."]]},
-  {q:"Un óxido desconocido se disuelve en agua y la solución pone rojo el papel tornasol azul. ¿Qué se puede concluir?",o:[
+  {q:"Un óxido desconocido se disuelve en agua y la solución pone rojo el papel tornasol azul, como lo hacen los ácidos. ¿Qué se puede concluir?",o:[
    ["Es un óxido ácido: con agua formó un ácido.", "Correcto: los ácidos enrojecen el tornasol. Suele ser el óxido de un no metal."],
    ["Es un óxido básico: con agua formó un hidróxido.", "No: con un hidróxido, el tornasol azul no cambiaría."],
    ["Es un óxido básico: con agua formó un ácido.", "No: los óxidos básicos forman hidróxidos."],
@@ -88,10 +88,10 @@ window.VIDEOS_DATOS={
    ["Porque el CO₂ queda como burbujas muy pequeñas.", "No: las burbujas se van; la turbidez es un sólido."],
    ["Porque el O₂ del aliento forma CaO sólido.", "No: el O₂ no reacciona con el agua de cal."]]}],
  trans:[
-  ["La pregunta", "Una concha y un mapa de reactividad en blanco. En pantalla: ¿Cómo se forma el carbonato de calcio? · Ruta de laboratorio: el molusco la forma con iones del agua.", "Esta concha es casi toda carbonato de calcio, una sal. El molusco la fabrica con iones del agua. ¿Cómo la formaríamos desde los elementos?"],
+  ["La pregunta", "Una concha y un mapa de reactividad en blanco. En pantalla: Carbonato de calcio, CaCO₃ · El molusco la forma con iones del agua · ¿Cómo formarla desde los elementos?", "Esta concha es casi toda carbonato de calcio, una sal. El molusco la fabrica con iones del agua. ¿Cómo la formaríamos desde los elementos?"],
   ["Óxido básico", "Calcio y O₂ forman el cristal de óxido; fichas de color Ca²⁺ y O²⁻. En pantalla: Metal + oxígeno → óxido básico · 2 Ca + O₂ → 2 CaO · óxido de calcio.", "Primer camino: el metal. El calcio se une con el oxígeno y forma un óxido básico: óxido de calcio, o cal viva."],
   ["Hidróxido", "Al CaO le llega agua; aparecen los OH⁻ rosados. En pantalla: Óxido básico + agua → hidróxido · CaO + H₂O → Ca(OH)₂ · hidróxido de calcio.", "Con agua, ese óxido forma un hidróxido: hidróxido de calcio. Lo reconoces por el grupo OH."],
-  ["Óxido ácido o anhídrido", "Carbono y O₂ forman CO₂ (gris: es covalente). En pantalla: No metal + oxígeno → óxido ácido o anhídrido · C + O₂ → CO₂ · anhídrido carbónico · Así son la mayoría de los óxidos de no metales.", "Segundo camino: el no metal. El carbono se une con el oxígeno y forma un óxido ácido, o anhídrido: el anhídrido carbónico, o dióxido de carbono."],
+  ["Óxido ácido o anhídrido", "Carbono y O₂ forman CO₂ (gris: es covalente). En pantalla: No metal + oxígeno → óxido ácido o anhídrido · C + O₂ → CO₂ · anhídrido carbónico · CO₂: covalente, sin iones.", "Segundo camino: el no metal. El carbono se une con el oxígeno y forma un óxido ácido, o anhídrido: el anhídrido carbónico, o dióxido de carbono."],
   ["Ácido oxácido", "El CO₂ con agua; fichas H⁺ ámbar y CO₃²⁻ verde. En pantalla: Anhídrido + agua → ácido oxácido · CO₂ + H₂O → H₂CO₃ · ácido carbónico.", "Con agua forma un ácido oxácido: el ácido carbónico, el de las gaseosas. En verde, su oxoanión: un ion negativo con oxígeno."],
   ["La sal", "Los dos caminos se encuentran: H⁺ y OH⁻ forman agua; Ca²⁺ y CO₃²⁻ quedan juntos. En pantalla: Hidróxido + ácido → sal + agua · Ca(OH)₂ + H₂CO₃ → CaCO₃ + 2 H₂O.", "Los dos caminos se encuentran. Los hidrógenos del ácido y los grupos OH forman agua. Quedan juntos el catión del hidróxido y el anión del ácido: la sal."],
   ["El mapa completo", "Mapa completo con las dos rutas y los colores. En pantalla: Metal → óxido básico → hidróxido · No metal → anhídrido → ácido · juntos → sal · Algunos óxidos no reaccionan con el agua.", "Mira el mapa completo. Metal, óxido básico, hidróxido. No metal, anhídrido, ácido. Y juntos, una sal y agua."],
@@ -106,11 +106,11 @@ window.VIDEOS_DATOS={
    ["Ca, Mg, S.", "No: ese es el orden de mayor a menor."],
    ["Mg, Ca, S.", "No: el Ca tiene un nivel más: es el mayor de los tres."]]},
   {q:"¿Por qué el átomo se encoge del Na al Cl?",o:[
-   ["Porque aumenta la carga del núcleo en el mismo nivel.", "Correcto: los electrones externos sienten más atracción."],
+   ["Porque aumenta la carga del núcleo y no el número de niveles.", "Correcto: los electrones externos sienten más atracción."],
    ["Porque los electrones nuevos entran a un nivel más interno.", "No: entran al mismo nivel, el tercero."],
    ["Porque pierde un nivel de energía.", "No: todos los del periodo 3 tienen 3 niveles."],
    ["Porque los neutrones atraen a los electrones.", "No: los neutrones no tienen carga; atraen los protones."]]},
-  {q:"Radios de cuatro elementos del grupo 2: Be 112 pm, Mg 145 pm, Ca 194 pm, Sr 219 pm. ¿Qué valor es más razonable para el Ba, que sigue hacia abajo?",o:[
+  {q:"Radios de cuatro elementos del grupo 2: Be 112 pm, Mg 145 pm, Ca 194 pm, Sr 219 pm (radios calculados, Clementi et al., 1967). ¿Qué valor es más razonable para el Ba, que sigue hacia abajo?",o:[
    ["253 pm.", "Correcto: tiene un nivel más que el Sr, así que su radio debe ser mayor."],
    ["205 pm.", "No: quedaría entre el Ca y el Sr, pero el Ba está debajo de los dos."],
    ["195 pm.", "No: es casi el mismo del Ca; el Ba tiene dos niveles más."],
@@ -118,12 +118,12 @@ window.VIDEOS_DATOS={
  trans:[
   ["La pregunta", "Na (11 e⁻) y Cl (17 e⁻) como dos siluetas iguales con signo de pregunta. En pantalla: Na: 11 electrones · Cl: 17 electrones · ¿Cuál es más grande?", "El sodio tiene once electrones y el cloro, diecisiete. ¿Cuál átomo es más grande?"],
   ["Bajar por un grupo", "Li, Na, K con sus niveles; crecen. En pantalla: Grupo 1 · Li: 2 niveles · Na: 3 · K: 4 · Más niveles, más grande.", "Primero, bajemos por un grupo. Litio, sodio, potasio: cada uno tiene un nivel de energía más. Los electrones externos quedan más lejos, y el átomo es más grande."],
-  ["Los electrones que tapan", "En el K, los electrones internos tapan la atracción. En pantalla: Apantallamiento: los internos «tapan» al núcleo.", "El potasio tiene más protones, pero los electrones internos tapan parte de su atracción. Eso se llama apantallamiento."],
+  ["Los electrones que tapan", "En el K, los electrones internos tapan la atracción. En pantalla: Apantallamiento: 18 electrones internos tapan parte de la atracción del núcleo.", "El potasio tiene más protones, pero los electrones internos tapan parte de su atracción. Eso se llama apantallamiento."],
   ["Avanzar por un periodo", "Fila Na a Cl con el mismo número de niveles y un protón más cada vez. En pantalla: Periodo 3 · Todos tienen 3 niveles · 11 a 17 protones.", "Ahora avancemos por un periodo, del sodio al cloro. Todos tienen tres niveles. Pero cada elemento tiene un protón más en el núcleo."],
   ["El átomo se encoge", "Las flechas de atracción crecen y la nube se encoge. En pantalla: Más protones, mismo nivel · Mayor atracción neta (carga nuclear efectiva) · El átomo se encoge.", "Los electrones nuevos entran al mismo nivel y casi no se tapan entre sí. El núcleo los atrae con más fuerza, y el átomo se encoge."],
   ["Los datos", "Átomos a escala con sus radios en pm. En pantalla: Na 190 pm · Mg 145 · Al 118 · Si 111 · P 98 · S 88 · Cl 79 (radios calculados, Clementi et al., 1967) · 1 pm = 10⁻¹² m.", "Los datos lo muestran: el sodio tiene un radio de ciento noventa picómetros; el cloro, de setenta y nueve. Con más electrones, el cloro es más pequeño."],
   ["La regla en la tabla", "Tabla periódica con dos flechas. En pantalla: El radio aumenta hacia abajo y hacia la izquierda.", "En resumen: el radio aumenta hacia abajo y hacia la izquierda de la tabla. Es una tendencia, con algunas excepciones."],
-  ["Ahora tú", "Mg, Ca y S en su lugar de la tabla. En pantalla: Mg · Ca · S · ¿Del menor al mayor?", "Ahora tú: ordena del más pequeño al más grande el magnesio, el calcio y el azufre."]]},
+  ["Ahora tú", "Mg, Ca y S en su lugar de la tabla. En pantalla: Mg · Ca · S · ¿Del más pequeño al más grande?", "Ahora tú: ordena del más pequeño al más grande el magnesio, el calcio y el azufre."]]},
 'que-tan-grande-es-un-mol':{tit:"¿Cómo se cuentan las moléculas de un vaso de agua?",src:'assets/video/que-tan-grande-es-un-mol.mp4',sub:'assets/video/que-tan-grande-es-un-mol.vtt',img:'assets/video/que-tan-grande-es-un-mol.webp',seg:78.2,
  saltos:[["La docena", 5.9], ["El mol", 15.7], ["Masa molar", 39.7], ["El puente", 48.2]],
  antes:{q:"¿qué tienen igual 1 mol de carbono y 1 mol de hierro?",o:["La masa.", "El número de átomos.", "El volumen.", "No lo sé todavía."]},
@@ -139,19 +139,19 @@ window.VIDEOS_DATOS={
    ["Hay la misma cantidad.", "No: eso ocurre con moles iguales, no con gramos iguales."],
    ["No se puede saber sin contarlos.", "No: la masa molar permite calcularlo."]]},
   {q:"En 12 g de carbono, 18 g de agua y 56 g de hierro hay, en cada caso, 6,022 × 10²³ partículas. ¿Qué se concluye?",o:[
-   ["Un mol tiene igual número de partículas, pero distinta masa según la sustancia.", "Correcto: como la docena de huevos y la de naranjas."],
+   ["Un mol tiene igual número de partículas, pero distinta masa.", "Correcto: como la docena de huevos y la de naranjas."],
    ["Un mol tiene la misma masa en todas las sustancias.", "No: las masas son 12, 18 y 56 g."],
    ["A mayor masa de un mol, mayor número de partículas.", "No: el número es igual en los tres casos."],
    ["Las partículas de las tres sustancias tienen igual masa.", "No: igual número y distinta masa total: cada partícula tiene masa distinta."]]}],
  trans:[
   ["La pregunta", "Balanza en cero con el vaso vacío; al servir el agua marca 18 g. En pantalla: 18 g de agua · ¿Cuántas moléculas hay?", "En este poco de agua hay dieciocho gramos. ¿Cuántas moléculas crees que tiene?"],
   ["La docena", "Una docena de huevos y una docena de naranjas. En pantalla: 1 docena = 12 · Igual cantidad, distinta masa.", "Para contar huevos usamos la docena: doce. Una docena de huevos y una de naranjas tienen la misma cantidad, pero no la misma masa."],
-  ["El mol", "El zoom muestra moléculas incontables; aparece el número. En pantalla: 1 mol = 6,022 × 10²³ partículas · 602 200 000 000 000 000 000 000.", "Los átomos son tan pequeños que se cuentan en grupos gigantescos: moles. Un mol son seis coma cero veintidós por diez a la veintitrés partículas: el número de Avogadro."],
+  ["El mol", "Aparecen cada vez más átomos de carbono; después, el número. En pantalla: 1 mol = 6,022 × 10²³ partículas · 602 200 000 000 000 000 000 000.", "Los átomos son tan pequeños que se cuentan en grupos gigantescos: moles. Un mol son seis coma cero veintidós por diez a la veintitrés partículas: el número de Avogadro."],
   ["Un mol de cada sustancia", "Dos balanzas: 1 mol de C y 1 mol de Fe. En pantalla: C: 12,01 g · Fe: 55,85 g · Mismo número de átomos.", "Un mol de carbono tiene cerca de doce gramos; uno de hierro, casi cincuenta y seis. Igual número de átomos, pero cada uno de hierro tiene más masa."],
   ["La masa molar del agua", "La molécula de agua se arma y se suman masas. En pantalla: H₂O: 2 × 1,008 + 15,999 = 18,015 g/mol.", "Esa masa de un mol es la masa molar. En el agua, suma dos hidrógenos y un oxígeno: dieciocho gramos por mol."],
   ["El puente entre gramos y partículas", "Puente entre gramos, moles y partículas. En pantalla: gramos ÷ masa molar = moles · moles × 6,022 × 10²³ = partículas.", "La masa molar es el puente. Gramos entre masa molar dan moles. Moles por el número de Avogadro dan partículas."],
   ["De vuelta al vaso", "Vuelve el vaso con 18 g. En pantalla: 18 g ÷ 18 g/mol = 1 mol · 6,022 × 10²³ moléculas.", "Volvamos al vaso: dieciocho gramos de agua son un mol. ¡Más de seiscientos mil trillones de moléculas!"],
-  ["Ahora tú", "Bloque de hielo seco de 22 g. En pantalla: CO₂: 44 g/mol · 22 g · ¿Cuántos moles?", "Ahora tú: la masa molar del dióxido de carbono es cuarenta y cuatro gramos por mol. ¿Cuántos moles hay en veintidós gramos?"]]},
+  ["Ahora tú", "Bloque de hielo seco de 22 g. En pantalla: Masa molar: 44 g/mol · 22,0 g · ¿Cuántos moles hay en 22 g?", "Ahora tú: la masa molar del dióxido de carbono es cuarenta y cuatro gramos por mol. ¿Cuántos moles hay en veintidós gramos?"]]},
 'electrones-que-cambian-de-lugar':{tit:"¿De dónde sale el cobre que cubre el clavo?",src:'assets/video/electrones-que-cambian-de-lugar.mp4',sub:'assets/video/electrones-que-cambian-de-lugar.vtt',img:'assets/video/electrones-que-cambian-de-lugar.webp',seg:77.1,
  saltos:[["Por dentro", 9.6], ["Oxidación", 18.7], ["Reducción", 27.5], ["Agentes", 45.4]],
  antes:{q:"¿de dónde sale el cobre que cubre el clavo?",o:["El hierro se transforma en cobre.", "De los iones cobre que había en la solución.", "Del aire.", "No lo sé todavía."]},
@@ -166,8 +166,8 @@ window.VIDEOS_DATOS={
    ["Porque el Fe²⁺ destruyó el color azul.", "No: el Fe²⁺ es un producto; el azul baja porque baja el Cu²⁺."],
    ["Porque el sulfato desaparece.", "No: el SO₄²⁻ sigue en la solución: es un ion espectador."],
    ["Porque el Cu²⁺ perdió más electrones.", "No: los ganó: pasó de +2 a 0."]]},
-  {q:"Un clavo tenía una masa de 10,00 g antes y de 10,08 g después, seco y con el cobre pegado. En la solución aparecieron iones Fe²⁺. Masas molares: Fe, 55,85 g/mol; Cu, 63,55 g/mol. ¿Qué explica el aumento?",o:[
-   ["Por cada átomo de Fe que sale, se deposita uno de Cu, de mayor masa.", "Correcto: por cada mol que se cambia, el clavo gana 7,70 g."],
+  {q:"Un clavo tenía una masa de 10,00 g antes y de 10,08 g después, seco y con el cobre pegado. En la solución aparecieron iones Fe²⁺. Masas molares: Fe, 55,85 g/mol; Cu, 63,55 g/mol (datos de ejemplo). ¿Qué explica el aumento?",o:[
+   ["Salió Fe y se depositó Cu, de mayor masa.", "Correcto: por cada mol que se cambia, el clavo gana 7,70 g."],
    ["Los electrones ganados pesan 0,08 g.", "No: la masa de los electrones es despreciable, y además solo pasaron del hierro al cobre."],
    ["Se depositó Cu sin que saliera Fe del clavo.", "No: hay Fe²⁺ en la solución: sí salió hierro."],
    ["El clavo se llenó de oxígeno.", "No: los datos se explican por el cobre depositado; en esta reacción no participa el O₂."]]}],

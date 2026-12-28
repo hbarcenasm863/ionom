@@ -191,14 +191,14 @@ html{font-size:var(--base-fs)}
     <h2>¿Qué es el mol? <button class="tts-btn" onclick="speakText(this)" data-text="Sin el mol, la química sería imposible de hacer en el laboratorio — los átomos son demasiado pequeños para contarlos uno a uno. El mol es como una docena, pero gigantesca: 6 coma 022 por diez elevado a la veintitrés partículas. Ese número se llama constante de Avogadro y es el puente entre el mundo invisible de los átomos y la balanza que sí puedes usar en clase.">🔊 Escuchar</button></h2>
     <p>Los átomos y moléculas son tan pequeños que es imposible contarlos uno a uno. Los químicos usan una unidad llamada <strong>mol</strong> para referirse a una cantidad gigantesca pero precisa de partículas: el <strong>número de Avogadro</strong>.</p>
     <div class="big-formula">
-      <div class="lhs">1 mol = 6.022 × 10²³ partículas</div>
+      <div class="lhs">1 mol = 6,022 × 10²³ partículas</div>
       <div class="sub">Este número se llama constante de Avogadro (Nₐ). Aplica a átomos, moléculas, iones o cualquier entidad que especifiques.</div>
     </div>
-    <p>Puedes pensar en el mol como una "docena" gigante: así como 1 docena = 12 unidades, 1 mol = 6.022 × 10²³ unidades. La diferencia es la escala: ¡es un 6 seguido de 23 ceros!</p>
+    <p>Puedes pensar en el mol como una "docena" gigante: así como 1 docena = 12 unidades, 1 mol = 6,022 × 10²³ unidades. La diferencia es la escala: ¡es un 6 seguido de 23 ceros!</p>
     <h3>🎬 Míralo en minuto y medio</h3>
     <div data-video="que-tan-grande-es-un-mol"></div>
     <div class="info-box">
-      🇨🇴 <strong>Ejemplo colombiano:</strong> Si tuvieras 1 mol de granos de café y los distribuyeras entre los 50 millones de colombianos, cada persona recibiría ≈ 1.2 × 10¹⁵ granos. ¡Más de un billón de granos por persona!
+      🇨🇴 <strong>Ejemplo colombiano:</strong> Si tuvieras 1 mol de granos de café y los distribuyeras entre los 50 millones de colombianos, cada persona recibiría ≈ 1,2 × 10¹⁶ granos. ¡Unos 12 000 billones de granos por persona!
     </div>
   </div>
 
@@ -399,7 +399,7 @@ const MOLES_QUIZ=[
   {q:'¿Cuál es la masa molar del H₂O?', opts:['18.015 g/mol','16.000 g/mol','20.023 g/mol','9.008 g/mol'], ans:0, exp:'H₂O: 2×(1.008) + 15.999 = 2.016 + 15.999 = 18.015 g/mol'},
   {q:'¿Cuántos gramos hay en 2 mol de NaCl (MM = 58.44 g/mol)?', opts:['116.88 g','29.22 g','58.44 g','174 g'], ans:0, exp:'2 mol × 58.44 g/mol = 116.88 g'},
   {q:'¿Cuántos moles hay en 36.03 g de H₂O (MM = 18.015 g/mol)?', opts:['2.000 mol','0.500 mol','1.000 mol','4.000 mol'], ans:0, exp:'36.03 g ÷ 18.015 g/mol = 2.000 mol'},
-  {q:'La constante de Avogadro es:', opts:['6.022 × 10²³','6.022 × 10¹²','3.011 × 10²³','1.000 × 10²⁴'], ans:0, exp:'Nₐ = 6.022 × 10²³ mol⁻¹. Este es el número de partículas en 1 mol de cualquier sustancia.'},
+  {q:'La constante de Avogadro es:', opts:['6,022 × 10²³','6,022 × 10¹²','3,011 × 10²³','1,000 × 10²⁴'], ans:0, exp:'Nₐ = 6,022 × 10²³ mol⁻¹. Este es el número de partículas en 1 mol de cualquier sustancia.'},
   {q:'¿Cuál es la masa molar del CO₂?', opts:['44.010 g/mol','28.011 g/mol','32.000 g/mol','12.011 g/mol'], ans:0, exp:'CO₂: 12.011 + 2×15.999 = 12.011 + 31.998 = 44.009 ≈ 44.010 g/mol'},
   {q:'¿Cuántos moles hay en 71 g de Cl₂ (MM = 70.906 g/mol)?', opts:['1.001 mol','0.500 mol','2.000 mol','71.0 mol'], ans:0, exp:'71 g ÷ 70.906 g/mol ≈ 1.001 mol'},
   {q:'Para convertir de moles a gramos, debes:', opts:['Multiplicar por la MM','Dividir por la MM','Multiplicar por Nₐ','Dividir por Nₐ'], ans:0, exp:'g = mol × MM. El factor de conversión es (MM g / 1 mol), que cancela la unidad mol.'},

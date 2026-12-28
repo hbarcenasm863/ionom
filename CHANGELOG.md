@@ -4,6 +4,23 @@ Resumen de todo lo trabajado entre el **14 y el 21 de septiembre de 2026**, agru
 
 ---
 
+## 28 de diciembre (84) — Auditoría final y publicación de los videos
+
+**Contexto.** El docente pidió que agentes expertos revisaran la información de los doce videos ya terminados y que, si estaba bien, se publicaran.
+
+**Auditoría final.** Cinco agentes independientes sobre los videos terminados y los textos de sus páginas: datos y gráficas contra las fuentes, química general e inorgánica, química orgánica, biología, e Icfes con currículo del MEN. Ninguno encontró un error que impidiera publicar, y las 36 claves de los chequeos son correctas. Además, un programa de reconocimiento de voz transcribió el audio de los doce videos; el docente es quien da el visto bueno a la pronunciación.
+
+**Datos comprobados.** Los 54 radios atómicos del video coinciden uno por uno con una tabla publicada; el número de Avogadro y las masas molares son correctos.
+
+**Cambios.**
+- Video del clavo y el cobre, producido de nuevo: los electrones se quedan en el metal hasta que llega el Cu²⁺ (antes parecían salir al agua), los iones Cu²⁺ y Fe²⁺ llevan el borde ámbar de catión y se avisa cuándo no se dibujan el agua ni el sulfato.
+- `videos-datos.js`: respuestas correctas más cortas donde el largo las delataba, «datos de ejemplo» o fuente en los datos, y transcripciones iguales a lo que se ve.
+- `moles.html`: **error corregido** en el ejemplo del café: a cada persona le tocan 1,2 × 10¹⁶ granos (decía 10¹⁵). Coma decimal en el número de Avogadro.
+- `tabla.html`: cita completa de los radios (Clementi, Raimondi y Reinhardt, 1967).
+
+**Pasos manuales.** Ninguno.
+
+
 ## 28 de diciembre (83) — Videos del tamaño de los átomos, el mol y la oxidación-reducción
 
 **Contexto.** Tercera y cuarta tandas de los doce videos que aprobó el docente.
@@ -17,7 +34,7 @@ Resumen de todo lo trabajado entre el **14 y el 21 de septiembre de 2026**, agru
 
 **Auditoría.** Seis agentes expertos. De los guiones, cuatro: biología, química, Icfes y currículo del MEN con didáctica; todas las claves coincidieron resolviendo a ciegas. De las animaciones, dos: la tabla se sombrea con los radios reales; los electrones pasan por el metal y no por el agua; el cobre queda pegado al clavo; se igualó el número de iones; y se muestran átomos cuando la voz dice átomos.
 
-DBA 10.3 del MEN: el mol y redox; el de los átomos es apoyo.
+DBA 10.3 del MEN: el mol y redox; el de los átomos apoya el 10.3 (configuración electrónica) y repasa el 7.2 (tabla periódica).
 
 **Pasos manuales.** Ninguno.
 
