@@ -4,6 +4,24 @@ Resumen de todo lo trabajado entre el **14 y el 21 de septiembre de 2026**, agru
 
 ---
 
+## 28 de diciembre (83) — Videos del tamaño de los átomos, el mol y la oxidación-reducción
+
+**Contexto.** Tercera y cuarta tandas de los doce videos que aprobó el docente.
+
+**Cambios.**
+- `tabla.html`, «¿Por qué hay tendencias?»: «¿Por qué unos átomos son más grandes que otros?» (79 s): niveles de energía, apantallamiento y atracción del núcleo, con radios calculados (Clementi et al., 1967).
+- `moles.html`: «¿Cómo se cuentan las moléculas de un vaso de agua?» (78 s): de la docena al mol, la masa molar y el paso de gramos a partículas.
+- `balanceo-avanzado.html`: «¿De dónde sale el cobre que cubre el clavo?» (77 s): el hierro se oxida y el cobre se reduce, átomo por átomo.
+- Cada video trae pregunta previa, saltos por parte, tres chequeos y transcripción. Voz sintética y subtítulos.
+- `videos-datos.js`, `assets/video/` y `sw.js` (`ionom-v154`).
+
+**Auditoría.** Seis agentes expertos. De los guiones, cuatro: biología, química, Icfes y currículo del MEN con didáctica; todas las claves coincidieron resolviendo a ciegas. De las animaciones, dos: la tabla se sombrea con los radios reales; los electrones pasan por el metal y no por el agua; el cobre queda pegado al clavo; se igualó el número de iones; y se muestran átomos cuando la voz dice átomos.
+
+DBA 10.3 del MEN: el mol y redox; el de los átomos es apoyo.
+
+**Pasos manuales.** Ninguno.
+
+
 ## 28 de diciembre (82) — Video «del metal a la sal»
 
 **Contexto.** Segunda tanda de los doce videos que aprobó el docente (uno por sitio).

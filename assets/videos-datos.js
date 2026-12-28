@@ -95,5 +95,89 @@ window.VIDEOS_DATOS={
   ["Ácido oxácido", "El CO₂ con agua; fichas H⁺ ámbar y CO₃²⁻ verde. En pantalla: Anhídrido + agua → ácido oxácido · CO₂ + H₂O → H₂CO₃ · ácido carbónico.", "Con agua forma un ácido oxácido: el ácido carbónico, el de las gaseosas. En verde, su oxoanión: un ion negativo con oxígeno."],
   ["La sal", "Los dos caminos se encuentran: H⁺ y OH⁻ forman agua; Ca²⁺ y CO₃²⁻ quedan juntos. En pantalla: Hidróxido + ácido → sal + agua · Ca(OH)₂ + H₂CO₃ → CaCO₃ + 2 H₂O.", "Los dos caminos se encuentran. Los hidrógenos del ácido y los grupos OH forman agua. Quedan juntos el catión del hidróxido y el anión del ácido: la sal."],
   ["El mapa completo", "Mapa completo con las dos rutas y los colores. En pantalla: Metal → óxido básico → hidróxido · No metal → anhídrido → ácido · juntos → sal · Algunos óxidos no reaccionan con el agua.", "Mira el mapa completo. Metal, óxido básico, hidróxido. No metal, anhídrido, ácido. Y juntos, una sal y agua."],
-  ["Ahora tú", "Fichas de NaOH y HNO₃. En pantalla: NaOH + HNO₃ → ¿? + H₂O.", "Ahora tú: ¿qué sal forman el hidróxido de sodio y el ácido nítrico?"]]}
+  ["Ahora tú", "Fichas de NaOH y HNO₃. En pantalla: NaOH + HNO₃ → ¿? + H₂O.", "Ahora tú: ¿qué sal forman el hidróxido de sodio y el ácido nítrico?"]]},
+'tamano-de-los-atomos':{tit:"¿Por qué unos átomos son más grandes que otros?",src:'assets/video/tamano-de-los-atomos.mp4',sub:'assets/video/tamano-de-los-atomos.vtt',img:'assets/video/tamano-de-los-atomos.webp',seg:78.8,
+ saltos:[["Por el grupo", 6.6], ["Por el periodo", 27.8], ["Los datos", 47.5], ["La regla", 58.9]],
+ antes:{q:"¿cuál átomo es más grande: Na (11 electrones) o Cl (17 electrones)?",o:["El Cl, porque tiene más electrones.", "El Na, aunque tiene menos.", "Iguales: están en el mismo periodo.", "No lo sé todavía."]},
+ chk:[
+  {q:"¿Cuál es el orden de menor a mayor radio?",o:[
+   ["S, Mg, Ca.", "Correcto: S y Mg tienen 3 niveles y el S tiene más protones; el Ca tiene 4 niveles."],
+   ["Mg, S, Ca.", "No: en el periodo 3 el radio disminuye hacia la derecha: el S es menor que el Mg."],
+   ["Ca, Mg, S.", "No: ese es el orden de mayor a menor."],
+   ["Mg, Ca, S.", "No: el Ca tiene un nivel más: es el mayor de los tres."]]},
+  {q:"¿Por qué el átomo se encoge del Na al Cl?",o:[
+   ["Porque aumenta la carga del núcleo en el mismo nivel.", "Correcto: los electrones externos sienten más atracción."],
+   ["Porque los electrones nuevos entran a un nivel más interno.", "No: entran al mismo nivel, el tercero."],
+   ["Porque pierde un nivel de energía.", "No: todos los del periodo 3 tienen 3 niveles."],
+   ["Porque los neutrones atraen a los electrones.", "No: los neutrones no tienen carga; atraen los protones."]]},
+  {q:"Radios de cuatro elementos del grupo 2: Be 112 pm, Mg 145 pm, Ca 194 pm, Sr 219 pm. ¿Qué valor es más razonable para el Ba, que sigue hacia abajo?",o:[
+   ["253 pm.", "Correcto: tiene un nivel más que el Sr, así que su radio debe ser mayor."],
+   ["205 pm.", "No: quedaría entre el Ca y el Sr, pero el Ba está debajo de los dos."],
+   ["195 pm.", "No: es casi el mismo del Ca; el Ba tiene dos niveles más."],
+   ["219 pm.", "No: es el del Sr; el Ba tiene un nivel más."]]}],
+ trans:[
+  ["La pregunta", "Na (11 e⁻) y Cl (17 e⁻) como dos siluetas iguales con signo de pregunta. En pantalla: Na: 11 electrones · Cl: 17 electrones · ¿Cuál es más grande?", "El sodio tiene once electrones y el cloro, diecisiete. ¿Cuál átomo es más grande?"],
+  ["Bajar por un grupo", "Li, Na, K con sus niveles; crecen. En pantalla: Grupo 1 · Li: 2 niveles · Na: 3 · K: 4 · Más niveles, más grande.", "Primero, bajemos por un grupo. Litio, sodio, potasio: cada uno tiene un nivel de energía más. Los electrones externos quedan más lejos, y el átomo es más grande."],
+  ["Los electrones que tapan", "En el K, los electrones internos tapan la atracción. En pantalla: Apantallamiento: los internos «tapan» al núcleo.", "El potasio tiene más protones, pero los electrones internos tapan parte de su atracción. Eso se llama apantallamiento."],
+  ["Avanzar por un periodo", "Fila Na a Cl con el mismo número de niveles y un protón más cada vez. En pantalla: Periodo 3 · Todos tienen 3 niveles · 11 a 17 protones.", "Ahora avancemos por un periodo, del sodio al cloro. Todos tienen tres niveles. Pero cada elemento tiene un protón más en el núcleo."],
+  ["El átomo se encoge", "Las flechas de atracción crecen y la nube se encoge. En pantalla: Más protones, mismo nivel · Mayor atracción neta (carga nuclear efectiva) · El átomo se encoge.", "Los electrones nuevos entran al mismo nivel y casi no se tapan entre sí. El núcleo los atrae con más fuerza, y el átomo se encoge."],
+  ["Los datos", "Átomos a escala con sus radios en pm. En pantalla: Na 190 pm · Mg 145 · Al 118 · Si 111 · P 98 · S 88 · Cl 79 (radios calculados, Clementi et al., 1967) · 1 pm = 10⁻¹² m.", "Los datos lo muestran: el sodio tiene un radio de ciento noventa picómetros; el cloro, de setenta y nueve. Con más electrones, el cloro es más pequeño."],
+  ["La regla en la tabla", "Tabla periódica con dos flechas. En pantalla: El radio aumenta hacia abajo y hacia la izquierda.", "En resumen: el radio aumenta hacia abajo y hacia la izquierda de la tabla. Es una tendencia, con algunas excepciones."],
+  ["Ahora tú", "Mg, Ca y S en su lugar de la tabla. En pantalla: Mg · Ca · S · ¿Del menor al mayor?", "Ahora tú: ordena del más pequeño al más grande el magnesio, el calcio y el azufre."]]},
+'que-tan-grande-es-un-mol':{tit:"¿Cómo se cuentan las moléculas de un vaso de agua?",src:'assets/video/que-tan-grande-es-un-mol.mp4',sub:'assets/video/que-tan-grande-es-un-mol.vtt',img:'assets/video/que-tan-grande-es-un-mol.webp',seg:78.2,
+ saltos:[["La docena", 5.9], ["El mol", 15.7], ["Masa molar", 39.7], ["El puente", 48.2]],
+ antes:{q:"¿qué tienen igual 1 mol de carbono y 1 mol de hierro?",o:["La masa.", "El número de átomos.", "El volumen.", "No lo sé todavía."]},
+ chk:[
+  {q:"La masa molar del CO₂ es 44 g/mol. ¿Cuántos moles hay en 22 g?",o:[
+   ["0,5 mol.", "Correcto: 22 g ÷ 44 g/mol = 0,5 mol."],
+   ["2 mol.", "No: es la división al revés: 44 ÷ 22."],
+   ["22 mol.", "No: los gramos y los moles no son lo mismo."],
+   ["968 mol.", "No: se multiplicó; para pasar de gramos a moles se divide."]]},
+  {q:"Hay 10 g de carbono (12 g/mol) y 10 g de hierro (56 g/mol). ¿Dónde hay más átomos?",o:[
+   ["En los 10 g de carbono.", "Correcto: 10 ÷ 12 ≈ 0,83 mol; 10 ÷ 56 ≈ 0,18 mol. Cada átomo de carbono tiene menos masa, y caben más en 10 g."],
+   ["En los 10 g de hierro.", "No: cada átomo de hierro tiene más masa, así que en 10 g hay menos."],
+   ["Hay la misma cantidad.", "No: eso ocurre con moles iguales, no con gramos iguales."],
+   ["No se puede saber sin contarlos.", "No: la masa molar permite calcularlo."]]},
+  {q:"En 12 g de carbono, 18 g de agua y 56 g de hierro hay, en cada caso, 6,022 × 10²³ partículas. ¿Qué se concluye?",o:[
+   ["Un mol tiene igual número de partículas, pero distinta masa según la sustancia.", "Correcto: como la docena de huevos y la de naranjas."],
+   ["Un mol tiene la misma masa en todas las sustancias.", "No: las masas son 12, 18 y 56 g."],
+   ["A mayor masa de un mol, mayor número de partículas.", "No: el número es igual en los tres casos."],
+   ["Las partículas de las tres sustancias tienen igual masa.", "No: igual número y distinta masa total: cada partícula tiene masa distinta."]]}],
+ trans:[
+  ["La pregunta", "Balanza en cero con el vaso vacío; al servir el agua marca 18 g. En pantalla: 18 g de agua · ¿Cuántas moléculas hay?", "En este poco de agua hay dieciocho gramos. ¿Cuántas moléculas crees que tiene?"],
+  ["La docena", "Una docena de huevos y una docena de naranjas. En pantalla: 1 docena = 12 · Igual cantidad, distinta masa.", "Para contar huevos usamos la docena: doce. Una docena de huevos y una de naranjas tienen la misma cantidad, pero no la misma masa."],
+  ["El mol", "El zoom muestra moléculas incontables; aparece el número. En pantalla: 1 mol = 6,022 × 10²³ partículas · 602 200 000 000 000 000 000 000.", "Los átomos son tan pequeños que se cuentan en grupos gigantescos: moles. Un mol son seis coma cero veintidós por diez a la veintitrés partículas: el número de Avogadro."],
+  ["Un mol de cada sustancia", "Dos balanzas: 1 mol de C y 1 mol de Fe. En pantalla: C: 12,01 g · Fe: 55,85 g · Mismo número de átomos.", "Un mol de carbono tiene cerca de doce gramos; uno de hierro, casi cincuenta y seis. Igual número de átomos, pero cada uno de hierro tiene más masa."],
+  ["La masa molar del agua", "La molécula de agua se arma y se suman masas. En pantalla: H₂O: 2 × 1,008 + 15,999 = 18,015 g/mol.", "Esa masa de un mol es la masa molar. En el agua, suma dos hidrógenos y un oxígeno: dieciocho gramos por mol."],
+  ["El puente entre gramos y partículas", "Puente entre gramos, moles y partículas. En pantalla: gramos ÷ masa molar = moles · moles × 6,022 × 10²³ = partículas.", "La masa molar es el puente. Gramos entre masa molar dan moles. Moles por el número de Avogadro dan partículas."],
+  ["De vuelta al vaso", "Vuelve el vaso con 18 g. En pantalla: 18 g ÷ 18 g/mol = 1 mol · 6,022 × 10²³ moléculas.", "Volvamos al vaso: dieciocho gramos de agua son un mol. ¡Más de seiscientos mil trillones de moléculas!"],
+  ["Ahora tú", "Bloque de hielo seco de 22 g. En pantalla: CO₂: 44 g/mol · 22 g · ¿Cuántos moles?", "Ahora tú: la masa molar del dióxido de carbono es cuarenta y cuatro gramos por mol. ¿Cuántos moles hay en veintidós gramos?"]]},
+'electrones-que-cambian-de-lugar':{tit:"¿De dónde sale el cobre que cubre el clavo?",src:'assets/video/electrones-que-cambian-de-lugar.mp4',sub:'assets/video/electrones-que-cambian-de-lugar.vtt',img:'assets/video/electrones-que-cambian-de-lugar.webp',seg:77.1,
+ saltos:[["Por dentro", 9.6], ["Oxidación", 18.7], ["Reducción", 27.5], ["Agentes", 45.4]],
+ antes:{q:"¿de dónde sale el cobre que cubre el clavo?",o:["El hierro se transforma en cobre.", "De los iones cobre que había en la solución.", "Del aire.", "No lo sé todavía."]},
+ chk:[
+  {q:"En Zn + Cu²⁺ → Zn²⁺ + Cu, ¿qué ocurre?",o:[
+   ["El Zn se oxida y el Cu²⁺ se reduce.", "Correcto: el Zn pierde 2 electrones y el Cu²⁺ los gana."],
+   ["El Zn se reduce y el Cu²⁺ se oxida.", "No: el Zn pasa de 0 a +2: perdió electrones."],
+   ["Los dos se oxidan.", "No: los electrones que uno pierde, el otro los gana: si uno se oxida, el otro se reduce."],
+   ["Ninguno: no hay oxígeno.", "No: oxidarse es perder electrones; no siempre participa el oxígeno."]]},
+  {q:"¿Por qué se aclara el color azul de la solución?",o:[
+   ["Porque parte del Cu²⁺ pasó a ser Cu sólido.", "Correcto: el Cu²⁺ da el color azul."],
+   ["Porque el Fe²⁺ destruyó el color azul.", "No: el Fe²⁺ es un producto; el azul baja porque baja el Cu²⁺."],
+   ["Porque el sulfato desaparece.", "No: el SO₄²⁻ sigue en la solución: es un ion espectador."],
+   ["Porque el Cu²⁺ perdió más electrones.", "No: los ganó: pasó de +2 a 0."]]},
+  {q:"Un clavo tenía una masa de 10,00 g antes y de 10,08 g después, seco y con el cobre pegado. En la solución aparecieron iones Fe²⁺. Masas molares: Fe, 55,85 g/mol; Cu, 63,55 g/mol. ¿Qué explica el aumento?",o:[
+   ["Por cada átomo de Fe que sale, se deposita uno de Cu, de mayor masa.", "Correcto: por cada mol que se cambia, el clavo gana 7,70 g."],
+   ["Los electrones ganados pesan 0,08 g.", "No: la masa de los electrones es despreciable, y además solo pasaron del hierro al cobre."],
+   ["Se depositó Cu sin que saliera Fe del clavo.", "No: hay Fe²⁺ en la solución: sí salió hierro."],
+   ["El clavo se llenó de oxígeno.", "No: los datos se explican por el cobre depositado; en esta reacción no participa el O₂."]]}],
+ trans:[
+  ["La pregunta", "Un clavo de hierro en solución azul; se cubre de cobre. En pantalla: Clavo de hierro en CuSO₄ · ¿De dónde sale el cobre?", "Metemos un clavo de hierro en una solución azul de sulfato de cobre. Al rato, el clavo se cubre de cobre. ¿Qué pasó?"],
+  ["El clavo y la solución por dentro", "Vista ampliada: átomos de Fe del clavo, iones Cu²⁺ y SO₄²⁻ de la solución. En pantalla: Fe: átomos neutros · Cu²⁺: le faltan 2 electrones.", "Mira de cerca. El clavo tiene átomos de hierro. En la solución hay iones Cu²⁺: les faltan dos electrones."],
+  ["Oxidación", "Un Fe suelta 2 e⁻ y sale como Fe²⁺. En pantalla: Oxidación: pierde electrones · Fe → Fe²⁺ + 2 e⁻ · Estado de oxidación: 0 → +2.", "El hierro pierde dos electrones: su estado de oxidación pasa de cero a +2. Perder electrones es oxidarse."],
+  ["Reducción", "Los 2 e⁻ pasan por el metal a un Cu²⁺, que se deposita. En pantalla: Reducción: gana electrones · Cu²⁺ + 2 e⁻ → Cu · +2 → 0.", "Un ion cobre recibe esos dos electrones y se vuelve cobre metálico sobre el clavo. Ganar electrones es reducirse."],
+  ["La reacción completa", "Se repite varias veces; el azul se aclara; conteo de carga. En pantalla: Fe + Cu²⁺ → Fe²⁺ + Cu · Carga: +2 a cada lado · El azul se aclara.", "Siempre ocurren juntas: los electrones que uno pierde, el otro los gana. Como quedan menos iones cobre, el azul se aclara."],
+  ["Agente reductor y agente oxidante", "Dos fichas. En pantalla: Fe: se oxida, es el agente reductor · Cu²⁺: se reduce, es el agente oxidante.", "El hierro entrega electrones y así reduce al cobre: es el agente reductor. El ion cobre los recibe y así oxida al hierro: es el agente oxidante."],
+  ["Lo que no cambia", "El SO₄²⁻ sigue igual en la solución. En pantalla: SO₄²⁻: ion espectador · No participó el O₂ del aire.", "El sulfato no cambia: es un ion espectador. Y aquí no intervino el oxígeno del aire: oxidarse no siempre lo necesita."],
+  ["Ahora tú", "Lámina de zinc en solución de Cu²⁺. En pantalla: Zn + Cu²⁺ → Zn²⁺ + Cu · ¿Quién se oxida?", "Ahora tú: si cambiamos el clavo por una lámina de zinc, ¿quién se oxida y quién se reduce?"]]}
 };
