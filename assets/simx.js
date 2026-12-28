@@ -300,10 +300,10 @@ SIMX.cristal=function(box){
     if(sep){var ix={};it.forEach(function(p){ix[p.i+','+p.j+','+p.k]=p;});it.slice().forEach(function(p){[[1,0,0],[0,1,0],[0,0,1]].forEach(function(d){var q=ix[(p.i+d[0])+','+(p.j+d[1])+','+(p.k+d[2])];if(q)it.push({u:p,v:q,z:(p.z+q.z)/2-.01,f:(p.f+q.f)/2,vec:p.vec&&q.vec&&(p.cen||q.cen)});});});}
     it.sort(function(a,b){return a.z-b.z;});
     it.forEach(function(p){if(p.u){ctx.globalAlpha=vecinos&&!p.vec?.06:.55;R3D.vara(ctx,p.u.x,p.u.y,p.v.x,p.v.y,s*.045*p.f,'#94a3b8');ctx.globalAlpha=1;return;}var r=s*(sep?(p.na?.17:.27):(p.na?.36:.64))*p.f*(sep?1:.7),dim=vecinos&&!p.vec;
-      ctx.globalAlpha=dim?.12:1;bola(ctx,p.x,p.y,r,p.na?'#a855f7':'#22c55e');
+      ctx.globalAlpha=dim?.12:1;bola(ctx,p.x,p.y,r,p.na?'#E69F00':'#0072B2');
       if(vecinos&&p.vec){ctx.strokeStyle=p.cen?'#facc15':'#0d2d42';ctx.lineWidth=p.cen?4:2;ctx.beginPath();ctx.arc(p.x,p.y,r+3,0,PI2);ctx.stroke();}ctx.globalAlpha=1;});
-    bola(ctx,16,H-34,7,'#a855f7');txt(ctx,'Na⁺ (pequeño: 102 pm)',28,H-30,'#0d2d42','700 11px sans-serif');
-    bola(ctx,16,H-14,9,'#22c55e');txt(ctx,'Cl⁻ (grande: 181 pm)',28,H-10,'#0d2d42','700 11px sans-serif');
+    bola(ctx,16,H-34,7,'#E69F00');txt(ctx,'Na⁺ (pequeño: 102 pm)',28,H-30,'#0d2d42','700 11px sans-serif');
+    bola(ctx,16,H-14,9,'#0072B2');txt(ctx,'Cl⁻ (grande: 181 pm)',28,H-10,'#0d2d42','700 11px sans-serif');
     msg.innerHTML=vecinos?'Cada ion está rodeado por <b>6 iones de carga contraria</b> (número de coordinación 6): ese es el ion central con sus vecinos. Ninguna pareja Na⁺−Cl⁻ es «una molécula»: el cristal entero es una red de atracciones electrostáticas.':
       'Los iones se alternan en las tres direcciones, así las cargas opuestas quedan cerca y las iguales lejos. Por eso el NaCl es <b>duro, frágil</b> y funde a 801 °C. Fórmula: <b>NaCl</b> es solo la proporción 1 : 1. Arrastra para girarlo.';
   }

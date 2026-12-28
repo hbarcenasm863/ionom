@@ -4,6 +4,27 @@ Resumen de todo lo trabajado entre el **14 y el 21 de septiembre de 2026**, agru
 
 ---
 
+## 28 de diciembre (79) — Videos de la disolución: la sal y el azúcar
+
+**Contexto.** El docente aprobó el video piloto de la sal (voz sintética con subtítulos) y pidió hacer el del azúcar para subir los dos.
+
+**Cambios en `soluciones.html`.**
+- Dos secciones nuevas: «🎬 Video: ¿a dónde se fue la sal?» (58 s), antes de la simulación de disolución, y «🎬 Video: ¿y el azúcar?» (53 s), después de ella, porque responde lo que el estudiante acaba de probar.
+- Cada video trae una pregunta para predecir, subtítulos que se pueden quitar, dos chequeos que explican cada error y la transcripción con lo que se ve en cada escena. No arranca solo y solo se descarga al tocarlo (menos de 6 MB cada uno).
+- Se quitaron dos pistas que daban la respuesta antes de tiempo: en la meta de la simulación («…y la de azúcar no») y en el botón «Azúcar (molecular)», que ahora dice «Azúcar».
+
+**Otros archivos.**
+- `assets/videos.js` (igual en ChromaNom) y `assets/videos-datos.js`: un video nuevo se agrega en los datos y se pone con `<div data-video="clave">`.
+- Colores del MDEC en las dos simulaciones de la sal (`sim10.js` y `simx.js`, esta última en `enlace.html`): Na⁺ ámbar y Cl⁻ azul, como en los videos. Antes eran gris y verde, y morado y verde.
+- `sw.js`: `ionom-v150`. Los videos necesitan internet; no se guardan en el celular.
+
+**Auditoría.** Cuatro agentes expertos en dos rondas: química, didáctica y currículo revisaron el guion del azúcar, y otro de química revisó el video terminado. Correcciones principales: decir que los −OH están unidos a la molécula y no son el ion OH⁻; cerrar con el alcohol, porque la simulación ya responde lo del azúcar; y, en el video terminado, dos puentes de hidrógeno que parecían salir de átomos equivocados (ahora solo se dibujan los que se ven completos). El guion de la sal lo revisaron tres agentes.
+
+**Pruebas.** Computador y celular simulado: reproducción, subtítulos, respuestas de los chequeos, sin errores ni desbordes. La voz se comprobó por duración y volumen, no de oído: conviene escucharla una vez completa.
+
+**Pasos manuales.** Ninguno.
+
+
 ## 25 de diciembre (78) — El laboratorio reconoce al estudiante del Modo Estudiante
 
 **Contexto.** El docente pidió revisar que el Modo Estudiante funcione con los laboratorios. **No funcionaba**: el juego y el laboratorio no se conocían entre sí. Un estudiante que entraba con su código en `juego.html` tenía que volver a escribir su nombre en el informe del laboratorio, y en el informe no quedaba ningún dato que permitiera saber de quién era.

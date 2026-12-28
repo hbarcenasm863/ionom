@@ -362,7 +362,7 @@ SIM.disolucion=function(box){
   var L=lienzo(box,0.62,'Vaso con agua y un cristal que se disuelve: las moléculas de agua rodean las partículas'),ctx=L.ctx;
   var sust='nacl',T=20,agita=0,Wm=[],C=[],libres=[],sat=false;
   var DAT={nacl:{n:'Sal (NaCl)',cap:function(T){return 15+T*0.03;}},azucar:{n:'Azúcar (sacarosa)',cap:function(T){return 9+T*0.18;}},aceite:{n:'Aceite',cap:function(){return 0;}}};
-  var c1=fila(box);pildoras10(c1,[['nacl','🧂 Sal (iónica)'],['azucar','🍬 Azúcar (molecular)'],['aceite','🛢️ Aceite (apolar)']],sust,function(k){sust=k;iniciar();});
+  var c1=fila(box);pildoras10(c1,[['nacl','🧂 Sal (iónica)'],['azucar','🍬 Azúcar'],['aceite','🛢️ Aceite (apolar)']],sust,function(k){sust=k;iniciar();});
   var c2=fila(box);
   deslizador(c2,'Temperatura',0,100,1,T,function(x){T=x;return x+' °C';});
   boton(c2,'🥄 Agitar','prim',function(){agita=2.5;A.play();});
@@ -396,7 +396,7 @@ SIM.disolucion=function(box){
         if(agita>0){var cx=W/2,cy=H*0.55,dx=p.x-cx,dy=p.y-cy;p.vx+=-dy*0.9*dt*agita;p.vy+=dx*0.9*dt*agita;}mover(p,dt,izq+10,top+8,der-10,fondo-6-W*0.05*Math.pow(Math.abs(p.x-W/2)/(W*0.46),4));});
       if(sust==='aceite')C.forEach(function(o){o.x+=gauss()*8*dt;o.y=Math.max(top+4,Math.min(top+26,o.y+gauss()*6*dt));});}
     ctx.clearRect(0,0,W,H);R3D.liquido(ctx,izq,top,der-izq,fondo-top+4,'#c3e6fa',0.75);
-    function dibuja(p){if(p.t==='na')R3D.bola(ctx,p.x,p.y,7,'#94a3b8');else if(p.t==='cl')R3D.bola(ctx,p.x,p.y,9.5,'#16a34a');else if(p.t==='s'){if(R3D.img(ctx,'grumo',p.x-9.5,p.y-9.5,19,19,{c:'#d97706'}))return;ctx.fillStyle='#d97706';ctx.beginPath();for(var k=0;k<6;k++){var a=k*Math.PI/3;ctx.lineTo(p.x+Math.cos(a)*8,p.y+Math.sin(a)*8);}ctx.closePath();ctx.fill();}else R3D.bola(ctx,p.x,p.y,8.5,'#facc15');}
+    function dibuja(p){if(p.t==='na')R3D.bola(ctx,p.x,p.y,7,'#E69F00');else if(p.t==='cl')R3D.bola(ctx,p.x,p.y,9.5,'#0072B2');else if(p.t==='s'){if(R3D.img(ctx,'grumo',p.x-9.5,p.y-9.5,19,19,{c:'#d97706'}))return;ctx.fillStyle='#d97706';ctx.beginPath();for(var k=0;k<6;k++){var a=k*Math.PI/3;ctx.lineTo(p.x+Math.cos(a)*8,p.y+Math.sin(a)*8);}ctx.closePath();ctx.fill();}else R3D.bola(ctx,p.x,p.y,8.5,'#facc15');}
     libres.forEach(function(p){ctx.strokeStyle='rgba(37,99,235,.35)';ctx.setLineDash([2,3]);ctx.beginPath();ctx.arc(p.x,p.y,15,0,PI2);ctx.stroke();ctx.setLineDash([]);});
     C.forEach(dibuja);libres.forEach(dibuja);
     Wm.forEach(function(m){var ox=m.x,oy=m.y,a=m.a;R3D.bola(ctx,ox,oy,5.6,'#ef4444');[0.95,-0.95].forEach(function(d){R3D.bola(ctx,ox-Math.cos(a+d)*6,oy-Math.sin(a+d)*6,3.6,'#ffffff');});});

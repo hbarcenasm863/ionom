@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ionom-v149';
+const CACHE_NAME = 'ionom-v150';
 const SCOPE = '/ionom/';
 const ASSETS_TO_CACHE = [
   '/ionom/index.html',
@@ -112,6 +112,10 @@ const ASSETS_TO_CACHE = [
   '/ionom/assets/r3d/voltimetro.webp',
   '/ionom/assets/mol3d-vsepr.js',
   '/ionom/assets/pantalla.js',
+  '/ionom/assets/videos.js',
+  '/ionom/assets/videos-datos.js',
+  '/ionom/assets/video/disolucion-sal.webp',
+  '/ionom/assets/video/disolucion-azucar.webp',
   '/ionom/assets/fotos.js',
   '/ionom/assets/fotos-datos.js',
   '/ionom/banco.js',
@@ -194,6 +198,10 @@ self.addEventListener('fetch', (event) => {
 
   // Only handle requests within IonNom's scope
   if (!url.pathname.startsWith(SCOPE)) return;
+
+  // Los videos van directo a internet: pesan mucho para guardarlos y el
+  // celular los pide por partes (respuestas 206), que la caché no maneja.
+  if (url.pathname.endsWith('.mp4')) return;
 
   // Network-only for generador (needs live data)
   if (url.pathname.includes('generador.html')) {

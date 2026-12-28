@@ -201,8 +201,14 @@ html{font-size:var(--base-fs)}
   </div>
 
   <div class="sect">
+    <h2>🎬 Video: ¿a dónde se fue la sal? <button class="tts-btn" onclick="speakText(this)" data-text="En menos de un minuto, mira con partículas por qué la sal deja de verse al disolverse. Primero elige tu respuesta y después comprueba con el video.">🔊 Escuchar</button></h2>
+    <div class="meta">Al terminar podrás explicar con partículas por qué la sal deja de verse al disolverse, aunque sigue en el agua.</div>
+    <div data-video="disolucion-sal"></div>
+  </div>
+
+  <div class="sect">
     <h2>🔬 Simulación: el proceso de disolución, partícula por partícula <button class="tts-btn" onclick="speakText(this)" data-text="Mira cómo las moléculas de agua, que son polares, se acercan al cristal. El lado negativo del agua, el oxígeno, mira hacia los iones positivos, y el lado positivo, los hidrógenos, hacia los negativos. Cuando varias moléculas rodean un ion del borde, lo arrancan del cristal. Compara con el azúcar y con el aceite.">🔊 Escuchar</button></h2>
-    <div class="meta">Al terminar podrás explicar con partículas cómo se disuelve una sal, por qué el aceite no se disuelve y por qué la solución de sal conduce la electricidad y la de azúcar no.</div>
+    <div class="meta">Al terminar podrás explicar con partículas cómo se disuelve una sal, por qué el aceite no se disuelve y cuáles soluciones conducen la electricidad.</div>
     <p class="sim-pregunta">¿qué crees que se disolverá más rápido: la sal en agua fría o en agua caliente y agitada? ¿El azúcar disuelto conducirá la electricidad como la sal?</p>
     <div class="sim" data-sim="disolucion"></div>
     <div class="pasos">
@@ -215,6 +221,12 @@ html{font-size:var(--base-fs)}
       </ol>
     </div>
     <div class="info-box">⚡ <strong>Factores que aceleran la disolución:</strong> temperatura más alta (las partículas se mueven más), agitar (lleva agua «nueva» al cristal) y moler el soluto (más superficie de contacto). Ojo: acelerar no es lo mismo que disolver más; cuánto se disuelve lo decide la <strong>solubilidad</strong>.</div>
+  </div>
+
+  <div class="sect">
+    <h2>🎬 Video: ¿y el azúcar? <button class="tts-btn" onclick="speakText(this)" data-text="Ya probaste la sal y el azúcar en la simulación. Ahora mira de cerca qué hace el agua con las moléculas de azúcar.">🔊 Escuchar</button></h2>
+    <div class="meta">Al terminar podrás explicar con partículas por qué el azúcar se disuelve como moléculas enteras y no como iones.</div>
+    <div data-video="disolucion-azucar"></div>
   </div>
 
   <div class="sect">
@@ -455,6 +467,8 @@ SED10.problemas('pb-sol',{
 <script src="assets/ionom-ui.js"></script>
 <script src="assets/fotos-datos.js"></script>
 <script src="assets/fotos.js"></script>
+<script src="assets/videos-datos.js"></script>
+<script src="assets/videos.js"></script>
 <script src="assets/pantalla.js"></script>
 <script src="assets/tarjetas.js?v=1"></script>
 </body>
