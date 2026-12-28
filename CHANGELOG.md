@@ -4,6 +4,20 @@ Resumen de todo lo trabajado entre el **14 y el 21 de septiembre de 2026**, agru
 
 ---
 
+## 28 de diciembre (80) — Voz nueva en los videos de la disolución
+
+**Contexto.** El docente comparó cinco muestras y escogió la voz masculina de Supertonic 3 (`M1`), que le sonó mejor.
+
+**Cambios.**
+- Los videos de la sal y del azúcar tienen la voz nueva. La imagen y la duración no cambian: cada frase empieza en el mismo momento; los subtítulos se ajustaron a la voz.
+- `videos.js`: aviso «La voz de este video fue generada con inteligencia artificial» debajo de cada video. Lo exige la licencia de la voz (OpenRAIL-M), así que no debe quitarse.
+- `sw.js`: `ionom-v151`.
+
+**Pruebas.** Un programa de reconocimiento de voz transcribió la narración para revisar la pronunciación. Reproducción, subtítulos y chequeos en computador y celular simulado, sin errores.
+
+**Pasos manuales.** Ninguno.
+
+
 ## 28 de diciembre (79) — Videos de la disolución: la sal y el azúcar
 
 **Contexto.** El docente aprobó el video piloto de la sal (voz sintética con subtítulos) y pidió hacer el del azúcar para subir los dos.
