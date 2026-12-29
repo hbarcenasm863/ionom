@@ -208,8 +208,8 @@ window.VIDEOS_DATOS={
   ["El golpe, por dentro", "En la sal, las capas de arriba se corren un lugar, quedan sodio con sodio y cloruro con cloruro, y las capas se separan. En el cobre, las capas se corren y siguen juntas, con electrones entre ellas. En pantalla: Cargas iguales: se repelen y se rompe · Las capas se deslizan y siguen unidas.", "Golpea la sal: una capa se corre, quedan frente a frente cargas iguales y se repelen. Golpea el cobre: las capas se deslizan y los electrones las mantienen unidas."],
   ["¿Conduce la corriente?", "Cuatro circuitos con una pila y un bombillo. En pantalla: Sal sólida: no conduce · Sal disuelta: sí conduce · Azúcar disuelto: no conduce · Cobre: sí conduce.", "La sal sólida no conduce, porque sus iones están fijos; disuelta, sí. El azúcar disuelto no conduce: sus moléculas no tienen carga. El cobre conduce siempre."],
   ["Ahora tú", "Un sólido desconocido y tres pruebas. En pantalla: Sólida: no conduce · Disuelta en agua: sí conduce · Al golpearla: se rompe · ¿Qué enlace tiene?", "Ahora tú: una muestra sólida no conduce, disuelta en agua sí, y se rompe al golpearla. ¿Qué enlace tiene?"]]},
-'que-mide-el-ph':{tit:"¿Qué mide el pH?",src:'assets/video/que-mide-el-ph.mp4',sub:'assets/video/que-mide-el-ph.vtt',img:'assets/video/que-mide-el-ph.webp',seg:81.8,
- saltos:[["Qué hace un ácido", 8.3], ["La escala", 19.1], ["Cada número, diez veces", 26.4], ["Fuerte o débil", 38.6], ["Fuerte no es concentrado", 52.0], ["Neutralización", 57.8]],
+'que-mide-el-ph':{tit:"¿Qué mide el pH?",src:'assets/video/que-mide-el-ph.mp4',sub:'assets/video/que-mide-el-ph.vtt',img:'assets/video/que-mide-el-ph.webp',seg:84.6,
+ saltos:[["Qué hace un ácido", 8.5], ["La escala", 19.8], ["Cada número, diez veces", 27.4], ["Fuerte o débil", 40.5], ["Fuerte no es concentrado", 53.9], ["Neutralización", 59.6]],
  antes:{q:"el jugo de limón tiene un pH cercano a 2 y el café, a 5. ¿Cuántas veces más ácido, más o menos, crees que es el limón?",o:["3 veces.", "30 veces.", "1000 veces.", "No lo sé todavía."]},
  chk:[
   {q:"Con cal, un suelo pasa de pH 4 a pH 6. ¿Cuántas veces menor quedó la concentración de hidronio?",o:[
@@ -231,7 +231,7 @@ window.VIDEOS_DATOS={
   ["La pregunta", "Medio limón y una taza de café. En pantalla: Jugo de limón: pH 2,0 · Café: pH 5,0 · Valores redondeados · ¿Cuántas veces más ácido?", "El jugo de limón tiene un pH cercano a dos y el café, a cinco. ¿Es solo un poco más ácido? Vamos a ver."],
   ["Qué hace un ácido", "Una molécula de HCl entrega su hidrógeno a una de agua. Luego, un vaso en el que aumenta el hidronio y baja el pH de 3 a 2. En pantalla: Ácido: entrega H⁺ al agua · Cl⁻ · H₃O⁺: ion hidronio · Más concentración de H₃O⁺ → menor pH.", "Un ácido entrega iones hidrógeno al agua y se forma el ion hidronio. El pH indica qué tan concentrado está: a mayor concentración, menor pH."],
   ["La escala", "Una barra de colores de 0 a 14. En pantalla: La escala de pH (a 25 °C) · 7: neutro · Menor que 7: ácido (limón, café) · Mayor que 7: básico · Agua con jabón: cerca de 10.", "A veinticinco grados, el pH siete es neutro. Por debajo es ácido. Por encima es básico."],
-  ["Cada número es diez veces", "Cuatro recuadros con 1, 10, 100 y 1000 puntos rojos. En pantalla: pH 5: 1 · pH 4: × 10 · pH 3: × 100 · pH 2: × 1000 · Cada punto rojo es H₃O⁺, en el mismo volumen · Limón: unas 1000 veces más hidronio que el café.", "Cada número es diez veces. De cinco a cuatro, diez veces más hidronio. Hasta tres, cien. Hasta dos, mil. El limón tiene unas mil veces más hidronio que el café."],
+  ["Cada número es diez veces", "Cuatro recuadros con 1, 10, 100 y 1000 puntos rojos. En pantalla: pH 5: 1 · pH 4: × 10 · pH 3: × 100 · pH 2: × 1000 · Cada punto rojo es H₃O⁺, en el mismo volumen · Limón: unas 1000 veces más hidronio que el café.", "Cada número es diez veces. De cinco a cuatro, diez veces más hidronio. Cien veces hasta el tres. Mil veces hasta el dos. El limón tiene unas mil veces más hidronio que el café."],
   ["Fuerte o débil", "Dos vasos con cien moléculas de ácido cada uno. En el de ácido clorhídrico, casi todas entregan su hidrógeno; en el de ácido acético, una. En pantalla: Misma concentración · Fuerte: casi todas entregan H⁺ · Débil: cerca de 1 de cada 100.", "¿Y fuerte? No significa concentrado. En el ácido clorhídrico, casi todas las moléculas entregan su hidrógeno: es fuerte. En el del vinagre, solo unas pocas: es débil."],
   ["Fuerte no es concentrado", "Un vaso con muy poco ácido clorhídrico y otro con vinagre, que tiene más hidronio. En pantalla: HCl muy diluido, 0,0001 mol/L: pH 4,0 · Vinagre: pH 2,9 · Más ácido · Gris: ácido acético sin entregar su H⁺ (hay muchísimo más).", "Por eso, un ácido fuerte muy diluido puede ser menos ácido que un vinagre."],
   ["Neutralización", "Cinco hidronios se encuentran con cinco iones hidróxido y cada par forma dos moléculas de agua; queda un hidronio. En pantalla: H₃O⁺ + OH⁻ → 2 H₂O · El pH sube de 2,0 a 2,8 · Queda menos hidronio.", "Al agregar una base como el hidróxido de sodio, sus iones hidróxido reaccionan con el hidronio y forman agua. Queda menos hidronio y el pH sube: es la neutralización."],
@@ -263,5 +263,145 @@ window.VIDEOS_DATOS={
   ["Ley de Gay-Lussac", "Un recipiente cerrado sobre el fuego; hay más choques y sube el manómetro. En pantalla: Recipiente rígido · De 300 K a 600 K · De 1 atm a 2 atm · Volumen y cantidad de gas: constantes · T (K) × 2 → P × 2.", "Si el recipiente es rígido, el volumen no cambia. Los choques son más fuertes y más frecuentes, y sube la presión: ley de Gay-Lussac."],
   ["Siempre en kelvin", "Dos barras casi iguales, medidas desde 0 K. En pantalla: K = °C + 273 · 10 °C: 283 K · 20 °C: 293 K · No es el doble: solo 3,5 % más · Ejemplo de doble: 283 K → 566 K.", "Usa siempre kelvin. De diez a veinte grados Celsius la temperatura no se duplica: pasa de doscientos ochenta y tres a doscientos noventa y tres kelvin."],
   ["El paquete", "Los dos paquetes con flechas que muestran el empuje del aire de afuera, más cortas en Bogotá. En pantalla: Cartagena: 1 atm · Bogotá: 0,74 atm · La temperatura cambia poco · Menos presión afuera → el gas se expande (Boyle).", "En Bogotá, el aire de afuera empuja menos. El gas del paquete se expande y tensa el empaque: es la ley de Boyle."],
-  ["Ahora tú", "Una llanta en frío y la misma después del viaje, con el aire más caliente y las partículas más rápidas. En pantalla: En frío · Después del viaje: más caliente · El volumen casi no cambia · ¿Qué pasó con la presión?", "Ahora tú: después de un viaje largo, el aire de una llanta está más caliente y su volumen casi no cambia. ¿Qué pasó con la presión?"]]}
+  ["Ahora tú", "Una llanta en frío y la misma después del viaje, con el aire más caliente y las partículas más rápidas. En pantalla: En frío · Después del viaje: más caliente · El volumen casi no cambia · ¿Qué pasó con la presión?", "Ahora tú: después de un viaje largo, el aire de una llanta está más caliente y su volumen casi no cambia. ¿Qué pasó con la presión?"]]},
+'como-cambio-el-modelo-del-atomo':{tit:"¿Cómo sabemos cómo es un átomo?",src:'assets/video/como-cambio-el-modelo-del-atomo.mp4',sub:'assets/video/como-cambio-el-modelo-del-atomo.vtt',img:'assets/video/como-cambio-el-modelo-del-atomo.webp',seg:88.0,
+ saltos:[["Dalton", 10.3], ["Thomson", 18.8], ["Rutherford", 28.5], ["Bohr", 42.0], ["Modelo cuántico", 51.6], ["Resumen", 62.6]],
+ antes:{q:"¿por qué crees que ha cambiado tantas veces el dibujo del átomo?",o:["Porque nuevos experimentos no encajaban con el dibujo anterior.", "Porque los átomos han cambiado con el tiempo.", "Porque ahora podemos tomarle fotos por dentro.", "No lo sé todavía."]},
+ chk:[
+  {q:"Si la carga positiva estuviera repartida por todo el átomo, como pensó Thomson, ¿qué pasaría con las partículas alfa?",o:[
+   ["Pasarían casi derecho, y no rebotaría prácticamente ninguna.", "Correcto: una carga repartida empuja muy poco. Que algunas rebotaran mostró que la carga está concentrada en un núcleo."],
+   ["Rebotarían casi todas, porque la carga ocuparía todo el átomo.", "No: repartida en tanto espacio, la carga no alcanza a devolver una partícula tan rápida."],
+   ["Rebotarían unas pocas, igual que en el experimento real.", "No: esos rebotes son justo lo que el modelo de Thomson no explica."],
+   ["Se quedarían pegadas, porque la carga positiva las atraería.", "No: las partículas alfa son positivas; dos cargas positivas se repelen."]]},
+  {q:"¿Qué hecho explicó el modelo de Bohr y no el de Rutherford?",o:[
+   ["Que el hidrógeno emita solo ciertos colores.", "Correcto: cada color sale de un salto entre dos niveles de energía."],
+   ["Que el átomo tenga electrones con carga negativa.", "No: eso ya lo había mostrado Thomson."],
+   ["Que casi toda la masa esté en un núcleo pequeño.", "No: eso lo explicó Rutherford."],
+   ["Que las sustancias se combinen en proporciones fijas.", "No: eso lo explicaba Dalton."]]},
+  {q:"Un grupo mira con un prisma la luz de un tubo de helio. Ve líneas de color separadas, distintas de las del hidrógeno. ¿Qué conclusión apoya esto?",o:[
+   ["Que el helio tiene niveles de energía distintos de los del hidrógeno.", "Correcto: cada línea sale de un salto entre niveles, y las líneas son otras."],
+   ["Que en el helio el electrón puede tener cualquier energía.", "No: entonces se verían todos los colores seguidos, no líneas."],
+   ["Que los electrones del helio giran como planetas alrededor del núcleo.", "No: las líneas muestran energías, no el camino del electrón."],
+   ["Que el helio y el hidrógeno tienen los mismos niveles de energía.", "No: tendrían las mismas líneas."]]}],
+ trans:[
+  ["La pregunta", "Una caja cerrada que suena al agitarla. En pantalla: No podemos abrir un átomo para mirarlo · ¿Cómo sabemos cómo es?", "Una caja cerrada suena al agitarla. Sin abrirla, imaginas qué hay adentro. Así se construyeron los modelos del átomo: con pruebas."],
+  ["Dalton", "Bolas macizas de dos tamaños que se unen en grupos iguales. En pantalla: Dalton, 1808 · Bola maciza, indivisible · Proporciones fijas.", "Dalton propuso una bola maciza, indivisible. Explicaba por qué las sustancias se combinan en proporciones fijas."],
+  ["Thomson", "Un haz que se curva hacia la placa positiva; luego, una esfera positiva con electrones dentro. En pantalla: Thomson, 1897 · El haz se desvía hacia la placa positiva · Electrones dentro de una esfera positiva.", "Thomson desvió un haz hacia una placa positiva: había partículas negativas, los electrones. El átomo sí tenía partes."],
+  ["Rutherford", "Partículas alfa contra una lámina de oro: casi todas pasan derecho y muy pocas rebotan. En pantalla: Rutherford, 1911 · Casi todas pasan · Muy pocas rebotan · Núcleo pequeño y positivo (no está a escala).", "Rutherford analizó disparos de partículas alfa contra una lámina de oro. Casi todas pasaron y muy pocas rebotaron: hay un núcleo pequeño y positivo, y mucho espacio vacío."],
+  ["Bohr", "Cuatro líneas de color del hidrógeno; un electrón baja del nivel 3 al 2 y sale luz roja. En pantalla: Bohr, 1913 · Niveles de energía.", "El hidrógeno emite solo ciertos colores. Bohr lo explicó con niveles de energía: el electrón emite luz al bajar de uno a otro."],
+  ["Modelo cuántico", "Una nube de puntos alrededor del núcleo. En pantalla: Orbital: región donde es más probable encontrar el electrón · No es una órbita.", "Con más electrones, ese modelo fallaba. El actual no dibuja caminos: indica dónde es más probable encontrar el electrón. Es un orbital."],
+  ["Resumen", "Los cinco modelos en orden y, antes de cada uno, la prueba que lo originó. En pantalla: Proporciones fijas · Electrón · Lámina de oro · Líneas de color · Más electrones · Un modelo explica; no es una foto.", "Cada modelo cambió cuando una prueba no encajó. Un modelo no es una foto: es una explicación que sirve hasta donde la apoyan los experimentos."],
+  ["Ahora tú", "Partículas alfa que van hacia un átomo con la carga positiva repartida. En pantalla: ¿Rebotaría alguna?", "Ahora tú: si la carga positiva estuviera repartida por todo el átomo, como pensó Thomson, ¿rebotaría alguna partícula alfa?"]]},
+'donde-va-cada-electron':{tit:"¿Dónde va cada electrón?",src:'assets/video/donde-va-cada-electron.mp4',sub:'assets/video/donde-va-cada-electron.vtt',img:'assets/video/donde-va-cada-electron.webp',seg:77.5,
+ saltos:[["Niveles y orbitales", 7.3], ["Aufbau", 17.5], ["Pauli", 25.4], ["Hund", 32.2], ["El oxígeno", 45.4], ["Tabla periódica", 54.0]],
+ antes:{q:"¿cómo crees que se acomodan los electrones en un átomo?",o:["Todos juntos, en el mismo lugar.", "Primero donde hay menos energía.", "Al azar, donde haya espacio.", "No lo sé todavía."]},
+ chk:[
+  {q:"El nitrógeno termina en 2p³. ¿Cómo quedan esos tres electrones?",o:[
+   ["Uno en cada orbital: ↑ ↑ ↑", "Correcto: es la regla de Hund; se aparean solo cuando no quedan orbitales vacíos en el subnivel."],
+   ["Dos en un orbital y uno en otro: ↑↓ ↑ _", "No: todavía hay un orbital vacío, así que no se aparean."],
+   ["Los tres en el mismo orbital: ↑↓↑ _ _", "No: en un orbital caben máximo dos."],
+   ["Uno en cada orbital, con uno invertido: ↑ ↓ ↑", "No: cuando están solos, van con el mismo espín."]]},
+  {q:"El potasio tiene 19 electrones. ¿Dónde se ubica el último?",o:[
+   ["En 4s, porque tiene menos energía que 3d.", "Correcto: queda 1s² 2s² 2p⁶ 3s² 3p⁶ 4s¹."],
+   ["En 3d, porque el nivel 3 va antes que el 4.", "No: no manda el número del nivel, sino la energía; el 4s se llena antes."],
+   ["En 3p, porque allí todavía hay espacio.", "No: con 18 electrones, el 3p ya tiene sus seis."],
+   ["En 4p, porque es el subnivel de mayor energía.", "No: se llena primero lo de menor energía."]]},
+  {q:"El litio (termina en 2s¹), el sodio (3s¹) y el potasio (4s¹) reaccionan de forma parecida con el agua. ¿Qué conclusión apoyan estos datos?",o:[
+   ["Con igual número de electrones de valencia, reaccionan parecido.", "Correcto: los tres tienen uno en su último nivel."],
+   ["Con igual número total de electrones, reaccionan parecido.", "No: tienen 3, 11 y 19."],
+   ["Con el mismo nivel mayor ocupado, reaccionan parecido.", "No: sus niveles mayores son 2, 3 y 4."],
+   ["Con el último orbital completo, reaccionan parecido.", "No: en ese orbital s hay un solo electrón y caben dos."]]}],
+ trans:[
+  ["La pregunta", "El átomo de oxígeno, ocho electrones y casillas vacías. En pantalla: Oxígeno: 8 electrones · ¿Dónde va cada uno?", "El oxígeno tiene ocho electrones. No están en cualquier parte. ¿Cómo sabemos dónde va cada uno?"],
+  ["Niveles y orbitales", "El nivel 2 se abre en subniveles s y p, y estos en casillas. En pantalla: Nivel → subnivel → orbital · s: 1 orbital · p: 3 · d: 5 · f: 7.", "Cada nivel se divide en subniveles. El dos tiene s y p; más arriba aparecen d y f. Y cada subnivel tiene orbitales, que aquí son casillas."],
+  ["Aufbau", "Una escalera de energía que se llena de abajo hacia arriba. En pantalla: Primero la menor energía · 4s antes que 3d.", "Primera regla: se llena primero lo de menor energía. Por eso el 4s se llena antes que el 3d."],
+  ["Pauli", "Una casilla con dos flechas opuestas y otras dos tachadas. En pantalla: Máximo 2 por orbital · Con espines opuestos.", "Segunda regla: en cada orbital caben máximo dos electrones, y con espines opuestos."],
+  ["Hund", "Tres casillas p: llega un electrón a cada una y después se completan las parejas. En pantalla: Primero uno en cada orbital, con el mismo espín.", "Tercera regla: en un subnivel, primero va uno en cada orbital, todos con el mismo espín, y luego se completan las parejas. Como en un bus: cada quien ocupa un puesto vacío."],
+  ["El oxígeno", "Las casillas del oxígeno se llenan una a una. En pantalla: 1s² 2s² 2p⁴ · 2 + 2 + 4 = 8 · 2 electrones sin pareja.", "Llenemos el oxígeno: dos en 1s, dos en 2s y cuatro en 2p. Tres van solos y el cuarto forma pareja."],
+  ["En la tabla periódica", "La configuración del oxígeno y su ficha en la tabla. En pantalla: Nivel mayor: 2 → periodo 2 · 2 + 4 = 6 electrones de valencia · Grupo 16.", "Ahora léela. El nivel mayor es dos: está en el periodo dos. En ese nivel hay seis electrones de valencia: con ellos forma enlaces."],
+  ["Ahora tú", "Nitrógeno, con dos propuestas para sus tres electrones del 2p. En pantalla: 1s² 2s² 2p³ · Propuesta 1: una pareja y uno solo · Propuesta 2: uno en cada orbital.", "Ahora tú: el nitrógeno tiene siete electrones y termina en 2p³. ¿Cuál de las dos propuestas cumple las reglas?"]]},
+'por-que-se-balancea':{tit:"¿Por qué se balancea una ecuación?",src:'assets/video/por-que-se-balancea.mp4',sub:'assets/video/por-que-se-balancea.vtt',img:'assets/video/por-que-se-balancea.webp',seg:83.7,
+ saltos:[["La masa se conserva", 10.3], ["El subíndice no se toca", 19.4], ["El coeficiente", 28.9], ["El agua, balanceada", 37.8], ["Con aluminio", 48.9], ["Los pasos", 63.0]],
+ antes:{q:"en H₂ + O₂ → H₂O entran dos átomos de oxígeno y sale uno. ¿Qué crees que hay que hacer?",o:["Escribir H₂O₂ en lugar de H₂O.", "Nada: un oxígeno se destruye al arder.", "Poner más moléculas hasta que los átomos cuadren.", "No lo sé todavía."]},
+ chk:[
+  {q:"El metano arde: CH₄ + ? O₂ → CO₂ + 2 H₂O. ¿Cuántas moléculas de O₂ entran?",o:[
+   ["2, porque salen 4 átomos de oxígeno.", "Correcto: dos en el CO₂ y dos en las dos moléculas de agua."],
+   ["4, porque salen 4 átomos de oxígeno.", "No: cada molécula de O₂ ya trae dos átomos."],
+   ["3, porque el CO₂ tiene 2 y el H₂O tiene 1.", "No: hay dos moléculas de agua, y se cuentan átomos, no moléculas."],
+   ["1, porque el metano no tiene oxígeno.", "No: con una entran 2 átomos y salen 4."]]},
+  {q:"Para balancear N₂ + H₂ → NH₃, un estudiante escribe N₂ + H₂ → N₂H₂. ¿Cuál es el error?",o:[
+   ["Cambió la fórmula del producto, así que ya no es amoniaco.", "Correcto: se ajustan los coeficientes: N₂ + 3 H₂ → 2 NH₃."],
+   ["Los átomos no cuadran a los dos lados de la flecha.", "No: sí cuadran, pero en otra sustancia."],
+   ["Le faltó escribir el coeficiente 1 delante de cada fórmula.", "No: el coeficiente 1 no se escribe."],
+   ["Debió cambiar los subíndices de los reactivos.", "No: ninguna fórmula se cambia."]]},
+  {q:"Un grupo quema una astilla en un plato abierto y la ceniza pesa menos que la astilla. ¿Cómo comprueba si la masa se conserva?",o:[
+   ["Pesa todo en un recipiente cerrado con aire, antes y después de quemarla.", "Correcto: al arder se forman gases; en un plato abierto se van y la balanza no los cuenta."],
+   ["Repite la prueba con una astilla más grande en el plato abierto.", "No: los gases se seguirían escapando."],
+   ["Espera a que la ceniza se enfríe y la pesa tres veces.", "No: así mide mejor la ceniza, pero no los gases."],
+   ["Muele la ceniza para que no queden espacios con aire.", "No: molerla no trae de vuelta los gases que salieron."]]}],
+ trans:[
+  ["La pregunta", "Un globo con hidrógeno arde y quedan gotas de agua. En pantalla: H₂ + O₂ → H₂O · Oxígeno: entran 2, sale 1 · ¿A dónde fue el otro?", "El hidrógeno arde con el oxígeno y se forma agua. Escribe la ecuación y cuenta: entran dos oxígenos y sale uno. ¿Dónde está el otro?"],
+  ["La masa se conserva", "Una balanza en equilibrio, con las moléculas que entran a un lado y las que salen al otro. En pantalla: Los átomos no aparecen ni desaparecen: se reorganizan · Misma masa, si nada se escapa.", "En una reacción, los átomos no aparecen ni desaparecen: solo se unen de otra manera. Por eso la masa se conserva."],
+  ["El subíndice no se toca", "Una molécula de agua se convierte en una de agua oxigenada, tachada. En pantalla: H₂O: agua · H₂O₂: agua oxigenada · Cambiar el subíndice cambia la sustancia.", "¿Y si cambias el subíndice? No sirve: H₂O₂ ya no es agua, sino agua oxigenada. Las fórmulas no se tocan."],
+  ["El coeficiente", "Dos moléculas de agua con sus átomos contados. En pantalla: Coeficiente: cuántas moléculas · 2 H₂O: 4 H y 2 O.", "Lo que sí cambia es el coeficiente, el número de adelante. Dos moléculas de agua tienen cuatro hidrógenos y dos oxígenos."],
+  ["El agua, balanceada", "Se agregan moléculas hasta que el conteo cuadra. En pantalla: O: 2 = 2 · H: 2 ≠ 4, entonces 2 H₂ · 2 H₂ + O₂ → 2 H₂O · H: 4 = 4.", "Con dos aguas ya cuadra el oxígeno, pero faltan hidrógenos. Pon dos moléculas de hidrógeno: cuatro entran y cuatro salen. Está balanceada."],
+  ["Con aluminio", "El conteo del óxido de aluminio, paso a paso. En pantalla: 4 Al + 3 O₂ → 2 Al₂O₃ · O: 6 = 6 · Al: 4 = 4.", "Otra: aluminio con oxígeno. Entran oxígenos de a dos y salen de a tres. El seis sirve para ambos: tres moléculas de oxígeno y dos unidades de óxido. Se necesitan cuatro aluminios."],
+  ["Los pasos", "Tres tarjetas. En pantalla: 1 Cuenta los átomos de cada lado · 2 Ajusta los coeficientes · 3 Vuelve a contar.", "En resumen: cuenta los átomos de cada lado, ajusta solo los coeficientes y vuelve a contar."],
+  ["Ahora tú", "El metano se quema y produce dióxido de carbono y agua. En pantalla: CH₄ + ? O₂ → CO₂ + 2 H₂O · ¿Cuántas moléculas de O₂?", "Ahora tú: el gas natural arde. Del metano salen un dióxido de carbono y dos aguas. ¿Cuántas moléculas de oxígeno entran?"]]},
+'de-que-depende-la-velocidad':{tit:"¿De qué depende la velocidad de una reacción?",src:'assets/video/de-que-depende-la-velocidad.mp4',sub:'assets/video/de-que-depende-la-velocidad.vtt',img:'assets/video/de-que-depende-la-velocidad.webp',seg:86.4,
+ saltos:[["El choque efectivo", 9.6], ["Superficie y concentración", 18.4], ["Temperatura", 30.1], ["Catalizador", 39.6], ["Dos sentidos", 49.5], ["El equilibrio", 61.7]],
+ antes:{q:"¿por qué crees que una pastilla molida reacciona antes que una entera?",o:["Porque molida toca más agua a la vez.", "Porque molida hay más cantidad de pastilla.", "Porque al molerla cambia de sustancia.", "No lo sé todavía."]},
+ chk:[
+  {q:"¿Por qué la leche se daña más rápido a 28 °C que a 4 °C?",o:[
+   ["Porque hay más choques con energía suficiente.", "Correcto: a mayor temperatura, más partículas superan la energía de activación. Por eso van más rápido las reacciones de las bacterias que dañan la leche."],
+   ["Porque el calor baja la energía de activación.", "No: la temperatura no cambia la barrera; más partículas la superan. La baja un catalizador."],
+   ["Porque hay más partículas de leche en el vaso.", "No: la cantidad de leche es la misma."],
+   ["Porque el frío detiene por completo las reacciones.", "No: en la nevera también se daña, solo que más despacio."]]},
+  {q:"En un recipiente cerrado con N₂O₄ y NO₂ el color dejó de cambiar. ¿Qué ocurre adentro?",o:[
+   ["Las dos reacciones siguen, a la misma velocidad.", "Correcto: por eso las cantidades no cambian."],
+   ["Las dos reacciones se detuvieron al mismo tiempo.", "No: el equilibrio es dinámico."],
+   ["Solo sigue la reacción que forma el gas pardo.", "No: si fuera así, el color se oscurecería cada vez más."],
+   ["Las cantidades de los dos gases se igualaron.", "No: quedan constantes, pero no tienen que ser iguales."]]},
+  {q:"Un grupo quiere saber si calentar el agua acelera la reacción de la pastilla. ¿Qué debe hacer?",o:[
+   ["Cambiar solo la temperatura del agua y medir el tiempo.", "Correcto: igual masa, igual forma de la pastilla e igual cantidad de agua."],
+   ["Usar la molida en agua caliente y la entera en agua fría.", "No: cambian dos cosas y no se sabe cuál influyó."],
+   ["Usar dos pastillas en agua caliente y una sola en agua fría.", "No: la masa no sería la misma."],
+   ["Medir en los dos vasos cuánto gas sale al final.", "No: con igual masa sale el mismo gas; lo que cambia es el tiempo."]]}],
+ trans:[
+  ["La pregunta", "Dos vasos iguales: uno con media pastilla entera y otro con media pastilla molida. En pantalla: Misma masa, misma agua, misma temperatura · Molida: termina antes · ¿Por qué?", "La misma cantidad de antiácido, entera o molida, en la misma agua. La molida termina de burbujear antes. ¿Por qué?"],
+  ["El choque efectivo", "Tres choques entre partículas: uno con poca energía, uno con mala orientación y uno que forma una sustancia nueva. En pantalla: Energía suficiente + buena orientación.", "Para reaccionar, las partículas deben chocar con energía suficiente y buena orientación. Muchos choques no sirven."],
+  ["Superficie y concentración", "Un bloque entero frente a trozos, con las partículas de afuera resaltadas; luego dos cajas con pocas y muchas partículas. En pantalla: Más superficie · Más concentración · Más choques por segundo.", "Al moler, más partículas quedan expuestas. Y con mayor concentración hay más partículas en el mismo espacio. En los dos casos aumentan los choques por segundo."],
+  ["Temperatura", "Dos cajas, una fría y otra caliente; en la caliente destellan más choques. En pantalla: Más choques y, sobre todo, más con energía suficiente.", "Al calentar, las partículas van más rápido: hay más choques y, sobre todo, muchos más con la energía suficiente."],
+  ["Energía de activación y catalizador", "Una curva de energía en forma de loma y un camino más bajo. En pantalla: Energía de activación (Eₐ) · Con catalizador: menor Eₐ.", "Esa energía mínima se llama energía de activación. Un catalizador ofrece otro camino, con una barrera más baja, y no se gasta."],
+  ["Dos sentidos", "Una caja cerrada con N₂O₄ incoloro que pasa a NO₂ pardo, y dos barras de cantidades. En pantalla: Parte 2: el equilibrio · N₂O₄ ⇌ 2 NO₂ · Recipiente cerrado.", "Segunda parte: el equilibrio. Algunas reacciones van en los dos sentidos. En un recipiente cerrado, al principio cambian las cantidades y después dejan de cambiar."],
+  ["El equilibrio", "Las moléculas siguen cambiando en los dos sentidos y las barras quedan quietas. En pantalla: A la misma velocidad · Constantes, no necesariamente iguales.", "Eso es el equilibrio. Las reacciones no se detienen: van a la misma velocidad en los dos sentidos. Las cantidades quedan constantes, no necesariamente iguales."],
+  ["Ahora tú", "Un vaso de leche en la nevera y otro sobre la mesa. En pantalla: Nevera: 4 °C · Mesa: 28 °C · ¿Por qué se daña antes en la mesa?", "Ahora tú: la leche se daña antes sobre la mesa que en la nevera. Explícalo con los choques entre partículas."]]},
+'pila-y-electrolisis':{tit:"¿Cómo produce electricidad una pila?",src:'assets/video/pila-y-electrolisis.mp4',sub:'assets/video/pila-y-electrolisis.vtt',img:'assets/video/pila-y-electrolisis.webp',seg:86.3,
+ saltos:[["Oxidación y reducción", 9.5], ["La pila", 17.7], ["Ánodo y cátodo", 28.4], ["El puente salino", 38.0], ["Electrólisis", 46.9], ["Comparación", 57.3]],
+ antes:{q:"¿de dónde crees que sale la corriente de una pila?",o:["De electrones que ya venían guardados.", "De una reacción que ocurre adentro.", "Del ácido, que tiene electricidad.", "No lo sé todavía."]},
+ chk:[
+  {q:"Una lámina de zinc puesta en sulfato de hierro se cubre de hierro. Una reja de hierro cubierta de zinc se raya junto al mar. ¿Qué pasa?",o:[
+   ["El zinc se oxida primero y protege al hierro.", "Correcto: la prueba muestra que el zinc le entrega electrones al hierro; en la reja, el zinc hace de ánodo."],
+   ["El hierro se oxida primero, porque quedó descubierto.", "No: mientras quede zinc en contacto, es el zinc el que pierde electrones."],
+   ["Los dos se oxidan a la vez y con la misma facilidad.", "No: el zinc pierde electrones con más facilidad."],
+   ["Ninguno se oxida, porque el agua de mar no conduce.", "No: el agua de mar tiene iones y conduce muy bien."]]},
+  {q:"En una pila de zinc y cobre, el bombillo se apaga al quitar el puente salino. ¿Por qué?",o:[
+   ["Porque se acumula carga y los electrones dejan de fluir.", "Correcto: los iones del puente mantenían neutra cada solución."],
+   ["Porque los electrones pasaban por el puente hasta el cobre.", "No: los electrones van por el cable; por el puente pasan iones."],
+   ["Porque el puente era el que producía la corriente.", "No: la corriente sale de la reacción entre el zinc y el ion cobre."],
+   ["Porque la lámina de zinc se gasta de inmediato.", "No: la lámina sigue ahí; lo que se corta es el circuito."]]},
+  {q:"En una pila funcionando, un grupo cree que la lámina de zinc es el ánodo. ¿Qué medida lo apoya?",o:[
+   ["Que la lámina de zinc pierda masa con el tiempo.", "Correcto: al oxidarse, el zinc pasa a la solución como Zn²⁺."],
+   ["Que la lámina de zinc gane masa con el tiempo.", "No: ganaría masa si allí se depositara metal, como en el cátodo."],
+   ["Que la solución de zinc se caliente un poco.", "No: el calor no dice dónde ocurre la oxidación."],
+   ["Que el bombillo encienda más con dos pilas.", "No: eso no muestra qué lámina pierde electrones."]]}],
+ trans:[
+  ["La pregunta", "Una lámina de zinc en una solución azul se cubre de cobre y el azul se aclara. En pantalla: Zinc · Sulfato de cobre.", "Mete una lámina de zinc en una solución azul de sulfato de cobre. Se cubre de cobre y el azul se aclara. ¿Qué pasó?"],
+  ["Oxidación y reducción", "Un átomo de zinc entrega dos electrones a un ion cobre. En pantalla: Oxidación: Zn → Zn²⁺ + 2 e⁻ · Reducción: Cu²⁺ + 2 e⁻ → Cu.", "Cada átomo de zinc pierde dos electrones: se oxida. Cada ion cobre los gana: se reduce y queda como metal."],
+  ["La pila", "Zinc y cobre en dos vasos, unidos por un cable con un bombillo y por un puente salino. En pantalla: Los electrones van por el cable · Esto es una pila.", "Ahora separa el zinc y el cobre en dos vasos. Los electrones tienen que ir por un cable, y en el camino encienden un bombillo. Eso es una pila."],
+  ["Ánodo y cátodo", "La lámina de zinc adelgaza y la de cobre engrosa. En pantalla: Ánodo (−): oxidación, el zinc se gasta · Cátodo (+): reducción, el cobre crece.", "Donde ocurre la oxidación está el ánodo: el zinc se gasta. Donde ocurre la reducción está el cátodo: el cobre crece."],
+  ["El puente salino", "Iones que se mueven por el puente; al quitarlo, el bombillo se apaga. En pantalla: Pasan iones, no electrones · Sin puente salino, la pila se detiene.", "Por el puente salino pasan iones, no electrones. Evitan que se acumule carga en los vasos. Sin él, la pila se detiene."],
+  ["Electrólisis", "Una fuente conectada a dos láminas de cobre: una adelgaza y la otra engrosa. En pantalla: Necesita una fuente · Ánodo (+): adelgaza · Cátodo (−): engrosa.", "La electrólisis es al revés: una fuente de corriente obliga a ocurrir una reacción que no pasa sola. Así se purifica el cobre."],
+  ["Comparación", "Dos recuadros. En pantalla: Pila: energía química → eléctrica, ocurre sola · Electrólisis: energía eléctrica → química, necesita una fuente · En las dos: ánodo = oxidación, cátodo = reducción.", "Compara: la pila convierte energía química en eléctrica; la electrólisis, eléctrica en química. En las dos, en el ánodo hay oxidación y en el cátodo, reducción."],
+  ["Ahora tú", "Zinc en sulfato de hierro, que se cubre de hierro, y una reja de hierro cubierta de zinc y rayada, junto al mar. En pantalla: ¿Cuál metal se gasta primero?", "Ahora tú: una lámina de zinc en sulfato de hierro se cubre de hierro. Si una reja de hierro cubierta de zinc se raya junto al mar, ¿cuál metal se gasta primero?"]]}
 };

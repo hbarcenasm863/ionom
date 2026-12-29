@@ -4,6 +4,33 @@ Resumen de todo lo trabajado entre el **14 y el 21 de septiembre de 2026**, agru
 
 ---
 
+## 29 de diciembre (86) — Cinco videos nuevos y corrección de la voz de «pH»
+
+**Contexto.** El docente avisó que en el video del pH la voz no decía bien «pH». Además se terminaron los otros cinco videos de IonNom de la lista que aprobó.
+
+**Cambios.**
+- `ph.html`: se grabó de nuevo la voz; ahora dice «pe hache». También cambió la frase de las veces («Cien veces hasta el tres. Mil veces hasta el dos»), que se entendía «hasta dos mil».
+- `atomo.html`: «¿Cómo sabemos cómo es un átomo?». De Dalton al modelo cuántico, con la prueba que obligó a cada cambio.
+- `configuracion.html`: «¿Dónde va cada electrón?». Aufbau, Pauli y Hund, con el oxígeno como ejemplo.
+- `balanceo.html`: «¿Por qué se balancea una ecuación?». Contar átomos y cambiar coeficientes, nunca subíndices.
+- `velocidad.html`: velocidad de reacción (choques, superficie, concentración, temperatura, catalizador) y equilibrio.
+- `electroquimica.html`: la pila y la electrólisis lado a lado.
+- Cada uno lleva pregunta previa, saltos por parte, tres chequeos, subtítulos y transcripción. `assets/videos-datos.js` y `sw.js` (`ionom-v156`).
+
+**Auditoría.** Dos agentes expertos revisaron los guiones antes de grabar (ciencias naturales; Icfes, currículo del MEN y didáctica) y otros cuatro, en dos grupos, revisaron los videos cuadro por cuadro. Todas las claves de las preguntas son correctas. Se corrigió lo que señalaron:
+- Átomo: se desvían las partículas alfa que pasan cerca del núcleo; el electrón de Bohr baja una sola vez; el dibujo de Bohr ya no va tachado, porque sirve para el hidrógeno.
+- Balanceo: «Misma masa, si nada se escapa».
+- Velocidad: las partículas ya no usan los colores del MDEC y se explica qué significa cada destello.
+- Pila: el puente salino sale del todo antes de que se apague el bombillo.
+
+**Currículo.** Configuración, balanceo y electroquímica, DBA 10.3 (pila y electrólisis como profundización). Modelos atómicos y velocidad de reacción no tienen DBA propio: responden a Estándares Básicos de 10.° y 11.°.
+
+**Voz.** Desde aquí no se puede oír el audio: un programa lo transcribe y se compara con el guion. El docente da el visto bueno a la pronunciación.
+
+**Pasos manuales.** Ninguno.
+
+**Pendiente.** El docente revisa las vistas previas antes de publicar en `main`.
+
 ## 28 de diciembre (85) — Videos de los enlaces, el pH y las leyes de los gases
 
 **Contexto.** El docente aprobó hacer los 18 videos que faltaban en los tres sitios. Estos son los tres primeros de IonNom.
@@ -21,7 +48,7 @@ Resumen de todo lo trabajado entre el **14 y el 21 de septiembre de 2026**, agru
 
 **Currículo.** Enlaces, DBA 8.2 (repaso en 10.°); pH, DBA 9.2 y 10.3; gases, DBA 8.3.
 
-**Pasos manuales.** Ninguno. No se puede comprobar el audio de oído desde aquí: un programa lo transcribió y coincide con el guion; el docente da el visto bueno a la pronunciación.
+**Pasos manuales.** Ninguno. El programa que transcribe el audio había mostrado que «pH» se oía mal y se pasó por alto; el docente lo notó. Corregido en la entrada siguiente.
 
 
 ## 28 de diciembre (84) — Auditoría final y publicación de los videos
