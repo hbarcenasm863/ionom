@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ionom-v154';
+const CACHE_NAME = 'ionom-v155';
 const SCOPE = '/ionom/';
 const ASSETS_TO_CACHE = [
   '/ionom/index.html',
@@ -121,6 +121,9 @@ const ASSETS_TO_CACHE = [
   '/ionom/assets/video/tamano-de-los-atomos.webp',
   '/ionom/assets/video/que-tan-grande-es-un-mol.webp',
   '/ionom/assets/video/electrones-que-cambian-de-lugar.webp',
+  '/ionom/assets/video/por-que-se-unen-los-atomos.webp',
+  '/ionom/assets/video/que-mide-el-ph.webp',
+  '/ionom/assets/video/leyes-de-los-gases.webp',
   '/ionom/assets/fotos.js',
   '/ionom/assets/fotos-datos.js',
   '/ionom/banco.js',

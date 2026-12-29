@@ -4,6 +4,26 @@ Resumen de todo lo trabajado entre el **14 y el 21 de septiembre de 2026**, agru
 
 ---
 
+## 28 de diciembre (85) — Videos de los enlaces, el pH y las leyes de los gases
+
+**Contexto.** El docente aprobó hacer los 18 videos que faltaban en los tres sitios. Estos son los tres primeros de IonNom.
+
+**Cambios.**
+- `enlace.html`: «¿Por qué se unen los átomos?» (85 s). La sal se rompe con un golpe y el cobre no: de ahí salen los tres enlaces.
+- `ph.html`: «¿Qué mide el pH?» (82 s). Qué hace un ácido, por qué cada número es diez veces, y por qué «fuerte» no es «concentrado».
+- `gases.html`: «Las leyes de los gases» (88 s). Boyle, Charles y Gay-Lussac con partículas, siempre en kelvin, y el paquete de papas que se infla en Bogotá.
+- Cada uno lleva pregunta previa, saltos por parte, tres chequeos, subtítulos y transcripción. `assets/videos-datos.js` y `sw.js` (`ionom-v155`).
+
+**Auditoría.** Dos agentes expertos revisaron los guiones antes de grabar (ciencias naturales; Icfes, currículo del MEN y didáctica) y otros tres revisaron los videos terminados cuadro por cuadro. Las claves de los chequeos son correctas y ningún error impedía publicar. Lo corregido:
+- Enlaces: faltaban los dos pares libres del oxígeno; el sodio y el cloro llevan desde el comienzo los colores de catión y anión.
+- pH: el ácido del vinagre que no entrega su H⁺ se dibuja aparte y con su nota; el cloro pasa a Cl⁻ apenas suelta el H⁺.
+- Gases: los letreros de presión y volumen cambian solo cuando termina el cambio.
+
+**Currículo.** Enlaces, DBA 8.2 (repaso en 10.°); pH, DBA 9.2 y 10.3; gases, DBA 8.3.
+
+**Pasos manuales.** Ninguno. No se puede comprobar el audio de oído desde aquí: un programa lo transcribió y coincide con el guion; el docente da el visto bueno a la pronunciación.
+
+
 ## 28 de diciembre (84) — Auditoría final y publicación de los videos
 
 **Contexto.** El docente pidió que agentes expertos revisaran la información de los doce videos ya terminados y que, si estaba bien, se publicaran.

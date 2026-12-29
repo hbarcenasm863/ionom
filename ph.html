@@ -227,6 +227,7 @@ html{font-size:var(--base-fs)}
   <!-- ── ESCALA DE pH ── -->
   <div class="sect">
     <h2>La escala de pH: cada número es diez veces <button class="tts-btn" onclick="speakText(this)" data-text="La escala de pH va de cero a catorce. Lo más importante es que es logarítmica: si el pH baja una unidad, hay diez veces más iones hidrógeno. Mueve el control y observa cómo cambia la concentración y qué sustancias de tu casa tienen ese pH.">🔊 Escuchar</button></h2>
+    <div data-video="que-mide-el-ph"></div>
     <div class="meta">Al terminar podrás calcular el pH a partir de [H⁺] y decir cuántas veces más ácida es una sustancia que otra.</div>
     <p>El pH se define como <strong>pH = −log[H⁺]</strong>. Como es un logaritmo, <strong>bajar una unidad de pH significa diez veces más H⁺</strong>. A 25 °C también se cumple <strong>pH + pOH = 14</strong>.</p>
     <div class="calc">
@@ -517,6 +518,8 @@ document.getElementById('sue-ok').addEventListener('click',function(){var r=pars
   else{o.className='calc-out fail';o.innerHTML='🔎 Calcula 10 elevado a (5,8 − 4,6).';}});
 })();
 </script>
+<script src="assets/videos-datos.js"></script>
+<script src="assets/videos.js"></script>
 <script src="assets/toc.js"></script>
 <script src="assets/ionom-ui.js"></script>
 <script src="assets/fotos-datos.js"></script>

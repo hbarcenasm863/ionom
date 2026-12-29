@@ -179,5 +179,89 @@ window.VIDEOS_DATOS={
   ["La reacción completa", "Se repite varias veces; el azul se aclara; conteo de carga. En pantalla: Fe + Cu²⁺ → Fe²⁺ + Cu · Carga: +2 a cada lado · El azul se aclara.", "Siempre ocurren juntas: los electrones que uno pierde, el otro los gana. Como quedan menos iones cobre, el azul se aclara."],
   ["Agente reductor y agente oxidante", "Dos fichas. En pantalla: Fe: se oxida, es el agente reductor · Cu²⁺: se reduce, es el agente oxidante.", "El hierro entrega electrones y así reduce al cobre: es el agente reductor. El ion cobre los recibe y así oxida al hierro: es el agente oxidante."],
   ["Lo que no cambia", "El SO₄²⁻ sigue igual en la solución. En pantalla: SO₄²⁻: ion espectador · No participó el O₂ del aire.", "El sulfato no cambia: es un ion espectador. Y aquí no intervino el oxígeno del aire: oxidarse no siempre lo necesita."],
-  ["Ahora tú", "Lámina de zinc en solución de Cu²⁺. En pantalla: Zn + Cu²⁺ → Zn²⁺ + Cu · ¿Quién se oxida?", "Ahora tú: si cambiamos el clavo por una lámina de zinc, ¿quién se oxida y quién se reduce?"]]}
+  ["Ahora tú", "Lámina de zinc en solución de Cu²⁺. En pantalla: Zn + Cu²⁺ → Zn²⁺ + Cu · ¿Quién se oxida?", "Ahora tú: si cambiamos el clavo por una lámina de zinc, ¿quién se oxida y quién se reduce?"]]},
+'por-que-se-unen-los-atomos':{tit:"¿Por qué se unen los átomos?",src:'assets/video/por-que-se-unen-los-atomos.mp4',sub:'assets/video/por-que-se-unen-los-atomos.vtt',img:'assets/video/por-que-se-unen-los-atomos.webp',seg:84.5,
+ saltos:[["La regla del octeto", 10.1], ["Enlace iónico", 19.4], ["Enlace covalente", 28.6], ["Enlace metálico", 38.6], ["El golpe", 47.0], ["¿Conduce?", 59.5]],
+ antes:{q:"¿por qué crees que la sal se rompe con un golpe y el cobre no?",o:["Porque la sal es más blanda que el cobre.", "Porque sus partículas están unidas de otra manera.", "Porque la sal tiene menos átomos.", "No lo sé todavía."]},
+ chk:[
+  {q:"Una muestra sólida no conduce la corriente, disuelta en agua sí, y se rompe al golpearla. ¿Qué enlace tiene?",o:[
+   ["Iónico: sus iones quedan libres al disolverse.", "Correcto: en el sólido están fijos y por eso no conduce."],
+   ["Metálico: sus electrones quedan libres al disolverse.", "No: en un metal los electrones ya se mueven en el sólido; conduciría sin disolverlo."],
+   ["Covalente: sus átomos comparten iones al disolverse.", "No: en el enlace covalente se comparten electrones, no iones."],
+   ["Covalente: sus moléculas conducen al disolverse.", "No: las moléculas sin carga, como las del azúcar, no conducen."]]},
+  {q:"¿Por qué el cobre se puede aplastar sin romperse?",o:[
+   ["Porque los electrones móviles mantienen unidas las capas que se deslizan.", "Correcto: el enlace metálico no depende de que cada catión siga en el mismo sitio."],
+   ["Porque sus capas no se mueven cuando reciben un golpe.", "No: sí se deslizan; por eso cambia de forma."],
+   ["Porque sus átomos son más blandos que los de la sal.", "No: un átomo solo no es blando ni duro."],
+   ["Porque entre sus capas quedan frente a frente iones de carga opuesta.", "No: en el cobre no hay iones de carga opuesta, sino cationes y electrones móviles."]]},
+  {q:"Un grupo quiere saber si un sólido blanco es iónico o covalente. ¿Qué prueba le da más información?",o:[
+   ["Medir si conduce antes y después de disolverlo en agua.", "Correcto: el iónico conduce solo cuando sus iones se mueven."],
+   ["Observar si es blanco y si tiene brillo.", "No: hay sólidos blancos iónicos y covalentes, como la sal y el azúcar."],
+   ["Medir la masa de la muestra en una balanza.", "No: la masa depende de cuánta muestra hay."],
+   ["Comprobar si se disuelve en agua y cuánto tarda en hacerlo.", "No: la sal y el azúcar se disuelven, y el tiempo no dice qué enlace hay."]]}],
+ trans:[
+  ["El golpe", "Un martillo golpea un cristal de sal, que se parte en trozos, y un trozo de cobre, que queda más bajo y más ancho. En pantalla: Cristal de sal: se rompe · Trozo de cobre: se aplasta, no se rompe · ¿Por qué?", "Con el mismo golpe, un cristal de sal se rompe y un trozo de cobre se aplasta sin romperse. ¿Por qué? Mira cómo son por dentro."],
+  ["La regla del octeto", "Los símbolos del sodio, con un punto; del cloro, con siete, y del neón, con ocho. En pantalla: Electrones del último nivel · Neón: ya es estable solo · Regla del octeto: 8 electrones (el hidrógeno, 2).", "Los átomos se unen porque así quedan más estables. Muchos completan ocho electrones en su último nivel: es la regla del octeto."],
+  ["Enlace iónico", "El electrón del sodio pasa al cloro; el sodio se hace más pequeño y el cloro, más grande. Luego muchos iones forman una red en la que se alternan. En pantalla: Metal + no metal · Sodio: cede 1 · Cloro: recibe 1 · Na⁺ y Cl⁻: una red de iones, no moléculas.", "Enlace iónico: el sodio cede un electrón y el cloro lo recibe. Quedan iones de carga opuesta, que se atraen y forman una red."],
+  ["Enlace covalente", "Dos hidrógenos se acercan a un oxígeno y con cada uno queda un par de electrones en medio. En pantalla: No metal + no metal · Comparten electrones · Un par con cada hidrógeno · Molécula de H₂O.", "Enlace covalente: los átomos comparten electrones. En el agua, el oxígeno comparte un par con cada hidrógeno y forman una molécula."],
+  ["Enlace metálico", "Cationes de cobre en filas, con electrones que se mueven entre ellos. En pantalla: Metal + metal · Cationes de cobre: en su lugar · Electrones: se mueven · Un «mar de electrones» entre los cationes.", "Enlace metálico: los átomos aportan electrones que se mueven por todo el metal, como un mar entre los cationes."],
+  ["El golpe, por dentro", "En la sal, las capas de arriba se corren un lugar, quedan sodio con sodio y cloruro con cloruro, y las capas se separan. En el cobre, las capas se corren y siguen juntas, con electrones entre ellas. En pantalla: Cargas iguales: se repelen y se rompe · Las capas se deslizan y siguen unidas.", "Golpea la sal: una capa se corre, quedan frente a frente cargas iguales y se repelen. Golpea el cobre: las capas se deslizan y los electrones las mantienen unidas."],
+  ["¿Conduce la corriente?", "Cuatro circuitos con una pila y un bombillo. En pantalla: Sal sólida: no conduce · Sal disuelta: sí conduce · Azúcar disuelto: no conduce · Cobre: sí conduce.", "La sal sólida no conduce, porque sus iones están fijos; disuelta, sí. El azúcar disuelto no conduce: sus moléculas no tienen carga. El cobre conduce siempre."],
+  ["Ahora tú", "Un sólido desconocido y tres pruebas. En pantalla: Sólida: no conduce · Disuelta en agua: sí conduce · Al golpearla: se rompe · ¿Qué enlace tiene?", "Ahora tú: una muestra sólida no conduce, disuelta en agua sí, y se rompe al golpearla. ¿Qué enlace tiene?"]]},
+'que-mide-el-ph':{tit:"¿Qué mide el pH?",src:'assets/video/que-mide-el-ph.mp4',sub:'assets/video/que-mide-el-ph.vtt',img:'assets/video/que-mide-el-ph.webp',seg:81.8,
+ saltos:[["Qué hace un ácido", 8.3], ["La escala", 19.1], ["Cada número, diez veces", 26.4], ["Fuerte o débil", 38.6], ["Fuerte no es concentrado", 52.0], ["Neutralización", 57.8]],
+ antes:{q:"el jugo de limón tiene un pH cercano a 2 y el café, a 5. ¿Cuántas veces más ácido, más o menos, crees que es el limón?",o:["3 veces.", "30 veces.", "1000 veces.", "No lo sé todavía."]},
+ chk:[
+  {q:"Con cal, un suelo pasa de pH 4 a pH 6. ¿Cuántas veces menor quedó la concentración de hidronio?",o:[
+   ["100 veces.", "Correcto: son dos unidades, 10 × 10."],
+   ["2 veces.", "No: se restaron los pH, pero cada unidad vale diez veces."],
+   ["20 veces.", "No: son 10 × 10, no 10 + 10."],
+   ["1000 veces.", "No: eso corresponde a tres unidades."]]},
+  {q:"El ácido clorhídrico y el ácido acético tienen la misma concentración. ¿Por qué el clorhídrico tiene menor pH?",o:[
+   ["Porque casi todas sus moléculas se ionizan.", "Correcto: por eso forma más hidronio."],
+   ["Porque hay más moléculas de ácido disueltas.", "No: la concentración es la misma."],
+   ["Porque el acético no entrega hidrógeno al agua.", "No: sí entrega, pero solo unas pocas moléculas."],
+   ["Porque el acético libera iones hidróxido.", "No: eso lo hace una base como el NaOH."]]},
+  {q:"Un grupo quiere saber si la concentración del vinagre cambia el pH. ¿Qué experimento sirve?",o:[
+   ["Medir el pH de vinagre con tres concentraciones, a igual temperatura.", "Correcto: solo cambia la concentración."],
+   ["Medir el pH de vinagre, jugo de limón y gaseosa, a igual temperatura.", "No: cambia la sustancia, no solo la concentración."],
+   ["Medir tres veces el pH del mismo vinagre sin diluir.", "No: la concentración no cambia; no hay qué comparar."],
+   ["Medir el pH de vinagre con tres concentraciones, cada una a otra temperatura.", "No: cambian dos variables a la vez."]]}],
+ trans:[
+  ["La pregunta", "Medio limón y una taza de café. En pantalla: Jugo de limón: pH 2,0 · Café: pH 5,0 · Valores redondeados · ¿Cuántas veces más ácido?", "El jugo de limón tiene un pH cercano a dos y el café, a cinco. ¿Es solo un poco más ácido? Vamos a ver."],
+  ["Qué hace un ácido", "Una molécula de HCl entrega su hidrógeno a una de agua. Luego, un vaso en el que aumenta el hidronio y baja el pH de 3 a 2. En pantalla: Ácido: entrega H⁺ al agua · Cl⁻ · H₃O⁺: ion hidronio · Más concentración de H₃O⁺ → menor pH.", "Un ácido entrega iones hidrógeno al agua y se forma el ion hidronio. El pH indica qué tan concentrado está: a mayor concentración, menor pH."],
+  ["La escala", "Una barra de colores de 0 a 14. En pantalla: La escala de pH (a 25 °C) · 7: neutro · Menor que 7: ácido (limón, café) · Mayor que 7: básico · Agua con jabón: cerca de 10.", "A veinticinco grados, el pH siete es neutro. Por debajo es ácido. Por encima es básico."],
+  ["Cada número es diez veces", "Cuatro recuadros con 1, 10, 100 y 1000 puntos rojos. En pantalla: pH 5: 1 · pH 4: × 10 · pH 3: × 100 · pH 2: × 1000 · Cada punto rojo es H₃O⁺, en el mismo volumen · Limón: unas 1000 veces más hidronio que el café.", "Cada número es diez veces. De cinco a cuatro, diez veces más hidronio. Hasta tres, cien. Hasta dos, mil. El limón tiene unas mil veces más hidronio que el café."],
+  ["Fuerte o débil", "Dos vasos con cien moléculas de ácido cada uno. En el de ácido clorhídrico, casi todas entregan su hidrógeno; en el de ácido acético, una. En pantalla: Misma concentración · Fuerte: casi todas entregan H⁺ · Débil: cerca de 1 de cada 100.", "¿Y fuerte? No significa concentrado. En el ácido clorhídrico, casi todas las moléculas entregan su hidrógeno: es fuerte. En el del vinagre, solo unas pocas: es débil."],
+  ["Fuerte no es concentrado", "Un vaso con muy poco ácido clorhídrico y otro con vinagre, que tiene más hidronio. En pantalla: HCl muy diluido, 0,0001 mol/L: pH 4,0 · Vinagre: pH 2,9 · Más ácido · Gris: ácido acético sin entregar su H⁺ (hay muchísimo más).", "Por eso, un ácido fuerte muy diluido puede ser menos ácido que un vinagre."],
+  ["Neutralización", "Cinco hidronios se encuentran con cinco iones hidróxido y cada par forma dos moléculas de agua; queda un hidronio. En pantalla: H₃O⁺ + OH⁻ → 2 H₂O · El pH sube de 2,0 a 2,8 · Queda menos hidronio.", "Al agregar una base como el hidróxido de sodio, sus iones hidróxido reaccionan con el hidronio y forman agua. Queda menos hidronio y el pH sube: es la neutralización."],
+  ["Ahora tú", "Un suelo con plantas pequeñas y el mismo suelo con cal y plantas más altas. En pantalla: Suelo ácido: pH 4,0 · Con cal agrícola, CaCO₃: pH 6,0 · Datos de ejemplo · La cal también gasta H⁺ · ¿Cuántas veces menor quedó el H₃O⁺?", "Ahora tú: con cal, un suelo pasa de pH cuatro a pH seis. ¿Cuántas veces menor quedó el hidronio?"]]},
+'leyes-de-los-gases':{tit:"¿Por qué se infla el paquete de papas?",src:'assets/video/leyes-de-los-gases.mp4',sub:'assets/video/leyes-de-los-gases.vtt',img:'assets/video/leyes-de-los-gases.webp',seg:87.7,
+ saltos:[["Qué es la presión", 8.3], ["Boyle", 18.6], ["Charles", 29.6], ["Gay-Lussac", 42.5], ["Siempre en kelvin", 53.1], ["El paquete", 64.7]],
+ antes:{q:"un paquete de papas sellado en Cartagena llega más inflado a Bogotá. ¿Por qué crees que pasa?",o:["Porque afuera el aire empuja menos.", "Porque entra aire durante el viaje.", "Porque sus partículas de aire crecen.", "No lo sé todavía."]},
+ chk:[
+  {q:"Después de un viaje largo, el aire de una llanta está más caliente y su volumen casi no cambia. ¿Qué pasó con la presión?",o:[
+   ["Aumentó: hay más choques y son más fuertes.", "Correcto: es la ley de Gay-Lussac."],
+   ["Disminuyó: el aire caliente pesa menos.", "No: la cantidad de aire es la misma, y choca más."],
+   ["No cambió: hay la misma cantidad de aire.", "No: la presión también depende de la temperatura."],
+   ["Aumentó: las partículas de aire crecieron.", "Sí aumentó, pero no por eso: las partículas no cambian de tamaño."]]},
+  {q:"Un gas ocupa 4 L a 1 atm. Se comprime hasta 1 L sin cambiar la temperatura. ¿Cuál es su presión?",o:[
+   ["4 atm.", "Correcto: el volumen quedó en la cuarta parte y la presión se multiplicó por 4."],
+   ["0,25 atm.", "No: al reducir el volumen hay más choques, no menos."],
+   ["3 atm.", "No: los litros no se restan; 1 atm × 4 L = P × 1 L."],
+   ["1 atm.", "No: la temperatura no cambió, pero el volumen sí."]]},
+  {q:"En un cilindro con émbolo libre, a presión constante, se midió el volumen de un gas (datos de ejemplo): 2,0 L a 200 K; 3,0 L a 300 K; 4,0 L a 400 K. ¿Qué conclusión apoyan los datos?",o:[
+   ["El volumen es directamente proporcional a la temperatura en kelvin.", "Correcto: V ÷ T siempre da 0,01 L/K."],
+   ["El volumen es inversamente proporcional a la temperatura en kelvin.", "No: cuando la temperatura sube, el volumen también."],
+   ["El volumen se duplica cada vez que la temperatura sube 100 K.", "No: de 300 a 400 K pasa de 3,0 a 4,0 L."],
+   ["El volumen no depende de la temperatura del gas.", "No: pasó de 2,0 a 4,0 L."]]}],
+ trans:[
+  ["La pregunta", "Un paquete de papas viaja desde el mar hasta la montaña y llega más inflado. En pantalla: Cartagena: 0 m · Bogotá: 2600 m · Sellado · Más inflado · ¿Entró aire? No. ¿Qué pasó?", "Un paquete de papas sellado en Cartagena llega más inflado a Bogotá. Nadie le agregó aire. ¿Qué pasó?"],
+  ["Qué es la presión", "Una caja con partículas que se mueven y chocan contra las paredes; cada choque se marca con un destello. En pantalla: Mucho espacio entre partículas · Presión: choques contra las paredes.", "Un gas está formado por partículas muy separadas que se mueven sin parar. Al chocar con las paredes, las empujan: esa es la presión."],
+  ["Ley de Boyle", "Un émbolo baja hasta la mitad y el manómetro sube al doble. En pantalla: De 2 L a 1 L · De 1 atm a 2 atm · Temperatura y cantidad de gas: constantes · V ÷ 2 → P × 2.", "Reduce el volumen a la mitad, sin cambiar la temperatura. Hay el doble de choques contra cada parte de la pared y la presión se duplica: ley de Boyle."],
+  ["Ley de Charles", "Un cilindro sobre el fuego; las partículas van más rápido y el émbolo sube. En pantalla: De 300 K a 600 K · De 1 L a 2 L · Presión y cantidad de gas: constantes · Las partículas no crecen · T (K) × 2 → V × 2.", "Ahora calienta, con el émbolo libre. Las partículas van más rápido y empujan el émbolo: el volumen aumenta. No crecen ellas, sino el espacio que las separa: ley de Charles."],
+  ["Ley de Gay-Lussac", "Un recipiente cerrado sobre el fuego; hay más choques y sube el manómetro. En pantalla: Recipiente rígido · De 300 K a 600 K · De 1 atm a 2 atm · Volumen y cantidad de gas: constantes · T (K) × 2 → P × 2.", "Si el recipiente es rígido, el volumen no cambia. Los choques son más fuertes y más frecuentes, y sube la presión: ley de Gay-Lussac."],
+  ["Siempre en kelvin", "Dos barras casi iguales, medidas desde 0 K. En pantalla: K = °C + 273 · 10 °C: 283 K · 20 °C: 293 K · No es el doble: solo 3,5 % más · Ejemplo de doble: 283 K → 566 K.", "Usa siempre kelvin. De diez a veinte grados Celsius la temperatura no se duplica: pasa de doscientos ochenta y tres a doscientos noventa y tres kelvin."],
+  ["El paquete", "Los dos paquetes con flechas que muestran el empuje del aire de afuera, más cortas en Bogotá. En pantalla: Cartagena: 1 atm · Bogotá: 0,74 atm · La temperatura cambia poco · Menos presión afuera → el gas se expande (Boyle).", "En Bogotá, el aire de afuera empuja menos. El gas del paquete se expande y tensa el empaque: es la ley de Boyle."],
+  ["Ahora tú", "Una llanta en frío y la misma después del viaje, con el aire más caliente y las partículas más rápidas. En pantalla: En frío · Después del viaje: más caliente · El volumen casi no cambia · ¿Qué pasó con la presión?", "Ahora tú: después de un viaje largo, el aire de una llanta está más caliente y su volumen casi no cambia. ¿Qué pasó con la presión?"]]}
 };
