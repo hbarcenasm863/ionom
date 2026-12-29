@@ -29,7 +29,7 @@ Resumen de todo lo trabajado entre el **14 y el 21 de septiembre de 2026**, agru
 
 **Pasos manuales.** Ninguno.
 
-**Pendiente.** El docente revisa las vistas previas antes de publicar en `main`.
+**Publicación.** El docente recibió las vistas previas y pidió subir todo a `main`, también los dos videos de la entrada anterior.
 
 ## 28 de diciembre (85) — Videos de los enlaces, el pH y las leyes de los gases
 
