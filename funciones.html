@@ -624,7 +624,7 @@ html{font-size:var(--base-fs)}
       </div>
       <div class="pw-step">
         <div class="pw-head"><div class="pw-n an">3</div><div class="pw-title">Nombre Tradicional</div></div>
-        <div class="pw-body hidden" id="pw-1-b2">EO mayor → sufijo <strong>-ico</strong> → cu + prico = <em>cúprico</em><br><strong>Tradicional: óxido cúprico</strong><button class="pw-next-btn" id="pw-1-btn2" onclick="nextPWStep(1,2,4)">Siguiente →</button></div>
+        <div class="pw-body hidden" id="pw-1-b2">EO mayor → sufijo <strong>-ico</strong> → cupr- + -ico = <em>cúprico</em><br><strong>Tradicional: óxido cúprico</strong><button class="pw-next-btn" id="pw-1-btn2" onclick="nextPWStep(1,2,4)">Siguiente →</button></div>
       </div>
       <div class="pw-step">
         <div class="pw-head"><div class="pw-n oh">4</div><div class="pw-title">Stock y Sistemática</div></div>
@@ -684,7 +684,7 @@ html{font-size:var(--base-fs)}
           <div class="ctx-tag ind">Industria</div>
           <div class="ctx-formula">Fe₂O₃</div>
           <div class="ctx-name">Óxido de hierro (III) / Hematita</div>
-          <div class="ctx-use">Principal mineral del hierro. Colombia lo extrae en el Cerro Matoso (Córdoba) y en Paz de Río (Boyacá), donde funciona la única siderúrgica integrada del país.</div>
+          <div class="ctx-use">Principal mineral del hierro. Colombia lo extrae en Paz de Río (Boyacá), donde funciona la única siderúrgica integrada del país.</div>
         </div>
         <div class="ctx-card">
           <div class="ctx-tag bio">Salud</div>
@@ -700,7 +700,7 @@ html{font-size:var(--base-fs)}
         </div>
       </div>
     </div>
-      <div class="ex-complete" id="exc-ox-bas"><strong>🎉 ¡Ejercicio completo!</strong><p>Nominaste Fe₂O₃ en los tres sistemas. Continúa con el siguiente grupo funcional.</p></div>
+      <div class="ex-complete" id="exc-ox-bas"><strong>🎉 ¡Ejercicio completo!</strong><p>Nombraste Fe₂O₃ en los tres sistemas. Continúa con el siguiente grupo funcional.</p></div>
     </div>
   </div><!-- sec-0 -->
 
@@ -843,7 +843,7 @@ html{font-size:var(--base-fs)}
         </div>
       </div>
     </div>
-      <div class="ex-complete" id="exc-anhid"><strong>🎉 ¡Ejercicio completo!</strong><p>Nominaste P₂O₅ en los tres sistemas. ¡Excelente dominio de los anhídridos!</p></div>
+      <div class="ex-complete" id="exc-anhid"><strong>🎉 ¡Ejercicio completo!</strong><p>Nombraste P₂O₅ en los tres sistemas. ¡Excelente dominio de los anhídridos!</p></div>
     </div>
   </div><!-- sec-1 -->
 
@@ -881,9 +881,9 @@ html{font-size:var(--base-fs)}
       <h2>Reglas de nomenclatura</h2>
       <table class="tbl">
         <tr><th>Sistema</th><th>Regla</th><th>Ejemplo (NaH)</th></tr>
-        <tr><td><strong>Tradicional</strong></td><td>"hidruro de [metal]". Solo añadir EO en paréntesis si el metal tiene valencia variable.</td><td>hidruro de sodio</td></tr>
-        <tr><td><strong>Stock</strong></td><td>Igual que Tradicional para esta función.</td><td>hidruro de sodio</td></tr>
-        <tr><td><strong>Sistemática</strong></td><td>"[n]hidruro de [metal]" con prefijos. Para metales de valencia fija, los tres sistemas coinciden.</td><td>hidruro de sodio</td></tr>
+        <tr><td><strong>Tradicional</strong></td><td>"hidruro de [metal]". Si el metal tiene valencia variable: sufijo <em>-oso</em> (EO menor) o <em>-ico</em> (EO mayor), como hidruro ferroso.</td><td>hidruro de sodio</td></tr>
+        <tr><td><strong>Stock</strong></td><td>"hidruro de [metal] (EO en romano)". Sin paréntesis si la valencia es fija.</td><td>hidruro de sodio</td></tr>
+        <tr><td><strong>Sistemática</strong></td><td>"[n]hidruro de [metal]" con prefijos: CaH₂ es <em>dihidruro de calcio</em>.</td><td>hidruro de sodio</td></tr>
       </table>
     </div>
     <div class="sect">
@@ -925,8 +925,8 @@ html{font-size:var(--base-fs)}
           <div class="ex-fb"></div>
         </div>
         <div class="ex-step locked" data-s="2">
-          <div class="ex-step-hdr"><div class="ex-snum">3</div><div class="ex-q">Escribe el nombre de CaH₂ (igual en los tres sistemas para Ca).</div><span class="ex-done-mark">✓</span></div>
-          <div class="ex-write-row"><input class="ex-inp" type="text" placeholder="hidruro de ..." data-answers='["hidruro de calcio"]' data-fb="✓ Los tres sistemas coinciden: hidruro de calcio."><button class="ex-submit-btn" onclick="checkWriteStep('hidru',2)">Comprobar</button></div>
+          <div class="ex-step-hdr"><div class="ex-snum">3</div><div class="ex-q">Escribe el nombre Tradicional de CaH₂.</div><span class="ex-done-mark">✓</span></div>
+          <div class="ex-write-row"><input class="ex-inp" type="text" placeholder="hidruro de ..." data-answers='["hidruro de calcio"]' data-fb="✓ Tradicional y Stock: hidruro de calcio. Sistemática: dihidruro de calcio."><button class="ex-submit-btn" onclick="checkWriteStep('hidru',2)">Comprobar</button></div>
           <div class="ex-hint">Pista: hidruro de [nombre del metal]</div>
           <div class="ex-fb"></div>
         </div>
@@ -1099,13 +1099,13 @@ html{font-size:var(--base-fs)}
           <div class="ctx-tag col">🇨🇴 Flores</div>
           <div class="ctx-formula">HF (aq)</div>
           <div class="ctx-name">Ácido fluorhídrico</div>
-          <div class="ctx-use">Usado para grabar vidrio y en la industria de semiconductores. Colombia lo importa principalmente para el sector de flores de la Sabana de Bogotá, donde se aplica en tratamientos especiales de postcosecha.</div>
+          <div class="ctx-use">Usado para grabar vidrio y en la industria de semiconductores. Es muy peligroso: atraviesa la piel, así que solo lo manejan personas entrenadas.</div>
         </div>
         <div class="ctx-card">
-          <div class="ctx-tag bio">Piscicultura</div>
+          <div class="ctx-tag bio">Minería</div>
           <div class="ctx-formula">HCN (aq)</div>
           <div class="ctx-name">Ácido cianhídrico (cianuro de hidrógeno)</div>
-          <div class="ctx-use">Extremadamente tóxico. Usado ilegalmente en minería de oro. Ha contaminado ríos en el Pacífico colombiano; el gobierno y la ANM buscan erradicar su uso con alternativas de biominería.</div>
+          <div class="ctx-use">Extremadamente tóxico. En la minería de oro se usa una de sus sales, el cianuro de sodio (NaCN), que con un ácido libera HCN. El cianuro ha contaminado ríos en el Pacífico colombiano; el gobierno y la ANM buscan erradicar su uso con alternativas de biominería.</div>
         </div>
       </div>
     </div>
@@ -1354,7 +1354,7 @@ html{font-size:var(--base-fs)}
           <div class="ctx-tag col">🇨🇴 Minería</div>
           <div class="ctx-formula">HNO₃</div>
           <div class="ctx-name">Ácido nítrico</div>
-          <div class="ctx-use">Se usa en la minería de oro (agua regia = HNO₃ + HCl) y en la producción de fertilizantes nitrogenados. Su uso ilegal en producción de explosivos (ANFO) es monitoreado por la Policía Nacional de Colombia.</div>
+          <div class="ctx-use">Se usa en la minería de oro (agua regia = HNO₃ + HCl) y en la producción de fertilizantes nitrogenados. Con él se fabrica el nitrato de amonio, NH₄NO₃, un fertilizante de venta controlada en Colombia.</div>
         </div>
         <div class="ctx-card">
           <div class="ctx-tag bio">Salud</div>
@@ -1690,8 +1690,8 @@ html{font-size:var(--base-fs)}
         <tr><td><code>HCO₃⁻</code></td><td>bicarbonato</td><td>hidrogenocarbonato</td><td>H₂CO₃</td></tr>
         <tr><td><code>HSO₄⁻</code></td><td>bisulfato</td><td>hidrogenosulfato</td><td>H₂SO₄</td></tr>
         <tr><td><code>HSO₃⁻</code></td><td>bisulfito</td><td>hidrogenosulfito</td><td>H₂SO₃</td></tr>
-        <tr><td><code>H₂PO₄⁻</code></td><td>fosfato ácido (dihidro)</td><td>dihidrogenofosfato</td><td>H₃PO₄</td></tr>
-        <tr><td><code>HPO₄²⁻</code></td><td>fosfato ácido</td><td>hidrogenofosfato</td><td>H₃PO₄</td></tr>
+        <tr><td><code>H₂PO₄⁻</code></td><td>fosfato diácido</td><td>dihidrogenofosfato</td><td>H₃PO₄</td></tr>
+        <tr><td><code>HPO₄²⁻</code></td><td>fosfato monoácido</td><td>hidrogenofosfato</td><td>H₃PO₄</td></tr>
         <tr><td><code>HCrO₄⁻</code></td><td>—</td><td>hidrogenocromato</td><td>H₂CrO₄</td></tr>
       </table>
     </div>
@@ -1699,7 +1699,7 @@ html{font-size:var(--base-fs)}
       <h2>Reglas de nomenclatura</h2>
       <table class="tbl">
         <tr><th>Sistema</th><th>Regla</th><th>Ejemplo (NaHCO₃)</th></tr>
-        <tr><td><strong>Tradicional</strong></td><td>Prefijo <strong>bi-</strong> para aniones con 1H de ácido diprót. Para H₃PO₄: "fosfato ácido de" o "dihidrogenofosfato".</td><td>bicarbonato de sodio</td></tr>
+        <tr><td><strong>Tradicional</strong></td><td>Prefijo <strong>bi-</strong> para los aniones que conservan 1 H de un ácido diprótico. Con H₃PO₄: "fosfato monoácido de" (queda 1 H) o "fosfato diácido de" (quedan 2 H).</td><td>bicarbonato de sodio</td></tr>
         <tr><td><strong>Stock</strong></td><td><strong>hidrogeno-</strong> (o <strong>dihidrogeno-</strong>) + nombre del oxoanión + "de" + metal (con romano si EO variable).</td><td>hidrogenocarbonato de sodio</td></tr>
         <tr><td><strong>Sistemática</strong></td><td>Igual que Stock; se pueden añadir prefijos de cantidad.</td><td>hidrogenocarbonato de sodio</td></tr>
       </table>
@@ -1710,8 +1710,8 @@ html{font-size:var(--base-fs)}
         <tr><th>Fórmula</th><th>Tradicional</th><th>Stock</th><th>Sistemática</th></tr>
         <tr><td><code>NaHCO₃</code></td><td>bicarbonato de sodio</td><td>hidrogenocarbonato de sodio</td><td>hidrogenocarbonato de sodio</td></tr>
         <tr><td><code>NaHSO₄</code></td><td>bisulfato de sodio</td><td>hidrogenosulfato de sodio</td><td>hidrogenosulfato de sodio</td></tr>
-        <tr><td><code>NaH₂PO₄</code></td><td>dihidrogenofosfato de sodio</td><td>dihidrogenofosfato de sodio</td><td>dihidrogenofosfato de sodio</td></tr>
-        <tr><td><code>Na₂HPO₄</code></td><td>fosfato ácido de disodio</td><td>hidrogenofosfato de sodio</td><td>hidrogenofosfato de disodio</td></tr>
+        <tr><td><code>NaH₂PO₄</code></td><td>fosfato diácido de sodio</td><td>dihidrogenofosfato de sodio</td><td>dihidrogenofosfato de sodio</td></tr>
+        <tr><td><code>Na₂HPO₄</code></td><td>fosfato monoácido de sodio</td><td>hidrogenofosfato de sodio</td><td>hidrogenofosfato de disodio</td></tr>
         <tr><td><code>Fe(HCO₃)₂</code></td><td>bicarbonato ferroso</td><td>hidrogenocarbonato de hierro (II)</td><td>dihidrogenocarbonato de hierro</td></tr>
       </table>
     </div>
@@ -1987,7 +1987,7 @@ var REACT_DATA = {
     goSection: 1,
     reactions: [
       'S + O<sub>2</sub> → SO<sub>2</sub>',
-      '2S + 3O<sub>2</sub> → 2SO<sub>3</sub>',
+      '2SO<sub>2</sub> + O<sub>2</sub> → 2SO<sub>3</sub> (con catalizador V<sub>2</sub>O<sub>5</sub>)',
       'P<sub>4</sub> + 5O<sub>2</sub> → 2P<sub>2</sub>O<sub>5</sub>'
     ]
   },
@@ -2063,7 +2063,7 @@ var REACT_DATA = {
     reactions: [
       'H<sub>2</sub> + Cl<sub>2</sub> → 2HCl',
       'H<sub>2</sub> + S → H<sub>2</sub>S',
-      '3H<sub>2</sub> + N<sub>2</sub> → 2NH<sub>3</sub>'
+      'H<sub>2</sub> + Br<sub>2</sub> → 2HBr'
     ]
   },
   'sal-bin': {
@@ -2188,19 +2188,19 @@ const MAYER_DATA = [
    chainType:'metal', element:'Fe', eo:'+3',
    steps:[
      {label:'El metal', highlight:'A',
-      text:'El hierro (Fe) tiene estado de oxidaci\xF3n +3. Cuando reacciona con el ox\xEDgeno del aire, cada Fe cede 3 electrones y cada O los capta (EO = −2). Por la regla de cruce de valencias: \xBFcu\xE1ntos Fe y cu\xE1ntos O necesitamos para que la carga total sea 0?',
+      text:'El hierro (Fe) tiene estado de oxidaci\xF3n +3. Al unirse con el ox\xEDgeno, cada Fe queda como Fe\xB3⁺ y cada O como O\xB2⁻. \xBFcu\xE1ntos Fe y cu\xE1ntos O necesitamos para que la carga total sea 0?',
       speak:'El hierro tiene estado de oxidaci\xF3n m\xE1s tres. Reacciona con ox\xEDgeno que siempre tiene menos dos. Cruzamos las valencias: dos hierros y tres ox\xEDgenos. El resultado es el \xF3xido de hierro tres, Fe dos O tres.'},
      {label:'\xD3xido b\xE1sico', highlight:'A',
-      text:'Cruzamos: 3 (EO del O) → sub\xEDndice del Fe; 2 (EO del Fe) → sub\xEDndice del O. Resultado: Fe₂O₃. Es un \xF3xido b\xE1sico porque el Fe es un metal.',
-      speak:'Aplicamos la regla de cruce: el tres del ox\xEDgeno va al hierro, el dos del hierro va al ox\xEDgeno. Obtenemos Fe dos O tres, el \xF3xido de hierro tres, tambi\xE9n llamado \xF3xido f\xE9rrico en nomenclatura tradicional.'},
+      text:'Cruzamos: el 2 del O\xB2⁻ pasa a ser sub\xEDndice del Fe y el 3 del Fe\xB3⁺, sub\xEDndice del O. Resultado: Fe₂O₃. Comprueba: 2(+3) + 3(−2) = 0. Es un \xF3xido b\xE1sico porque el Fe es un metal.',
+      speak:'Aplicamos la regla de cruce: el dos del ox\xEDgeno va al hierro y el tres del hierro va al ox\xEDgeno. Obtenemos Fe dos O tres, el \xF3xido de hierro tres, tambi\xE9n llamado \xF3xido f\xE9rrico en nomenclatura tradicional.'},
      {label:'Hidrataci\xF3n → Base', highlight:'B',
-      text:'Fe₂O₃ + H₂O → Fe(OH)₃. El \xF3xido b\xE1sico reacciona con agua y el ox\xEDgeno captura el hidr\xF3geno formando grupos OH⁻. El cati\xF3n Fe\xB3⁺ queda rodeado de 3 hidr\xF3xidos.',
+      text:'En la cadena: Fe₂O₃ + 3 H₂O → 2 Fe(OH)₃. Cada Fe\xB3⁺ se combina con 3 OH⁻. Ojo: en la pr\xE1ctica el Fe₂O₃ casi no reacciona con el agua; el Fe(OH)₃ se prepara con una sal de hierro (III) y NaOH.',
       speak:'Cuando el \xF3xido b\xE1sico reacciona con agua, se forma el hidr\xF3xido. El Fe tres m\xE1s se combina con tres grupos O H menos. Resultado: Fe O H tres, hidr\xF3xido de hierro tres, o hidr\xF3xido f\xE9rrico.'},
      {label:'Neutralizaci\xF3n → Sal', highlight:'C',
-      text:'Fe(OH)₃ + HNO₃ → Fe(NO₃)₃ + H₂O. La base (hidr\xF3xido) reacciona con un \xE1cido ox\xE1cido. El cati\xF3n Fe\xB3⁺ se combina con el ani\xF3n NO₃⁻. Por cruce de cargas: 1 Fe\xB3⁺ + 3 NO₃⁻ → Fe(NO₃)₃.',
+      text:'Fe(OH)₃ + 3 HNO₃ → Fe(NO₃)₃ + 3 H₂O. La base (hidr\xF3xido) reacciona con un \xE1cido ox\xE1cido. El cati\xF3n Fe\xB3⁺ se combina con el ani\xF3n NO₃⁻. Por cruce de cargas: 1 Fe\xB3⁺ + 3 NO₃⁻ → Fe(NO₃)₃.',
       speak:'La base reacciona con el \xE1cido n\xEDtrico. El Fe tres m\xE1s se combina con tres nitratos. Resultado: Fe entre par\xE9ntesis N O tres sub\xEDndice tres. Nitrato de hierro tres, o nitrato f\xE9rrico.'},
      {label:'Resumen', highlight:'all',
-      text:'\xA1Cadena completa! Fe⁺\xB3 → Fe₂O₃ (\xF3xido b\xE1sico) → Fe(OH)₃ (hidr\xF3xido) → Fe(NO₃)₃ (sal oxigenada). Cada paso conserva el estado de oxidaci\xF3n del metal.',
+      text:'\xA1Cadena completa! Fe → Fe₂O₃ (\xF3xido b\xE1sico) → Fe(OH)₃ (hidr\xF3xido) → Fe(NO₃)₃ (sal oxigenada). Cada paso conserva el estado de oxidaci\xF3n del metal.',
       speak:'Repasemos toda la cadena del hierro tres. Primero el \xF3xido b\xE1sico Fe dos O tres. Luego el hidr\xF3xido Fe O H tres. Y finalmente la sal, nitrato de hierro tres. El estado de oxidaci\xF3n del hierro se mantiene en m\xE1s tres en toda la cadena.'}
    ],
    chainFormulas:{A:'Fe₂O₃', B:'Fe(OH)₃', C:'Fe(NO₃)₃', reagent2:'H₂O', reagent3:'HNO₃'}
@@ -2210,19 +2210,19 @@ const MAYER_DATA = [
    chainType:'nm', element:'S', eo:'+6',
    steps:[
      {label:'El no metal', highlight:'A',
-      text:'El azufre (S) con estado de oxidaci\xF3n +6 reacciona con O\xB2⁻. Cruce de valencias: 6 (EO del S) ↔ 2 (EO del O) → SO₃. Es un anh\xEDdrido porque S es un no metal.',
+      text:'El azufre (S) forma con el ox\xEDgeno un \xF3xido en el que su EO es +6. Cruce: S₂O₆, que se simplifica a SO₃. Es un anh\xEDdrido porque S es un no metal.',
       speak:'El azufre con estado de oxidaci\xF3n m\xE1s seis reacciona con el ox\xEDgeno. Cruzamos seis y dos, simplificando: un azufre y tres ox\xEDgenos. Obtenemos SO tres, el tri\xF3xido de azufre o anh\xEDdrido sulf\xFArico.'},
      {label:'Anh\xEDdrido', highlight:'A',
       text:'SO₃ es el anh\xEDdrido sulf\xFArico. "Anh\xEDdrido" significa "sin agua". Cuando se hidrata, formar\xE1 el \xE1cido correspondiente.',
       speak:'S O tres es el anh\xEDdrido sulf\xFArico. El nombre viene del \xE1cido sulf\xFArico sin agua. En nomenclatura sistem\xE1tica se llama tri\xF3xido de azufre.'},
      {label:'Hidrataci\xF3n → \xC1cido', highlight:'B',
-      text:'SO₃ + H₂O → H₂SO₄. El anh\xEDdrido reacciona con agua: el ox\xEDgeno del SO₃ atrae los hidr\xF3genos del agua. El resultado es el \xE1cido sulf\xFArico, uno de los m\xE1s importantes en la industria.',
+      text:'SO₃ + H₂O → H₂SO₄. El anh\xEDdrido se une con el agua: todos los \xE1tomos de las dos mol\xE9culas quedan en una sola. El resultado es el \xE1cido sulf\xFArico, uno de los m\xE1s importantes en la industria.',
       speak:'Cuando SO tres reacciona con agua, obtenemos H dos SO cuatro. El \xE1cido sulf\xFArico. Es uno de los \xE1cidos m\xE1s fuertes y usados en la industria qu\xEDmica colombiana.'},
      {label:'Neutralizaci\xF3n → Sal', highlight:'C',
-      text:'H₂SO₄ + NaOH → Na₂SO₄ + H₂O. El \xE1cido sulf\xFArico reacciona con la sosa (NaOH). El ani\xF3n SO₄\xB2⁻ se combina con Na⁺: por cruce de cargas, 2 Na⁺ + 1 SO₄\xB2⁻ → Na₂SO₄.',
+      text:'H₂SO₄ + 2 NaOH → Na₂SO₄ + 2 H₂O. El \xE1cido sulf\xFArico reacciona con la sosa (NaOH). El ani\xF3n SO₄\xB2⁻ se combina con Na⁺: por cruce de cargas, 2 Na⁺ + 1 SO₄\xB2⁻ → Na₂SO₄.',
       speak:'El \xE1cido sulf\xFArico reacciona con el hidr\xF3xido de sodio. El sulfato S O cuatro menos dos, se combina con dos sodios Na m\xE1s. Resultado: Na dos SO cuatro, sulfato de sodio. Se usa en detergentes y papel.'},
      {label:'Resumen', highlight:'all',
-      text:'\xA1Cadena completa! S⁺⁶ → SO₃ (anh\xEDdrido) → H₂SO₄ (\xE1cido ox\xE1cido) → Na₂SO₄ (sal oxigenada). En la cadena del no metal, el \xE1cido aparece antes de la sal.',
+      text:'\xA1Cadena completa! S → SO₃ (anh\xEDdrido) → H₂SO₄ (\xE1cido ox\xE1cido) → Na₂SO₄ (sal oxigenada). En la cadena del no metal, el \xE1cido aparece antes de la sal.',
       speak:'Cadena del azufre seis. Anh\xEDdrido SO tres, luego \xE1cido sulf\xFArico H dos SO cuatro, y finalmente sulfato de sodio Na dos SO cuatro. El camino del no metal pasa por el \xE1cido antes de llegar a la sal.'}
    ],
    chainFormulas:{A:'SO₃', B:'H₂SO₄', C:'Na₂SO₄', reagent2:'H₂O', reagent3:'NaOH'}
@@ -2235,8 +2235,8 @@ const MAYER_DATA = [
       text:'El calcio (Ca\xB2⁺) reacciona con hidr\xF3geno. En los hidruros met\xE1licos, el H act\xFAa como H⁻ (EO = −1). Por cruce: Ca\xB2⁺ + 2H⁻ → CaH₂.',
       speak:'En el hidruro met\xE1lico, el hidr\xF3geno act\xFAa como hidruro, con carga negativa uno. El calcio m\xE1s dos se combina con dos hidruros. Resultado: Ca H dos, hidruro de calcio.'},
      {label:'Nomenclatura', highlight:'A',
-      text:'CaH₂: "hidruro de calcio" en los 3 sistemas (el nombre no cambia porque Ca tiene valencia fija +2). Diferente del HCl(aq) = \xE1cido clorh\xEDdrico donde H es H⁺.',
-      speak:'El hidruro de calcio se llama igual en los tres sistemas de nomenclatura porque el calcio tiene valencia fija m\xE1s dos. Hidruro de calcio en tradicional, en Stock y en sistem\xE1tica.'},
+      text:'CaH₂: "hidruro de calcio" en Tradicional y Stock (Ca tiene valencia fija +2) y "dihidruro de calcio" en Sistem\xE1tica. Diferente del HCl(aq) = \xE1cido clorh\xEDdrico donde H es H⁺.',
+      speak:'En tradicional y en Stock se llama hidruro de calcio, porque el calcio tiene valencia fija m\xE1s dos. En sistem\xE1tica se cuentan los hidr\xF3genos: dihidruro de calcio.'},
      {label:'Uso e importancia', highlight:'A',
       text:'CaH₂ reacciona violentamente con el agua: CaH₂ + 2H₂O → Ca(OH)₂ + 2H₂↑. Se usa para generar hidr\xF3geno en campo y como agente desecante en laboratorio.',
       speak:'El hidruro de calcio reacciona con agua y produce hidr\xF3geno gaseoso e hidr\xF3xido de calcio. Por eso se usa para generar hidr\xF3geno en campo y como secante en laboratorio. \xA1Cuidado con la humedad!'},
@@ -2272,7 +2272,7 @@ const MAYER_DATA = [
      {label:'\xD3xido b\xE1sico del Na', highlight:'A',
       text:'El sodio (Na⁺) reacciona con O\xB2⁻ → Na₂O (\xF3xido de sodio). Aqu\xED 2 Na⁺ y 1 O\xB2⁻ equilibran las cargas.',
       speak:'El sodio con carga m\xE1s uno, al reaccionar con ox\xEDgeno carga menos dos, forma el \xF3xido de sodio Na dos O. Son necesarios dos sodios para equilibrar la carga de un ox\xEDgeno.'},
-     {label:'Na₂O + H₂O → NaOH', highlight:'B',
+     {label:'Na₂O + H₂O → 2 NaOH', highlight:'B',
       text:'Na₂O + H₂O → 2 NaOH. Es la reacci\xF3n de hidrataci\xF3n del \xF3xido b\xE1sico. Resulta el hidr\xF3xido de sodio (sosa c\xE1ustica), una base fuerte muy importante en la industria.',
       speak:'El \xF3xido de sodio reacciona con agua y produce hidr\xF3xido de sodio, N A O H. La sosa c\xE1ustica es una de las bases m\xE1s usadas en la industria, en la fabricaci\xF3n de jab\xF3n, papel y pl\xE1sticos.'},
      {label:'Nomenclatura de bases', highlight:'B',
@@ -2295,16 +2295,16 @@ const MAYER_DATA = [
       text:'El nitr\xF3geno (N) con EO +5 forma N₂O₅ (anh\xEDdrido n\xEDtrico). Cruce: 5 (EO del N) ↔ 2 (EO del O) → N₂O₅.',
       speak:'El nitr\xF3geno con estado de oxidaci\xF3n m\xE1s cinco forma el anh\xEDdrido n\xEDtrico, N dos O cinco. Cruzamos cinco y dos: dos nitr\xF3genos y cinco ox\xEDgenos. Es el anh\xEDdrido que corresponde al \xE1cido n\xEDtrico.'},
      {label:'\xC1cido n\xEDtrico', highlight:'B',
-      text:'N₂O₅ + H₂O → 2 HNO₃. El anh\xEDdrido se hidrata: el ox\xEDgeno del N₂O₅ se combina con el H del agua. HNO₃ = \xE1cido n\xEDtrico. El ani\xF3n NO₃⁻ es el nitrato.',
+      text:'N₂O₅ + H₂O → 2 HNO₃. El anh\xEDdrido se une con el agua y forma dos mol\xE9culas de \xE1cido. HNO₃ = \xE1cido n\xEDtrico. El ani\xF3n NO₃⁻ es el nitrato.',
       speak:'El anh\xEDdrido n\xEDtrico reacciona con agua y forma dos mol\xE9culas de \xE1cido n\xEDtrico H N O tres. El ani\xF3n del \xE1cido n\xEDtrico es el nitrato, N O tres menos. Este \xE1cido es clave en la fabricaci\xF3n de fertilizantes.'},
      {label:'Nomenclatura de \xE1cidos ox\xE1cidos', highlight:'B',
-      text:'Los oxo\xE1cidos se nombran "\xE1cido + nombre del oxoani\xF3n". HNO₃: nitrato → \xE1cido n\xEDtrico. H₂SO₄: sulfato → \xE1cido sulf\xFArico. HClO₄: perclorato → \xE1cido percl\xF3rico.',
+      text:'El nombre del \xE1cido sale del oxoani\xF3n: -ato cambia a -ico e -ito cambia a -oso. HNO₃: nitrato → \xE1cido n\xEDtrico. H₂SO₄: sulfato → \xE1cido sulf\xFArico. HClO₄: perclorato → \xE1cido percl\xF3rico.',
       speak:'El nombre del \xE1cido ox\xE1cido viene del oxoani\xF3n. Si el ani\xF3n termina en ato, el \xE1cido termina en ico. Si el ani\xF3n termina en ito, el \xE1cido termina en oso. Por eso el nitrato da \xE1cido n\xEDtrico y el nitrito da \xE1cido nitroso.'},
      {label:'Sales oxigenadas', highlight:'C',
       text:'HNO₃ + KOH → KNO₃ + H₂O. El ani\xF3n NO₃⁻ + K⁺ → KNO₃ (nitrato de potasio / salitre). Esta sal es el fertilizante m\xE1s usado en la floricultura de la Sabana de Bogot\xE1.',
       speak:'El \xE1cido n\xEDtrico reacciona con el hidr\xF3xido de potasio y forma nitrato de potasio, K N O tres, m\xE1s agua. El nitrato de potasio se llama salitre y es fundamental en los fertilizantes usados en los cultivos de flores de la Sabana de Bogot\xE1.'},
      {label:'Resumen', highlight:'all',
-      text:'\xA1Cadena completa! N⁺⁵ → N₂O₅ (anh\xEDdrido) → HNO₃ (\xE1cido ox\xE1cido) → KNO₃ (sal oxigenada). Los \xE1cidos ox\xE1cidos tienen ox\xEDgeno en su f\xF3rmula; los h\xEDdricos no.',
+      text:'\xA1Cadena completa! N₂ → N₂O₅ (anh\xEDdrido) → HNO₃ (\xE1cido ox\xE1cido) → KNO₃ (sal oxigenada). Los \xE1cidos ox\xE1cidos tienen ox\xEDgeno en su f\xF3rmula; los h\xEDdricos no.',
       speak:'Resumamos la cadena del nitr\xF3geno cinco. Anh\xEDdrido n\xEDtrico N dos O cinco, luego \xE1cido n\xEDtrico H N O tres, y finalmente nitrato de potasio K N O tres. Los \xE1cidos ox\xE1cidos contienen ox\xEDgeno; los \xE1cidos h\xEDdricos no.'}
    ],
    chainFormulas:{A:'N₂O₅', B:'HNO₃', C:'KNO₃', reagent2:'H₂O', reagent3:'KOH'}

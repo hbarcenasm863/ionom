@@ -275,7 +275,7 @@ const BANCO = [
     trad: ['óxido hipovanadioso'],
     stock: ['óxido de vanadio (II)'],
     sist: ['óxido de vanadio'],
-    hint: 'V tiene 4 EO: +2,+3,+4,+5 → serie hipo-oso/-oso/-ico/per-ico. V²⁺ es el mínimo → hipovanadioso.'
+    hint: 'V tiene 4 EO: +2, +3, +4 y +5. V²⁺ es el menor → hipo-…-oso → hipovanadioso. Con tantos EO es más claro el nombre Stock.'
   },
   {
     formula: 'V₂O₃',
@@ -283,7 +283,7 @@ const BANCO = [
     trad: ['óxido vanadioso'],
     stock: ['óxido de vanadio (III)'],
     sist: ['trióxido de divanadio'],
-    hint: 'V³⁺, segundo EO de la serie hipo-oso/-oso/-ico/per-ico → vanadioso (sin prefijo). Stock siempre preciso. 2(+3)+3(−2)=0.'
+    hint: 'V³⁺ es el segundo EO del V → -oso → vanadioso (sin prefijo). El nombre Stock siempre es preciso. 2(+3)+3(−2)=0.'
   },
 
   // ─────────────────────────────────────────────
@@ -1004,7 +1004,7 @@ const BANCO = [
     trad: ['ácido carbónico'],
     stock: [],
     sist: [],
-    hint: 'H₂ + CO₃²⁻ (carbonato). C con EO=+4 → -ico → carbónico. Inestable, se disocia.'
+    hint: 'H₂ + CO₃²⁻ (carbonato). C con EO=+4 → -ico → carbónico. Es inestable: se descompone en CO₂ y H₂O.'
   },
   {
     formula: 'H₃BO₃',
@@ -1022,7 +1022,7 @@ const BANCO = [
     trad: ['ácido fosforoso'],
     stock: [],
     sist: [],
-    hint: 'H₃ + PO₃³⁻ (fosfito). P con EO=+3 → -oso → fosforoso.'
+    hint: 'P con EO=+3 → -oso → ácido fosforoso. Ojo: de sus 3 H solo 2 son ácidos, por eso su anión es HPO₃²⁻ (fosfito).'
   },
   {
     formula: 'HClO₄',
@@ -2099,7 +2099,7 @@ const BANCO = [
     ecuacion: '2H₂ + O₂ → 2H₂O',
     tipo_rx: 'sintesis',
     hint: 'Dos sustancias simples se combinan para formar una sola. A + B → AB',
-    col: 'El hidrógeno como combustible limpio es investigado por Ecopetrol en proyectos H2 en los Llanos Orientales.'
+    col: 'El hidrógeno como combustible limpio es investigado por Ecopetrol, que probó una planta piloto de hidrógeno verde en la refinería de Cartagena (2022).'
   },
   {
     id: 'rx-002',
@@ -2181,7 +2181,7 @@ const BANCO = [
     ecuacion: '2H₂O → 2H₂ + O₂',
     tipo_rx: 'descomposicion',
     hint: 'Una sola sustancia se divide en dos o más. AB → A + B. Electrólisis del agua.',
-    col: 'La electrólisis del agua en proyectos de Ecopetrol genera H₂ limpio en los Llanos Orientales.'
+    col: 'En 2022 Ecopetrol probó en la refinería de Cartagena un electrolizador que produce H₂ a partir de agua con energía solar.'
   },
   {
     id: 'rx-012',
@@ -2328,7 +2328,7 @@ const BANCO = [
     group: 'reaccion', level: 'medium',
     ecuacion: 'MgSO₄ + 2NaOH → Mg(OH)₂ + Na₂SO₄',
     tipo_rx: 'sus-doble',
-    hint: 'Intercambio iónico: sal + base → hidróxido precipitado + nueva sal. AB + 2CD → A(OH)₂ + DB.',
+    hint: 'Intercambio iónico: sal + base → hidróxido precipitado + nueva sal. AB + CD → AD + CB.',
     col: 'El Mg(OH)₂ (precipitado blanco) se usa como antiácido estomacal en farmacias colombianas.'
   },
   {
@@ -3154,7 +3154,7 @@ const BANCO = [
 {"formula":"MgHPO₄","group":"sal-ac","level":"hard","trad":["fosfato monoácido de magnesio"],"stock":["hidrogenofosfato de magnesio"],"sist":[],"hint":"Mg²⁺ + HPO₄²⁻ (cargas +2 y −2 se compensan 1 a 1). Mismo patrón que el fosfato monoácido de calcio."},
 {"formula":"BaHPO₄","group":"sal-ac","level":"hard","trad":["fosfato monoácido de bario"],"stock":["hidrogenofosfato de bario"],"sist":[],"hint":"Ba²⁺ + HPO₄²⁻. Mismo patrón que el fosfato monoácido de calcio o magnesio."},
 {"id":"rx-049","group":"reaccion","level":"easy","ecuacion":"2K + Cl₂ → 2KCl","tipo_rx":"sintesis","hint":"Metal alcalino + halógeno → sal binaria. A + B → AB.","col":"El cloruro de potasio (KCl) se usa como fertilizante potásico en cultivos de papa en Boyacá y Cundinamarca."},
-{"id":"rx-050","group":"reaccion","level":"easy","ecuacion":"S + O₂ → SO₂","tipo_rx":"sintesis","hint":"No metal + oxígeno → óxido ácido. A + B → AB.","col":"El azufre extraído en minas del Nariño se oxida en procesos industriales para producir ácido sulfúrico."},
+{"id":"rx-050","group":"reaccion","level":"easy","ecuacion":"S + O₂ → SO₂","tipo_rx":"sintesis","hint":"No metal + oxígeno → óxido ácido. A + B → AB.","col":"El azufre extraído en minas de Nariño se oxida en procesos industriales para producir ácido sulfúrico."},
 {"id":"rx-051","group":"reaccion","level":"easy","ecuacion":"2Ca + O₂ → 2CaO","tipo_rx":"sintesis","hint":"Metal + oxígeno → óxido básico. A + B → AB.","col":"El óxido de calcio producido en hornos de Boyacá es insumo de la industria del cemento."},
 {"id":"rx-052","group":"reaccion","level":"easy","ecuacion":"4Na + O₂ → 2Na₂O","tipo_rx":"sintesis","hint":"Metal alcalino + oxígeno → óxido básico. 4 átomos de Na por cada O₂.","col":"El sodio metálico se maneja con extremo cuidado en laboratorios de química industrial colombianos."},
 {"id":"rx-053","group":"reaccion","level":"medium","ecuacion":"CO₂ + H₂O → H₂CO₃","tipo_rx":"sintesis","hint":"Óxido ácido + agua → ácido oxácido. A + B → AB.","col":"Esta reacción ocurre al carbonatar las bebidas gaseosas producidas por la industria de alimentos colombiana."},
@@ -3337,7 +3337,7 @@ const BANCO = [
 {"formula": "Mn₂O₃", "group": "ox-bas", "level": "hard", "trad": ["óxido mangánico"], "stock": ["óxido de manganeso (III)"], "sist": ["trióxido de dimanganeso"], "hint": "Mn³⁺ es el EO mayor del manganeso como catión (+2/+3) → -ico → óxido mangánico. 2(+3)+3(−2)=0."},
 {"formula": "PdO₂", "group": "ox-bas", "level": "hard", "trad": ["óxido paládico"], "stock": ["óxido de paladio (IV)"], "sist": ["dióxido de paladio"], "hint": "Pd⁴⁺ es el EO mayor del paladio (+2/+4) → -ico → óxido paládico. Pd⁴⁺ + 2O²⁻ → PdO₂."},
 {"formula": "Ti(OH)₄", "group": "base", "level": "hard", "trad": ["hidróxido titánico"], "stock": ["hidróxido de titanio (IV)"], "sist": ["tetrahidróxido de titanio"], "hint": "Ti⁴⁺ (EO mayor, como en el TiO₂ óxido titánico) → -ico → titánico. Ti⁴⁺ + 4OH⁻."},
-{"formula": "HCNO", "group": "ac-ox", "level": "hard", "trad": ["ácido ciánico"], "stock": [], "sist": [], "hint": "H + OCN⁻ (cianato). A diferencia del HCN (ácido cianhídrico, sin oxígeno), este sí tiene oxígeno → oxácido. Su sal de sodio es el cianato de sodio."},
+{"formula": "HOCN", "group": "ac-ox", "level": "hard", "trad": ["ácido ciánico"], "stock": [], "sist": [], "hint": "H + OCN⁻ (cianato). A diferencia del HCN (ácido cianhídrico, sin oxígeno), este sí tiene oxígeno → oxácido. Su sal de sodio es el cianato de sodio."},
 // ── Ampliación de noviembre de 2026 (+15–20 % por grupo) ──
 {"formula": "Tl₂O", "group": "ox-bas", "level": "hard", "trad": ["óxido talioso"], "stock": ["óxido de talio (I)"], "sist": ["óxido de ditalio"], "hint": "Tl⁺ es el EO menor del talio (+1, +3) → -oso → talioso. 2Tl⁺ + O²⁻ → Tl₂O."},
 {"formula": "Tl₂O₃", "group": "ox-bas", "level": "hard", "trad": ["óxido tálico"], "stock": ["óxido de talio (III)"], "sist": ["trióxido de ditalio"], "hint": "Tl³⁺ es el EO mayor del talio → -ico → tálico. 2(+3) + 3(−2) = 0."},
@@ -3852,7 +3852,7 @@ const BANCO_SOLUCIONES = [
   {id:'Gramos para preparar', tema:'concentracion', ctx:'Un estudiante debe preparar una solución de soda cáustica para una titulación.', q:'¿Cuántos gramos de NaOH (40 g/mol) se necesitan para 250 mL de solución 0,2 M?', ok:'2 g', d:['8 g','0,05 g','20 g'], x:'n = 0,2 × 0,250 = 0,05 mol → 0,05 × 40 = 2 g.'},
   {id:'Molalidad', tema:'concentracion', ctx:'En un libro aparecen dos formas de expresar la concentración con nombres muy parecidos.', q:'¿En qué se diferencia la molalidad de la molaridad?', ok:'Se divide entre kg de solvente, no entre litros de solución', d:['Se divide entre gramos de soluto, no entre moles','Es lo mismo, pero con otra unidad','Solo se usa para gases y no para líquidos'], x:'m = mol de soluto ÷ kg de solvente. No cambia con la temperatura porque no depende del volumen.'},
   {id:'Fracción molar', tema:'concentracion', ctx:'Un químico prepara una mezcla de etanol y agua para un experimento.', q:'Una mezcla tiene 1 mol de etanol y 4 mol de agua. ¿Cuál es la fracción molar del etanol?', ok:'0,2', d:['0,25','0,8','4'], x:'X = 1 ÷ (1 + 4) = 0,2. La suma de todas las fracciones molares es 1.'},
-  {id:'Normalidad', tema:'concentracion', ctx:'En el laboratorio hay una solución de ácido sulfúrico de molaridad conocida.', q:'¿Cuántos moles de H₂SO₄ hay en 2 L de una solución 0,5 M?', ok:'1 mol', d:['0,5 mol','0,25 mol','4 mol'], x:'n = M × V = 0,5 mol/L × 2 L = 1 mol. 0,5 mol olvida el volumen; 0,25 mol divide entre el volumen; 4 mol multiplica de más.'},
+  {id:'Moles desde molaridad', tema:'concentracion', ctx:'En el laboratorio hay una solución de ácido sulfúrico de molaridad conocida.', q:'¿Cuántos moles de H₂SO₄ hay en 2 L de una solución 0,5 M?', ok:'1 mol', d:['0,5 mol','0,25 mol','4 mol'], x:'n = M × V = 0,5 mol/L × 2 L = 1 mol. 0,5 mol olvida el volumen; 0,25 mol divide entre el volumen; 4 mol multiplica de más.'},
   {id:'Dilución', tema:'dilucion', ctx:'Un estudiante diluye un jugo concentrado agregándole agua.', q:'Al diluir una solución agregando agua, ¿qué se mantiene igual?', ok:'Los moles de soluto', d:['La concentración de la solución','El volumen de la solución','La masa total de la solución'], x:'Solo se agrega solvente: el soluto es el mismo, repartido en más volumen. Por eso C₁V₁ = C₂V₂.'},
   {id:'C1V1', tema:'dilucion', ctx:'En el laboratorio se prepara ácido muriático diluido a partir de una solución más concentrada.', q:'¿Cuántos mL de HCl 2 M se necesitan para preparar 500 mL de HCl 0,1 M?', ok:'25 mL', d:['250 mL','10 mL','100 mL'], x:'V₁ = 0,1 × 500 ÷ 2 = 25 mL; se completa con agua hasta 500 mL.'},
   {id:'Ácido sobre agua', tema:'dilucion', ctx:'Las etiquetas del ácido sulfúrico advierten cómo mezclarlo con agua sin peligro.', q:'Al diluir un ácido concentrado, ¿por qué se agrega el ácido sobre el agua y no al revés?', ok:'Porque se libera mucho calor y así el agua lo absorbe sin salpicar', d:['Porque el ácido es más liviano que el agua y flota encima','Porque así se gasta menos ácido para la misma solución','Porque el agua sobre el ácido no lo alcanza a diluir'], x:'La dilución de ácidos fuertes es muy exotérmica. Si se echa agua sobre el ácido, puede hervir y salpicar ácido.'},

@@ -100,7 +100,7 @@ SIMX.titulacion=function(box){
     var lv=bh*(1-V/50),iw=bw/.65;R3D.liquido(ctx,bx,by+bh-lv,bw,lv,'#60a5fa',.9);
     if(!R3D.img(ctx,'bureta',bx-iw*.08,by-H*.012,iw,bh/.83)){ctx.strokeStyle='#0d2d42';ctx.lineWidth=2;ctx.strokeRect(bx,by,bw,bh);}
     ctx.strokeStyle='#475569';ctx.lineWidth=1.2;for(var i=0;i<=10;i++){var ym=by+bh*i/10;ctx.beginPath();ctx.moveTo(bx+bw,ym);ctx.lineTo(bx+bw+(i%5?4:8),ym);ctx.stroke();if(i%5===0)txt(ctx,i*5,bx+bw+11,ym+4,'#475569','700 10px sans-serif');}
-    txt(ctx,'NaOH 0,100 M',bx+bw/2,by-H*.012-3,'#0d2d42','700 11px sans-serif','center');
+    txt(ctx,'NaOH 0,100 M',Math.max(bx+bw/2,42),Math.max(by-H*.012-3,10),'#0d2d42','700 11px sans-serif','center');
     /* gotas */
     if(V<50&&(auto||drag())){var gd=by+bh+H*.105+((gota*60)%(H*.19));R3D.img(ctx,'gota',bx+bw/2-3.5,gd,7,12,{c:'#60a5fa'});}
     function drag(){return false;}
@@ -110,7 +110,7 @@ SIMX.titulacion=function(box){
     var ns=.72-.10*V/50,an=function(q){return mw*(.355-(q-.32)*.565);},hs=mw*(.5-(.355-(ns-.32)*.565)),hf=mw*.495,ys=my+mh*ns,yf=my+mh*.93,rs=hs*.13,rf=mh*.055;
     ctx.fillStyle=color(p);ctx.beginPath();ctx.moveTo(fx-hs,ys);ctx.lineTo(fx-hf,yf);ctx.ellipse(fx,yf,hf,rf,0,Math.PI,0,true);ctx.lineTo(fx+hs,ys);ctx.ellipse(fx,ys,hs,rs,0,0,Math.PI,false);ctx.fill();
     ctx.beginPath();ctx.ellipse(fx,ys,hs,rs,0,0,PI2);ctx.fill();ctx.fillStyle='rgba(255,255,255,.35)';ctx.fill();ctx.strokeStyle='rgba(13,45,66,.25)';ctx.lineWidth=1;ctx.stroke();
-    R3D.img(ctx,'matraz',mx,my,mw,mh);txt(ctx,'25,0 mL de ácido + '+IND[ind].n.toLowerCase(),fx,fy+fr*1.15,'#0d2d42','700 11px sans-serif','center');
+    R3D.img(ctx,'matraz',mx,my,mw,mh);txt(ctx,W<460?'25,0 mL de ácido':'25,0 mL de ácido + '+IND[ind].n.toLowerCase(),fx,fy+fr*1.15,'#0d2d42','700 11px sans-serif','center');
     /* curva */
     var gx=W*.40,gw=W*.55,gy=H*.84,gh=H*.68;
     ctx.fillStyle='#fff';ctx.fillRect(gx,gy-gh,gw,gh);
@@ -118,14 +118,14 @@ SIMX.titulacion=function(box){
     ctx.strokeStyle='#94a3b8';ctx.lineWidth=1.5;ctx.strokeRect(gx,gy-gh,gw,gh);
     for(var q=0;q<=14;q+=2){var yy=gy-gh*q/14;txt(ctx,q,gx-6,yy+4,'#64748b','10px sans-serif','right');}
     for(q=0;q<=50;q+=10)txt(ctx,q,gx+gw*q/50,gy+14,'#64748b','10px sans-serif','center');
-    txt(ctx,'pH',gx-24,gy-gh-6,'#475569','700 11px sans-serif');txt(ctx,'volumen de NaOH agregado (mL)',gx+gw/2,gy+30,'#475569','700 11px sans-serif','center');
+    txt(ctx,'pH',gx-24,gy-gh-6,'#475569','700 11px sans-serif');txt(ctx,W<460?'NaOH agregado (mL)':'volumen de NaOH agregado (mL)',gx+gw/2,gy+24,'#475569','700 11px sans-serif','center');
     ctx.strokeStyle='#2563eb';ctx.lineWidth=2.5;ctx.beginPath();for(var j=0;j<=250;j++){var v=j/5,px=gx+gw*v/50,py=gy-gh*pH(v)/14;j?ctx.lineTo(px,py):ctx.moveTo(px,py);}ctx.stroke();
     ctx.strokeStyle='#dc2626';ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(gx+gw*.5,gy);ctx.lineTo(gx+gw*.5,gy-gh);ctx.stroke();ctx.setLineDash([]);txt(ctx,'equivalencia',gx+gw*.5+4,gy-gh+12,'#dc2626','700 10px sans-serif');
     bola(ctx,gx+gw*V/50,gy-gh*p/14,7.5,'#dc2626');
     txt(ctx,'pH = '+coma(p,2),gx+gw*.04,gy-gh*.9,'#0d2d42','800 14px sans-serif');
     var ok=ind==='fenolftaleina'?(acido==='debil'||true):ind==='bromotimol'?acido==='fuerte':false;
     var ad=acido==='fuerte'?'En la equivalencia el pH es <b>7,0</b>: solo quedan Na⁺ y Cl⁻ y el agua.':'En la equivalencia el pH es <b>'+coma(eq,1)+'</b> (básico): el acetato que se formó es una base débil y recoge H⁺ del agua.';
-    var aj=Math.abs(V-25)<0.8?' <b>¡Punto de equivalencia!</b> '+ad:V<25?' Todavía sobra ácido.':' Ya sobra base: el pH sube rápido.';
+    var aj=Math.abs(V-25)<0.06?' <b>¡Punto de equivalencia!</b> '+ad:V<25?(V>24.2?' Muy cerca de la equivalencia: todavía sobra un poco de ácido y cada gota cambia mucho el pH.':' Todavía sobra ácido.'):V<25.8?' Te pasaste por poco: ya sobra base.':' Ya sobra base: el pH sube cada vez menos.';
     var vir=p>=I.hi?'ya cambió del todo':p>=I.lo?'está cambiando':'todavía no cambia';
     msg.innerHTML='Con <b>'+coma(V,1)+' mL</b> el pH es <b>'+coma(p,2)+'</b> y el indicador '+vir+'.'+aj+((V>=26&&acido==='debil'&&ind==='metilo')?' Nota que el anaranjado de metilo cambió <b>mucho antes</b> de la equivalencia: no sirve para este ácido.':'')+(V>=26&&acido==='fuerte'&&ind==='fenolftaleina'?' Para un ácido fuerte, la fenolftaleína también sirve: el salto de pH es enorme.':'');
   }
@@ -138,7 +138,7 @@ SIMX.titulacion=function(box){
 SIMX.pila=function(box){
   var L=lienzo(box,0.66,'Pila galvánica con dos semiceldas, puente salino, cable con electrones y voltímetro'),ctx=L.ctx;
   var M={Mg:{E:-2.37,q:2,c:'#cbd5e1',sol:'#f1f5f9'},Zn:{E:-0.76,q:2,c:'#94a3b8',sol:'#f1f5f9'},Fe:{E:-0.44,q:2,c:'#78716c',sol:'#dcfce7'},Cu:{E:0.34,q:2,c:'#c2410c',sol:'#bfdbfe'},Ag:{E:0.80,q:1,c:'#e5e7eb',sol:'#f1f5f9'}};
-  var PARES=[['Zn','Cu'],['Fe','Cu'],['Cu','Ag'],['Mg','Ag']],par=PARES[0],cerrado=true,t=0,El=[],Ia=[],Ic=[],mas=0;
+  var PARES=[['Zn','Cu'],['Zn','Ag'],['Mg','Cu'],['Fe','Cu'],['Cu','Ag'],['Mg','Ag']],par=PARES[0],cerrado=true,t=0,El=[],Ia=[],Ic=[],mas=0;
   var c1=fila(box);
   pildoras(c1,PARES.map(function(p,i){return [String(i),p[0]+' | '+p[1]];}),'0',function(k){par=PARES[+k];mas=0;El=[];A.dibujar();});
   var bC=boton(c1,'🔌 Circuito cerrado',function(b){cerrado=!cerrado;b.textContent=cerrado?'🔌 Circuito cerrado':'⛔ Circuito abierto';A.play();});
@@ -158,11 +158,11 @@ SIMX.pila=function(box){
       var ft='800 '+Math.max(11,Math.round(W/50))+'px sans-serif';txt(ctx,nom,x+bw*.5+(i===0?-1:1)*W*.045,by-H*.12,'#0d2d42',ft,i===0?'right':'left');
       /* iones en la solución */
       var n=7;for(var k=0;k<n;k++){var ph=t*(.6+k*.07)+k*1.7,px=x+bw*(.12+.76*((k*.37+(i?0:0))%1)),py=by+bh*(.38+.5*((k*.53)%1)),ox=Math.sin(ph)*5,oy=Math.cos(ph*1.3)*5;
-        var ionx=px<x+bw*.5-W*.02||px>x+bw*.5+W*.02;if(ionx)bola(ctx,px+ox,py+oy,7,i===0?(cerrado?'#ef4444':'#fca5a5'):(cerrado?'#3b82f6':'#93c5fd'));}
+        var ionx=px<x+bw*.5-W*.02||px>x+bw*.5+W*.02;if(ionx)bola(ctx,px+ox,py+oy,7,cerrado?'#E69F00':'#f3d08a');}
       if(cerrado&&i===0&&Math.random()<dt*2)Ia.push({x:x+bw*.5+W*rnd(.025,.05),y:by+bh*.8,t:0});
       R3D.vaso(ctx,x,by,bw,bh);txt(ctx,'solución de '+nom+sup(m.q),x+bw/2,by+bh*.93,'#0d2d42','700 '+Math.max(10,Math.round(W/64))+'px sans-serif','center');
     });
-    ctx.globalAlpha=.9;Ia=Ia.filter(function(o){o.t+=dt;o.y-=dt*H*.1;return o.t<2;});Ia.forEach(function(o){bola(ctx,o.x,o.y,6,'#ef4444');});ctx.globalAlpha=1;
+    ctx.globalAlpha=.9;Ia=Ia.filter(function(o){o.t+=dt;o.y-=dt*H*.1;return o.t<2;});Ia.forEach(function(o){bola(ctx,o.x,o.y,6,'#E69F00');});ctx.globalAlpha=1;
     /* puente salino */
     var py=H*.36,sx1=x1+bw*.78,sx2=x2+bw*.22;var gp=(sx2-sx1)/.9*.1;
     if(!R3D.img(ctx,'puente',sx1-gp/2,py-gp*.55,(sx2-sx1)/.9,by+bh*.45-py+gp*.55)){ctx.strokeStyle='#a16207';ctx.lineWidth=H*.045;ctx.beginPath();ctx.moveTo(sx1,by+bh*.4);ctx.lineTo(sx1,py);ctx.lineTo(sx2,py);ctx.lineTo(sx2,by+bh*.4);ctx.stroke();}
@@ -280,7 +280,7 @@ SIMX.cristal=function(box){
   var n=4,sep=true,vecinos=false,ry=.7,rx=-.45,auto=true,drag=null;
   var c1=fila(box);
   deslizador(c1,'Tamaño del cristal',3,6,1,n,function(v){n=v;return v+'×'+v+'×'+v+' iones';});
-  var bS=boton(c1,'Bolas: separadas',function(b){sep=!sep;b.textContent='Bolas: '+(sep?'separadas':'tamaño real (en contacto)');A.play();});
+  var bS=boton(c1,'Bolas: separadas',function(b){sep=!sep;b.textContent='Bolas: '+(sep?'separadas':'más grandes (en el cristal real se tocan)');A.play();});
   var bV=boton(c1,'🔍 Mostrar los 6 vecinos',function(b){vecinos=!vecinos;b.textContent=vecinos?'Ver todo el cristal':'🔍 Mostrar los 6 vecinos';A.play();});
   var bA=boton(c1,'⏸ Girar solo',function(b){auto=!auto;b.textContent=auto?'⏸ Girar solo':'▶ Girar solo';A.play();});
   var msg=nota(box,'');
@@ -398,7 +398,7 @@ SIMX.electrolisis=function(box){
     var bx=W*.2,bw=W*.6,by=H*.34,bh=H*.52;R3D.liquido(ctx,bx,by+bh*.16,bw,bh*.84,'#60a5fa',.55);
     var xa=bx+bw*.24,xc=bx+bw*.76,ew=W*.035,yt=H*.2,yb=by+bh*.86;ctx.fillStyle='#334155';ctx.fillRect(xa-ew/2,yt,ew,yb-yt);ctx.fillRect(xc-ew/2,yt,ew,yb-yt);
     var g=Math.min(W*.03,2+m*2.2);ctx.fillStyle='#c2410c';if(m>0)ctx.fillRect(xc-ew/2-g/2,by+bh*.25,ew+g,yb-by-bh*.25+2);
-    Io.forEach(function(p){var dir=p.c?1:-1;if(act)p.x+=dir*dt*.07*I*.6;p.f+=dt*2;if(p.x>1)p.x=0;if(p.x<0)p.x=1;var x=xa+ew+(xc-xa-ew*2)*p.x,y=by+bh*(.3+.55*p.y)+Math.sin(p.f)*4;bola(ctx,x,y,W/75,p.c?'#ea8a3a':'#22c55e');txt(ctx,p.c?'2+':'−',x,y+4,'#fff','800 '+Math.max(9,Math.round(W/85))+'px sans-serif','center');});
+    Io.forEach(function(p){var dir=p.c?1:-1;if(act)p.x+=dir*dt*.07*I*.6;p.f+=dt*2;if(p.x>1)p.x=0;if(p.x<0)p.x=1;var x=xa+ew+(xc-xa-ew*2)*p.x,y=by+bh*(.3+.55*p.y)+Math.sin(p.f)*4;bola(ctx,x,y,W/75,p.c?'#E69F00':'#0072B2');txt(ctx,p.c?'2+':'−',x,y+4,'#fff','800 '+Math.max(9,Math.round(W/85))+'px sans-serif','center');});
     if(act&&Math.random()<dt*I*5)B.push({x:xa+rnd(-1,1)*ew,y:yb-rnd(0,bh*.5)});B=B.filter(function(o){o.y-=dt*H*.18;return o.y>by+bh*.17;});ctx.strokeStyle='#4d7c0f';ctx.lineWidth=1.4;B.forEach(function(o){ctx.beginPath();ctx.arc(o.x,o.y,4,0,PI2);ctx.stroke();});
     R3D.vaso(ctx,bx,by,bw,bh);
     var wy=H*.1;ctx.strokeStyle='#475569';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(xa,yt);ctx.lineTo(xa,wy);ctx.lineTo(xc,wy);ctx.lineTo(xc,yt);ctx.stroke();

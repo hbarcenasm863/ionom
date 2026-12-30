@@ -65,9 +65,9 @@ var SIM={};
    un OH⁻ se neutralizan y forman agua. El pH se calcula con un modelo de
    conteo: cada partícula representa 1 × 10⁻⁴ mol/L. */
 SIM.vasoPH=function(box){
-  var L=lienzo(box,0.66,'Vaso con agua: partículas de ácido y base que se mueven y se neutralizan'),ctx=L.ctx;
+  var L=lienzo(box,box.clientWidth<460?.9:.66,'Vaso con agua: partículas de ácido y base que se mueven y se neutralizan'),ctx=L.ctx;
   var P=[],flashes=[],ph=7,phMostrado=7,exceso=0,ion=0;
-  var TIP={H:{c:'#dc2626',r:6,t:'H₃O⁺'},OH:{c:'#2563eb',r:6,t:'OH⁻'},Cl:{c:'#16a34a',r:4,t:'Cl⁻'},Na:{c:'#94a3b8',r:4,t:'Na⁺'},HA:{c:'#f59e0b',r:7,t:'CH₃COOH'},A:{c:'#a16207',r:5,t:'CH₃COO⁻'}};
+  var TIP={H:{c:'#dc2626',r:6,t:'H₃O⁺'},OH:{c:'#CC79A7',r:6,t:'OH⁻'},Cl:{c:'#0072B2',r:4,t:'Cl⁻'},Na:{c:'#E69F00',r:4,t:'Na⁺'},HA:{c:'#94a3b8',r:7,t:'CH₃COOH'},A:{c:'#a16207',r:5,t:'CH₃COO⁻'}};
   function agregar(t,n){var W=L.W;for(var i=0;i<n;i++)P.push({t:t,x:W*0.5+rnd(-12,12),y:L.H*0.2+rnd(-6,6),vx:rnd(-40,40),vy:rnd(40,120),cd:0});}
   var c1=fila(box);
   boton(c1,'💧 Gota de HCl (ácido fuerte)','prim',function(){agregar('H',6);agregar('Cl',6);A.play();});
@@ -77,7 +77,7 @@ SIM.vasoPH=function(box){
   var msg=nota(box,'');
   function color(p){var c=[[2,'#e11d48'],[4,'#db2777'],[6,'#a855f7'],[7.5,'#7c3aed'],[9,'#2563eb'],[11,'#0d9488'],[14,'#ca8a04']];for(var i=0;i<c.length;i++)if(p<=c[i][0])return c[i][1];return '#ca8a04';}
   function paso(dt){
-    var W=L.W,H=L.H,bx=W*0.18,bw=W*0.5,by=H*0.12,bh=H*0.8,x0=bx+8,x1=bx+bw-8,y0=by+bh*0.12,y1=by+bh-8;
+    var W=L.W,H=L.H,bx=W*(W<460?.04:.18),bw=W*0.5,by=H*0.12,bh=H*0.8,x0=bx+8,x1=bx+bw-8,y0=by+bh*0.12,y1=by+bh-8;
     if(dt>0){
       P.forEach(function(p){if(p.a==null)p.a=rnd(0,PI2);p.a+=gauss()*4*dt;var sp=p.t==='HA'?70:95;p.vx+=(Math.cos(p.a)*sp-p.vx)*Math.min(1,3*dt);p.vy+=(Math.sin(p.a)*sp-p.vy)*Math.min(1,3*dt);mover(p,dt,x0,y0,x1,y1);if(p.cd>0)p.cd-=dt;});
       // ácido débil: se ioniza poco a poco
@@ -102,7 +102,7 @@ SIM.vasoPH=function(box){
     // pH-metro
     var mx=bx+bw+24,mw=Math.min(W-mx-12,190);ctx.fillStyle='#0d2d42';ctx.fillRect(mx,by,mw,64);texto(ctx,'pH',mx+10,by+20,'#94a3b8','700 11px Outfit,sans-serif');
     texto(ctx,coma(Math.max(0,Math.min(14,phMostrado)),1),mx+mw/2,by+52,'#4ade80','800 30px JetBrains Mono,monospace','center');
-    var ly=by+86;[['H','H₃O⁺'],['OH','OH⁻'],['HA','CH₃COOH sin ionizar'],['A','CH₃COO⁻'],['Cl','Cl⁻'],['Na','Na⁺']].forEach(function(k,i){R3D.bola(ctx,mx+8,ly+i*18,TIP[k[0]].r*1.2,TIP[k[0]].c);texto(ctx,k[1],mx+20,ly+i*18+4,'#334155','11px Outfit,sans-serif');});
+    var ly=by+86;[['H','H₃O⁺'],['OH','OH⁻'],['HA',W<520?'CH₃COOH':'CH₃COOH sin ionizar'],['A','CH₃COO⁻'],['Cl','Cl⁻'],['Na','Na⁺']].forEach(function(k,i){R3D.bola(ctx,mx+8,ly+i*18,TIP[k[0]].r*1.2,TIP[k[0]].c);texto(ctx,k[1],mx+20,ly+i*18+4,'#334155','11px Outfit,sans-serif');});
     texto(ctx,'H₃O⁺: '+nH+'   OH⁻: '+nOH,mx,ly+6*18+10,'#0d2d42','700 11px Outfit,sans-serif');
     texto(ctx,'Gotas que caen aquí ↓',bx+bw/2,by-bw*0.06-6,'#334155','11px Outfit,sans-serif','center');
     var tot=nHA+nA;
@@ -248,8 +248,8 @@ SIM.gases=function(box){
     ideal:{t:'Gas ideal',fijo:'todo puede cambiar',x:'V',y:'P',ley:'PV = nRT'},dalton:{t:'Dalton',fijo:'V y T constantes',x:'n',y:'P',ley:'P total = P₁ + P₂'}};
   var c0=fila(box);pildoras10(c0,Object.keys(MOD).map(function(k){return [k,MOD[k].t];}),modo,function(k){modo=k;preparar();});
   var c1=fila(box);
-  var rV=deslizador(c1,'Volumen',5,60,0.5,V,function(x){V=x;return coma(x,1)+' L';});
-  var rT=deslizador(c1,'Temperatura',100,600,5,T,function(x){var f=Math.sqrt(x/T);T=x;P.forEach(function(p){p.vx*=f;p.vy*=f;});return x+' K ('+Math.round(x-273)+' °C)';});
+  var rV=deslizador(c1,'Volumen',5,60,0.1,V,function(x){V=x;return coma(x,1)+' L';});
+  var rT=deslizador(c1,'Temperatura',100,600,1,T,function(x){var f=Math.sqrt(x/T);T=x;P.forEach(function(p){p.vx*=f;p.vy*=f;});return x+' K ('+Math.round(x-273)+' °C)';});
   var rN=deslizador(c1,'Moles (N₂)',0.25,2.5,0.25,n,function(x){n=x;return coma(x,2)+' mol';});
   var rN2=deslizador(c1,'Moles de O₂',0,2,0.25,n2,function(x){n2=x;return coma(x,2)+' mol';});
   var c2=fila(box);
@@ -443,7 +443,7 @@ SIM.preparar=function(box){
     R3D.vaso(ctx,bx,by,bw,bh);
     for(var v=100;v<=1000;v+=100){var y=by+bh-bh*v/Vmax;ctx.strokeStyle='#64748b';ctx.beginPath();ctx.moveTo(bx+bw-14,y);ctx.lineTo(bx+bw,y);ctx.stroke();texto(ctx,v+' mL',bx+bw+4,y+3,'#475569','9px Outfit,sans-serif');}
     var n=m/M,lx=bx+bw+64,lw=W-lx-10;ctx.fillStyle='#0d2d42';ctx.fillRect(lx,by,lw,170);
-    var filas=[['Moles de soluto',coma(n,4)+' mol'],['Volumen total',Vt+' mL'],['Molaridad',coma(C,3)+' mol/L'],['% m/v',coma(m/Vt*100,2)+' %'],['g/L',coma(m/(Vt/1000),1)+' g/L'],['ppm (mg/L)',Math.round(m*1000/(Vt/1000)).toLocaleString('es-CO')]];
+    var filas=[['Moles de soluto',coma(n,4)+' mol'],['Volumen total',Vt+' mL'],['Molaridad',C>1.3?'no se disuelve todo':coma(C,3)+' mol/L'],['% m/v',coma(m/Vt*100,2)+' %'],['g/L',coma(m/(Vt/1000),1)+' g/L'],['ppm (mg/L)',Math.round(m*1000/(Vt/1000)).toLocaleString('es-CO')]];
     filas.forEach(function(f,i){texto(ctx,f[0],lx+10,by+24+i*25,'#94a3b8','11px Outfit,sans-serif');texto(ctx,f[1],lx+lw-10,by+24+i*25,'#4ade80','700 12px JetBrains Mono,monospace','right');});
     if(agua>0){var C1=m/M/(Vs/1000);texto(ctx,'C₁V₁ = '+coma(C1,3)+' × '+Vs+' = '+coma(C1*Vs,1),lx+4,by+196,'#0d2d42','700 11px Outfit,sans-serif');texto(ctx,'C₂V₂ = '+coma(C,3)+' × '+Vt+' = '+coma(C*Vt,1),lx+4,by+214,'#0d2d42','700 11px Outfit,sans-serif');
       texto(ctx,'Los puntos (moles) no cambian; el color se aclara.',lx+4,by+234,'#475569','10px Outfit,sans-serif');}

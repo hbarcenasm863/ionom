@@ -287,7 +287,7 @@ html{font-size:var(--base-fs)}
         <tr><td><strong>Sust. simple</strong></td><td><code>A + BC → AC + B</code></td><td>Un elemento entra, otro sale</td><td>Zn de pilas viejas + HCl → H₂↑</td></tr>
         <tr><td><strong>Sust. doble</strong></td><td><code>AB + CD → AD + CB</code></td><td>Dos compuestos intercambian partes</td><td>Yoduro de plata (AgI) en fotografía antigua</td></tr>
         <tr><td><strong>Combustión</strong></td><td><code>CₓHᵧ + O₂ → CO₂ + H₂O</code></td><td>O₂ como reactivo, gas natural o gasolina</td><td>Gas natural de Ecopetrol en cocinas</td></tr>
-        <tr><td><strong>Neutralización</strong></td><td><code>Ácido + Base → Sal + H₂O</code></td><td>Siempre produce sal y agua</td><td>Antiácidos de bicarbonato + HCl gástrico</td></tr>
+        <tr><td><strong>Neutralización</strong></td><td><code>Ácido + Base → Sal + H₂O</code></td><td>Produce sal y agua</td><td>Leche de magnesia, Mg(OH)₂, + HCl gástrico</td></tr>
       </tbody>
     </table>
     </div>
@@ -403,7 +403,7 @@ const PREGUNTAS=[
   {eq:'2 Al + 3 Cl₂ → 2 AlCl₃', tipo:'sintesis', exp:'Dos sustancias simples forman una sola: síntesis.'},
   {eq:'2 KClO₃ → 2 KCl + 3 O₂', tipo:'descomposicion', exp:'Un reactivo produce dos productos: descomposición (aplicada en laboratorio).'},
   {eq:'Zn + 2 HCl → ZnCl₂ + H₂↑', tipo:'sus-simple', exp:'Zinc desplaza al hidrógeno del ácido clorhídrico.'},
-  {eq:'H₂SO₄ + 2 NaOH → Na₂SO₄ + 2 H₂O', tipo:'neutralizacion', exp:'Ácido sulfúrico + sosa → sulfato de sodio + agua: neutralización.'},
+  {eq:'H₂SO₄ + 2 NaOH → Na₂SO₄ + 2 H₂O', tipo:'neutralizacion', exp:'Ácido sulfúrico + hidróxido de sodio → sulfato de sodio + agua: neutralización.'},
 ];
 const LABELS={sintesis:'Síntesis',descomposicion:'Descomposición','sus-simple':'Sust. simple','sus-doble':'Sust. doble',combustion:'Combustión',neutralizacion:'Neutralización'};
 const TIPOS=Object.keys(LABELS);
@@ -428,7 +428,7 @@ function renderQ(){
   }
   updateQuizProgress();
   const q=shuffled[qi];
-  const wrong=mezclar(TIPOS.filter(t=>t!==q.tipo)).slice(0,3);
+  const wrong=mezclar(TIPOS.filter(t=>t!==q.tipo&&!(q.eq==='2 H₂ + O₂ → 2 H₂O'&&t==='combustion')&&!(q.tipo==='neutralizacion'&&t==='sus-doble'))).slice(0,3);
   const opts=mezclar([q.tipo,...wrong]);
   document.getElementById('quiz-area').innerHTML=
     '<p class="mq-q">Pregunta '+(qi+1)+' de '+shuffled.length+'<br><span style="font-family:var(--mono);font-size:.95rem;font-weight:700;color:var(--an-t);background:var(--an-b);border-radius:8px;padding:6px 12px;display:inline-block;margin-top:6px">'+q.eq+'</span><br><span style="font-size:.82rem;font-weight:400;color:var(--dim)">¿Qué tipo de reacción es?</span></p>'

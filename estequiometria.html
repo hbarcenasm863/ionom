@@ -307,7 +307,7 @@ html{font-size:var(--base-fs)}
     <h2>⚠️ ¿Por qué NO usamos regla de tres? <button class="tts-btn" onclick="speakText(this)" data-text="Muchos estudiantes siguen usando regla de tres porque aprendieron así en primaria — y por eso se equivocan en química sin saber por qué. La regla de tres esconde las unidades y no te avisa cuando te equivocas de proporción. Los factores de conversión hacen visible cada error antes de que ocurra. Es un hábito que vale la pena adoptar desde ya porque lo vas a usar en todas las ciencias.">🔊 Escuchar</button></h2>
     <div class="comp-2">
       <div class="comp-col bad">
-        <span class="comp-lbl">❌ Regla de tres — INCORRECTO</span>
+        <span class="comp-lbl">⚠️ Regla de tres — esconde las unidades</span>
         <div class="comp-content">Si 4 g H₂ → 36 g H₂O<br>entonces 10 g H₂ → x<br>x = 10×36/4 = 90 g<br><br>¿Pero qué unidades tiene? ¿Son gramos?<br>¿Se puede hacer siempre así?</div>
       </div>
       <div class="comp-col good">
@@ -326,7 +326,7 @@ html{font-size:var(--base-fs)}
         <div class="comp-content">Unidades visibles y verificables: cada unidad del denominador cancela la del término anterior, hasta que solo queda <em>g H₂O</em>.</div>
       </div>
     </div>
-    <div class="warn-box">La regla de tres solo funciona por casualidad en casos simples y no te dice si te equivocaste de unidades. Los factores de conversión hacen <strong>visible cada paso</strong> y son la base de cálculos industriales, médicos y de laboratorio.</div>
+    <div class="warn-box">La regla de tres da bien si la proporción está bien planteada, pero esconde las unidades y no te avisa si comparas gramos con moles. (Aquí da 90 g y no 89.4 g porque usa masas molares redondeadas.) Los factores de conversión hacen <strong>visible cada paso</strong> y son la base de cálculos industriales, médicos y de laboratorio.</div>
   </div>
 
   <!-- ── PASOS DETALLADOS ── -->
@@ -535,11 +535,11 @@ html{font-size:var(--base-fs)}
       <thead><tr><th>Sustancia</th><th>Fórmula</th><th>MM (g/mol)</th><th>Cálculo</th></tr></thead>
       <tbody>
         <tr><td>Agua</td><td><code>H₂O</code></td><td>18.015</td><td>2(1.008)+15.999</td></tr>
-        <tr><td>Dióxido de carbono</td><td><code>CO₂</code></td><td>44.010</td><td>12.011+2(15.999)</td></tr>
+        <tr><td>Dióxido de carbono</td><td><code>CO₂</code></td><td>44.009</td><td>12.011+2(15.999)</td></tr>
         <tr><td>Amoniaco</td><td><code>NH₃</code></td><td>17.031</td><td>14.007+3(1.008)</td></tr>
         <tr><td>Hidróxido de sodio</td><td><code>NaOH</code></td><td>39.997</td><td>22.990+15.999+1.008</td></tr>
         <tr><td>Cloruro de sodio</td><td><code>NaCl</code></td><td>58.443</td><td>22.990+35.453</td></tr>
-        <tr><td>Ácido sulfúrico</td><td><code>H₂SO₄</code></td><td>98.079</td><td>2(1.008)+32.06+4(15.999)</td></tr>
+        <tr><td>Ácido sulfúrico</td><td><code>H₂SO₄</code></td><td>98.072</td><td>2(1.008)+32.06+4(15.999)</td></tr>
         <tr><td>Oxígeno molecular</td><td><code>O₂</code></td><td>31.998</td><td>2(15.999)</td></tr>
         <tr><td>Hidrógeno molecular</td><td><code>H₂</code></td><td>2.016</td><td>2(1.008)</td></tr>
         <tr><td>Nitrógeno molecular</td><td><code>N₂</code></td><td>28.014</td><td>2(14.007)</td></tr>
@@ -626,9 +626,9 @@ document.getElementById('theme-btn').addEventListener('click',toggleTheme);
 const QUIZ=[
   {
     q:'Ecuación: N₂ + 3 H₂ → 2 NH₃\nSi tienes 14 g de N₂ (MM=28.014), ¿cuántos gramos de NH₃ (MM=17.031) se producen?',
-    opts:['17.03 g','34.06 g','8.52 g','51.09 g'], ans:0,
-    exp:'14 g N₂ × (1 mol/28.014 g) × (2 mol NH₃/1 mol N₂) × (17.031 g/1 mol) = 0.4998 × 2 × 17.031 = 17.03 g. ¡Cuidado! 14 g de N₂ es solo 0.5 mol; multiplica por 2 para NH₃ = 1 mol × 17.031 = 17.03 g.',
-    cadena:'14 g N₂ × <span class="fc-frac"><span class="fc-num">1 mol</span><span class="fc-den">28.014 g</span></span> × <span class="fc-frac"><span class="fc-num">2 mol NH₃</span><span class="fc-den">1 mol N₂</span></span> × <span class="fc-frac"><span class="fc-num">17.031 g</span><span class="fc-den">1 mol</span></span> = 17.03 g NH₃',
+    opts:['17.02 g','34.04 g','8.51 g','51.07 g'], ans:0,
+    exp:'14 g N₂ × (1 mol/28.014 g) × (2 mol NH₃/1 mol N₂) × (17.031 g/1 mol) = 0.49975 × 2 × 17.031 = 17.02 g. ¡Cuidado! 14 g de N₂ son solo cerca de 0.5 mol; como la relación es 1 a 2, salen cerca de 1 mol de NH₃.',
+    cadena:'14 g N₂ × <span class="fc-frac"><span class="fc-num">1 mol</span><span class="fc-den">28.014 g</span></span> × <span class="fc-frac"><span class="fc-num">2 mol NH₃</span><span class="fc-den">1 mol N₂</span></span> × <span class="fc-frac"><span class="fc-num">17.031 g</span><span class="fc-den">1 mol</span></span> = 17.02 g NH₃',
     hint:'Primero convierte los 14 g de N₂ a moles con su masa molar (28.014 g/mol) — fíjate en que da un número menor que 1.'
   },
   {
@@ -654,8 +654,8 @@ const QUIZ=[
   },
   {
     q:'Ecuación: 2 Al + 3 Cl₂ → 2 AlCl₃\nMM: Al=26.982, AlCl₃=133.341\nSi reaccionan 27.0 g de Al, ¿cuántos g de AlCl₃ se obtienen?',
-    opts:['133.3 g','266.7 g','44.4 g','88.9 g'], ans:0,
-    exp:'27 g Al × (1 mol/26.982 g) × (2 mol AlCl₃/2 mol Al) × (133.341 g/mol) = 1.0007 × 1 × 133.341 = 133.4 g ≈ 133.3 g.',
+    opts:['133.4 g','266.9 g','44.5 g','89.0 g'], ans:0,
+    exp:'27 g Al × (1 mol/26.982 g) × (2 mol AlCl₃/2 mol Al) × (133.341 g/mol) = 1.0007 × 1 × 133.341 = 133.4 g.',
     cadena:'27 g Al × <span class="fc-frac"><span class="fc-num">1 mol</span><span class="fc-den">26.982 g</span></span> × <span class="fc-frac"><span class="fc-num">2 mol AlCl₃</span><span class="fc-den">2 mol Al</span></span> × <span class="fc-frac"><span class="fc-num">133.341 g</span><span class="fc-den">1 mol</span></span> = 133.4 g AlCl₃',
     hint:'Fíjate en la razón molar Al:AlCl₃ en la ecuación balanceada — es 1:1, así que los moles de Al y de AlCl₃ son iguales.'
   },

@@ -302,6 +302,8 @@
     border-color:var(--cobalt-light);
     box-shadow:0 0 20px rgba(58,106,192,0.7);
   }
+  .card.anion.oh{background:linear-gradient(160deg,#3a1c2e,#1d0d17);border-color:var(--oh,#CC79A7);box-shadow:0 2px 10px rgba(204,121,167,.3);}
+  .card.anion.ox{background:linear-gradient(160deg,#06382b,#021c15);border-color:var(--ox,#009E73);box-shadow:0 2px 10px rgba(0,158,115,.3);}
   .card.action{
     background:linear-gradient(160deg,#1E1A08,#0E0C02);
     border-color:#6B5A1A;
@@ -336,6 +338,8 @@
   /* MDEC color alignment for type badges */
   .card.cation .card-type-badge{ color:var(--cat-t,#92400e); background:var(--cat-b,#fef3c7); border-radius:4px; padding:1px 3px; opacity:1; }
   .card.anion .card-type-badge{ color:var(--an-t,#082f49); background:var(--an-b,#e0f2fe); border-radius:4px; padding:1px 3px; opacity:1; }
+  .card.anion.oh .card-type-badge{ color:var(--oh-t,#8d5373); background:var(--oh-b,#f8ecf3); }
+  .card.anion.ox .card-type-badge{ color:var(--ox-t,#007253); background:var(--ox-b,#dbf1eb); }
   .card-charge{
     font-family:var(--sans);
     font-size:0.65rem;
@@ -886,6 +890,8 @@
     border-color:var(--an,#0369a1);
     color:#082f49;
   }
+  :root[data-theme="light"] .card.anion.oh{background:var(--oh-b,#f8ecf3);border-color:var(--oh,#CC79A7);color:var(--oh-t,#8d5373);}
+  :root[data-theme="light"] .card.anion.ox{background:var(--ox-b,#dbf1eb);border-color:var(--ox,#009E73);color:var(--ox-t,#007253);}
   :root[data-theme="light"] .card.action{
     background:linear-gradient(160deg,#fefce8,#fef3c7);
     border-color:var(--gold-dark,#8B6914);
@@ -1430,11 +1436,11 @@ html{font-size:var(--base-fs)}
       <li>🟡 <strong>Intermedios ×2 c/u (8 cartas):</strong> Ba²⁺ · Zn²⁺ · Ag⁺ · Al³⁺</li>
       <li>🔴 <strong>Avanzados (19 cartas):</strong> Cu⁺(×2) Cu²⁺(×3) · Fe²⁺(×3) Fe³⁺(×3) · Sn²⁺(×2) Sn⁴⁺(×2) · Pb²⁺(×2) Pb⁴⁺(×2)</li>
     </ul>
-    <p style="margin-top:10px;"><strong>Mazo de Juego — 82 cartas:</strong></p>
+    <p style="margin-top:10px;"><strong>Mazo de Juego — 88 cartas:</strong></p>
     <ul>
-      <li><strong>Aniones −1 (50%):</strong> OH⁻ · Cl⁻ · Br⁻ · NO₃⁻ · HSO₄⁻ — <strong>6 copias c/u = 30 cartas</strong></li>
-      <li><strong>Aniones −2 (45%):</strong> O²⁻ · S²⁻ · CO₃²⁻ · SO₄²⁻ — <strong>6 copias c/u = 24 cartas</strong></li>
-      <li><strong>Aniones −3 (5%):</strong> PO₄³⁻ — <strong>4 copias = 4 cartas</strong></li>
+      <li><strong>Aniones −1:</strong> OH⁻ · Cl⁻ · Br⁻ · NO₃⁻ · NO₂⁻ · HSO₄⁻ — <strong>6 copias c/u = 36 cartas</strong></li>
+      <li><strong>Aniones −2:</strong> O²⁻ · S²⁻ · CO₃²⁻ · SO₄²⁻ — <strong>6 copias c/u = 24 cartas</strong></li>
+      <li><strong>Aniones −3:</strong> PO₄³⁻ — <strong>4 copias = 4 cartas</strong></li>
       <li><strong>Acciones — 24 cartas</strong> (ver tabla abajo)</li>
     </ul>
 
@@ -1870,7 +1876,7 @@ const NOMENCLATURE = {
   'CuCO3': ['carbonato cúprico','carbonato de cobre(ii)','trioxocarbonato de cobre'],
   
   // SULFATOS
-  'Na2SO4': ['sulfato de sodio','sulfato de sodio','tetraoxosulfato de sodio','sulfato sódico'],
+  'Na2SO4': ['sulfato de sodio','sulfato de sodio','tetraoxosulfato de disodio','sulfato sódico'],
   'CaSO4': ['sulfato de calcio','sulfato de calcio','tetraoxosulfato de calcio','sulfato cálcico'],
   'K2SO4': ['sulfato de potasio','sulfato de potasio','tetraoxosulfato de dipotasio','sulfato potásico'],
   'MgSO4': ['sulfato de magnesio','sulfato de magnesio','tetraoxosulfato de magnesio','sulfato magnésico'],
@@ -1893,13 +1899,13 @@ const NOMENCLATURE = {
   'AgNO2': ['nitrito de plata','nitrito de plata','dioxonitrato de plata','nitrito argéntico'],
 
   // FOSFATOS (con PO4 3-)
-  'Na3PO4': ['fosfato de sodio','fosfato de sodio','tetraoxofosfato de sodio','fosfato trisódico'],
-  'Ca3(PO4)2': ['fosfato de calcio','fosfato de calcio','tetraoxofosfato de calcio','fosfato tricálcico'],
-  'K3PO4': ['fosfato de potasio','fosfato de potasio','tetraoxofosfato de potasio','fosfato tripotásico'],
+  'Na3PO4': ['fosfato de sodio','fosfato de sodio','tetraoxofosfato de trisodio','fosfato trisódico'],
+  'Ca3(PO4)2': ['fosfato de calcio','fosfato de calcio','bis(tetraoxofosfato) de tricalcio','fosfato tricálcico'],
+  'K3PO4': ['fosfato de potasio','fosfato de potasio','tetraoxofosfato de tripotasio','fosfato tripotásico'],
   'AlPO4': ['fosfato de aluminio','fosfato de aluminio','tetraoxofosfato de aluminio','fosfato alumínico'],
   'FePO4': ['fosfato férrico','fosfato de hierro(iii)','tetraoxofosfato de hierro'],
-  'Li3PO4': ['fosfato de litio','fosfato de litio','tetraoxofosfato de litio','fosfato trilítico'],
-  'Mg3(PO4)2': ['fosfato de magnesio','fosfato de magnesio','tetraoxofosfato de magnesio','fosfato magnésico'],
+  'Li3PO4': ['fosfato de litio','fosfato de litio','tetraoxofosfato de trilitio','fosfato trilítico'],
+  'Mg3(PO4)2': ['fosfato de magnesio','fosfato de magnesio','bis(tetraoxofosfato) de trimagnesio','fosfato magnésico'],
 
   // ── AMONIO (NH4+) ───────────────────────────────────────────────────────────
   // Nota: el amonio NO forma óxidos. Con O2- forma agua → caso especial
@@ -2308,13 +2314,13 @@ const COMBINACIONES_INVALIDAS = {
     formula: 'H⁺ + O²⁻',
     explicacion: 'H⁺ con O²⁻ formaría H₂O (agua), pero el <strong>agua es un compuesto covalente</strong>, no iónico. No se genera por combinación catión-anión en nomenclatura inorgánica iónica.',
     reaccion: '2H⁺ + O²⁻ → H₂O (enlace covalente)',
-    consejo: 'Usa OH⁻, Cl⁻, SO₄²⁻ u otro anión con H⁺ para formar compuestos iónicos reales.',
+    consejo: 'Usa Cl⁻, NO₃⁻, SO₄²⁻ u otro anión con H⁺ para formar un ácido.',
   },
   'NH4+O':  {
     titulo: 'Combinación no válida',
     formula: 'NH₄⁺ + O²⁻',
     explicacion: 'El ion amonio (NH₄⁺) <strong>no forma óxidos</strong>. Al reaccionar con O²⁻, el amonio libera NH₃ (amoníaco) y forma agua, no un óxido iónico estable.',
-    reaccion: 'NH₄⁺ + O²⁻ → NH₃↑ + H₂O',
+    reaccion: '2NH₄⁺ + O²⁻ → 2NH₃↑ + H₂O',
     consejo: 'Juega OH⁻, Cl⁻, SO₄²⁻ u otro anión con NH₄⁺ para formar compuestos reales.',
   },
   'NH4+S':  {
@@ -2328,7 +2334,7 @@ const COMBINACIONES_INVALIDAS = {
   'Al+CO₃':  {
     titulo: 'Compuesto inestable',
     formula: 'Al³⁺ + CO₃²⁻',
-    explicacion: 'El carbonato de aluminio Al₂(CO₃)₃ <strong>no existe como sólido aislable</strong>. Al³⁺ hidroliza inmediatamente al CO₃²⁻ produciendo Al(OH)₃ y CO₂.',
+    explicacion: 'El carbonato de aluminio Al₂(CO₃)₃ <strong>no existe como sólido aislable</strong>. En agua, el Al³⁺ y el CO₃²⁻ reaccionan y producen Al(OH)₃ y CO₂.',
     reaccion: 'Al₂(CO₃)₃ + 3H₂O → 2Al(OH)₃↓ + 3CO₂↑',
     consejo: 'Usa SO₄²⁻, Cl⁻ u OH⁻ con Al³⁺ para compuestos estables.',
   },
@@ -2337,7 +2343,7 @@ const COMBINACIONES_INVALIDAS = {
     formula: 'Sn⁴⁺ + OH⁻',
     explicacion: 'El hidróxido de estaño(IV) Sn(OH)₄ <strong>no existe en forma simple</strong>. Es anfótero — actúa tanto como ácido como base — y se forma como óxido hidratado SnO₂·nH₂O, no como hidróxido iónico.',
     reaccion: 'Sn⁴⁺ + 4OH⁻ → SnO₂·2H₂O (óxido hidratado)',
-    consejo: 'Usa Sn²⁺ con OH⁻ para obtener Sn(OH)₂ (estannito), o Sn⁴⁺ con Cl⁻, SO₄²⁻.',
+    consejo: 'Usa Sn²⁺ con OH⁻ para obtener Sn(OH)₂ (hidróxido estannoso), o Sn⁴⁺ con Cl⁻, SO₄²⁻.',
   },
   'Pb(4)+OH':  {
     titulo: 'Compuesto anfótero inestable',
@@ -2598,7 +2604,7 @@ function renderBase(){
   const b=G.base;
   const oc=G.oxidationOverride;
   const el=document.getElementById('baseCard');
-  el.className='card '+b.color;
+  el.className='card '+b.color+claseMDEC(b);
   // Si hay override, mostrar la carga modificada visualmente
   const chargeDisplay = oc ? chargeStr(oc) : chargeStr(b.charge);
   const overrideBadge = oc
@@ -2632,9 +2638,14 @@ function chargeStr(c){
   return c>0?'+'+c:'−'+Math.abs(c);
 }
 
+/* Colores del MDEC: OH⁻ rosado y oxoaniones en verde; los demás aniones quedan en azul */
+function claseMDEC(c){
+  if(c.color!=='anion') return '';
+  return c.symbol==='OH' ? ' oh' : /^(NO₃|NO₂|HSO₄|CO₃|SO₄|PO₄)$/.test(c.symbol) ? ' ox' : '';
+}
 function makeCardEl(card, idx, clickable){
   const d=document.createElement('div');
-  d.className='card '+card.color;
+  d.className='card '+card.color+claseMDEC(card);
   if(G.selectedCards&&G.selectedCards.includes(idx)) d.classList.add('selected');
   // Primera vez que un humano ve una carta de acción en su mano: resaltarla
   // con un indicador visual + tooltip, sin obligar a leer el reglamento completo.
@@ -3007,13 +3018,17 @@ function buildExplicacion(formula, cation, anion, comp){
   const esMonovalente=monoValentes.includes(cation.symbol);
 
   // Tipo de compuesto
-  const tipo=anion.symbol==='OH'  ? 'hidróxido' :
+  const tipo=anion.symbol==='OH'&&cation.symbol==='H' ? 'agua' :
+              cation.symbol==='H'&&anion.symbol==='O' ? 'agua' :
+              cation.symbol==='H'&&/^(Cl|Br|S)$/.test(anion.symbol) ? 'ácido hídrico' :
+              cation.symbol==='H' ? 'oxácido' :
+              anion.symbol==='OH'  ? 'hidróxido' :
               anion.symbol==='O'   ? 'óxido básico' :
               anion.symbol==='S'   ? 'sulfuro' :
               anion.symbol==='N'   ? 'nitruro' :
               anion.symbol==='PO₄' ? 'fosfato (sal ternaria)' :
               (anion.symbol==='Cl'||anion.symbol==='Br') ? 'halogenuro (sal binaria)' :
-              anion.name&&anion.name.toLowerCase().includes('ato') ? 'sal oxigenada (oxisal)' :
+              anion.name&&/ato|ito/i.test(anion.name) ? 'sal oxigenada (oxisal)' :
               'compuesto iónico';
 
   let exp=`Tipo: <strong>${tipo}</strong>. `;
@@ -3214,12 +3229,15 @@ function showCompoundModal(cation, anion, comp, formula, extraTurn){
   const aniDisplay = nAni>1 ? `${nAni} ${anion.display}` : anion.display;
 
   const tipo = anion.symbol==='OH'&&cation.symbol==='H' ? 'Agua' :
+               cation.symbol==='H'&&anion.symbol==='O' ? 'Agua' :
+               cation.symbol==='H'&&/^(Cl|Br|S)$/.test(anion.symbol) ? 'Ácido hídrico' :
+               cation.symbol==='H' ? 'Oxácido' :
                anion.symbol==='OH'  ? 'Hidróxido' :
                anion.symbol==='O'   ? 'Óxido básico' :
                anion.symbol==='S'   ? 'Sulfuro' :
                anion.symbol==='N'   ? 'Nitruro' :
                (anion.symbol==='Cl'||anion.symbol==='Br') ? 'Halogenuro' :
-               anion.name&&anion.name.includes('ato') ? 'Oxisal' : 'Compuesto iónico';
+               anion.name&&/ato|ito/i.test(anion.name) ? 'Oxisal' : 'Compuesto iónico';
 
   const tipoColor = anion.color==='anion' ? 'var(--secondary)' : 'var(--primary)';
   const formulaHTML = formatFormula(formula);
@@ -3377,7 +3395,7 @@ const CARD_INFO = {
     nombre: 'Espionaje — Espía',
     icono: '👁️',
     tipo: 'Carta de Acción',
-    efecto: 'Ves la mano de un oponente y robas <strong>un anión aleatorio</strong> de su mano.',
+    efecto: 'Ves la mano de un oponente y eliges <strong>qué anión robarle</strong>.',
     uso: 'Juégala en tu turno. El oponente con menos cartas es el objetivo automático.',
     ejemplo: 'J2 tiene 3 cartas → Espionaje → ves su mano → robas su SO₄²⁻ → J2 queda con 2.',
     notas: '2 copias en el mazo. El anión robado va a tu mano y puedes usarlo en el mismo turno.',
@@ -3390,7 +3408,7 @@ const CARD_INFO = {
     efecto: 'Toma un nuevo catión del mazo como base. <strong>Debes jugar un anión inmediatamente</strong> en el mismo turno. Si no puedes, <strong>pierdes tu propio turno y robas 1 carta de penalización</strong>.',
     uso: 'Juégala solo cuando tienes aniones compatibles con la nueva base. Cambiar sin poder jugar anión = perder el turno.',
     ejemplo: 'Base Al³⁺ (difícil) → Cambio de Reactivo → nueva base Na⁺ → fácil de neutralizar.',
-    notas: '4 copias en el mazo. Doble efecto: nueva base + castigo al siguiente.',
+    notas: '4 copias en el mazo. Doble efecto: nueva base, pero si no puedes jugar pierdes el turno.',
     color: 'var(--cobalt-light)',
   },
 };

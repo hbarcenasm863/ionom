@@ -252,7 +252,7 @@ function retoBloque(z, r){
   return {tipo:'bloque', etiqueta:'Ubicación',
     pregunta:'¿En qué <b>bloque</b> de la tabla periódica está el <b>' + el.nombre + '</b> (' + el.sym + ')?',
     opciones:o.opciones, ok:o.ok,
-    explica:'<b>' + el.sym + '</b> termina en <b>' + t.txt + '</b> (' + config(z) + '), así que está en el bloque <b>' + t.blk + '</b>.'};
+    explica:EXCEPCIONES.has(z) ? '<b>' + el.sym + '</b> está en el bloque <b>' + t.blk + '</b> de la tabla (' + (t.blk === 'd' ? 'grupos 3 a 12' : 'las dos filas de abajo') + '). Su configuración es una excepción a la regla de llenado.' : '<b>' + el.sym + '</b> termina en <b>' + t.txt + '</b> (' + config(z) + '), así que está en el bloque <b>' + t.blk + '</b>.'};
 }
 function retoPeriodo(z, r){
   const el = ELEM[z], p = POS[z].p;
@@ -263,7 +263,7 @@ function retoPeriodo(z, r){
   return {tipo:'periodo', etiqueta:'Ubicación',
     pregunta:'¿En qué <b>periodo</b> está el <b>' + el.nombre + '</b> (' + el.sym + ')?',
     opciones:o.opciones, ok:o.ok,
-    explica:'El periodo es el mayor nivel <i>n</i> con electrones: ' + config(z) + ' → n = <b>' + p + '</b>.'};
+    explica:EXCEPCIONES.has(z) ? 'El <b>' + el.sym + '</b> está en la fila <b>' + p + '</b> de la tabla periódica.' : 'El periodo es el mayor nivel <i>n</i> con electrones: ' + config(z) + ' → n = <b>' + p + '</b>.'};
 }
 function retoGrupo(z, r){
   const el = ELEM[z], g = grupo(z), c = [];
@@ -274,7 +274,7 @@ function retoGrupo(z, r){
   return {tipo:'grupo', etiqueta:'Ubicación',
     pregunta:'¿En qué <b>grupo</b> (columna 1–18) está el <b>' + el.nombre + '</b> (' + el.sym + ')?',
     opciones:o.opciones, ok:o.ok,
-    explica:'<b>' + el.sym + '</b> termina en <b>' + t.txt + '</b>: ' + (t.blk === 's' ? 'en el bloque s el grupo es el número de electrones del subnivel s (' + g + ').' : t.blk === 'p' ? 'en el bloque p el grupo es 12 + los electrones del subnivel p (12 + ' + t.e + ' = ' + g + ').' : 'en el bloque d el grupo es 2 + los electrones del subnivel d (2 + ' + t.e + ' = ' + g + ').')};
+    explica:EXCEPCIONES.has(z) ? 'El <b>' + el.sym + '</b> está en la columna <b>' + g + '</b> de la tabla. Su configuración es una excepción: en el bloque d el grupo es la suma de los electrones de ns y (n−1)d.' : '<b>' + el.sym + '</b> termina en <b>' + t.txt + '</b>: ' + (t.blk === 's' ? 'en el bloque s el grupo es el número de electrones del subnivel s (' + g + ').' : t.blk === 'p' ? 'en el bloque p el grupo es 12 + los electrones del subnivel p (12 + ' + t.e + ' = ' + g + ').' : 'en el bloque d el grupo es 2 + los electrones del subnivel d (2 + ' + t.e + ' = ' + g + ').')};
 }
 function retoOx(z, r){
   const el = ELEM[z], lista = el.ox;

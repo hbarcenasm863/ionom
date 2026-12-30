@@ -979,8 +979,8 @@ function layoutLewis(M, st){
       ctx.font = '700 13px Trebuchet MS'; ctx.fillStyle = '#fde68a';
       ctx.fillText(st.M + carga(qM) + ' · ' + capasM.join(', ') + ' · como el ' + GAS[st.M] + ' · más pequeño', 190, H - 18);
       ctx.fillStyle = '#bfdbfe'; ctx.fillText(st.X + carga(-qX) + ' · ' + capasX.join(', ') + ' · como el ' + GAS[st.X] + ' · más grande', 520, H - 18);
-      if(fase === 2 && p >= 1 && dt > 2.6 && auto){ fase = 3; tf = now; mensaje(); }
-      if(fase === 3 && dt > 2.6 && auto){ fase = 4; tf = now; mensaje(); }
+      if(fase === 2 && p >= 1 && dt > 5 && auto){ fase = 3; tf = now; mensaje(); }
+      else if(fase === 3 && dt > 5 && auto){ fase = 4; tf = now; mensaje(); }
     } else {
       // red cristalina 2D que se arma: proporción según la fórmula
       if(!st.red) st.red = armarRed();

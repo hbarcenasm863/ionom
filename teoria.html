@@ -527,9 +527,9 @@ function speakText(btn){
 // ══════════════════════════════════════════
 const SEC_DASH = [
   {color:'#d97706', summary:'Cada ion tiene un color. Los 4 colores MDEC te dicen qué tipo de compuesto es y cómo nombrarlo.',
-   chips:['🔴 Catión (metal)','🔵 Anión simple','🟣 OH⁻ Hidróxido','🟢 Oxoanión'],
+   chips:['<span style="color:var(--cat)">●</span> Catión (metal)','<span style="color:var(--an)">●</span> Anión simple','<span style="color:var(--oh)">●</span> OH⁻ Hidróxido','<span style="color:var(--ox)">●</span> Oxoanión'],
    intro:'¿Alguna vez te has preguntado cómo saber de qué tipo es un compuesto con solo verlo? Con el sistema de colores MDEC, cada ion tiene su propio color: ámbar para el metal, azul para el anión simple, rosado para el OH⁻ y verde para el oxoanión. Cuando domines estos cuatro colores, vas a leer cualquier fórmula inorgánica como si fuera un mapa.'},
-  {color:'#0369a1', summary:'EO = carga que tendría el átomo si los electrones fueran completamente del ion más electronegativo.',
+  {color:'#0369a1', summary:'EO = carga que tendría el átomo si los electrones de cada enlace fueran del átomo más electronegativo.',
    chips:['O siempre −2','H: +1 en ácidos, −1 en hidruros','Suma de EO = 0','Metales de transición: variable'],
    intro:'¿Sabías que cada átomo lleva un "contador" de electrones ganados o perdidos? Eso es el estado de oxidación, y es la clave para nombrar cualquier compuesto inorgánico. Recuerda la regla de oro: en una molécula neutra, la suma de todos los EO siempre da cero. Con esa sola regla puedes calcular el EO de cualquier elemento desconocido.'},
   {color:'#0f766e', summary:'Binarios: 2 elementos. Ternarios: 3 elementos (con grupo oxoanión o OH).',
@@ -540,8 +540,8 @@ const SEC_DASH = [
    intro:'La sistemática es la más fácil de todas: solo tienes que contar. ¿Cuántos átomos de cada elemento hay en la fórmula? Uno es mono, dos es di, tres es tri, cuatro es tetra. No necesitas calcular ningún EO. Solo contar y poner el prefijo correcto antes del nombre del elemento.'},
   {color:'#d97706', summary:'Stock: nombre del metal + EO en romano. Tradicional: sufijos -oso (menor) / -ico (mayor).',
    chips:['Fe²⁺ = ferroso / hierro(II)','Fe³⁺ = férrico / hierro(III)','Solo metales de valencia variable','Fija: sin sufijo ni romano'],
-   intro:'¿Cómo diferencias el hierro que forma el óxido de Paz del Río del que forma la herrumbre? Con Stock o Tradicional: Stock usa número romano entre paréntesis como hierro(III), y Tradicional usa sufijos: -oso para la valencia menor y -ico para la mayor. Estos sistemas son solo para metales que pueden tener más de una valencia.'},
-  {color:'#7c3aed', summary:'Excepciones: Mn (2,4,7), Cr (2,3,6), Hg (1→Hg₂²⁺), 3 tipos de hidruros.',
+   intro:'¿Cómo diferencias los dos óxidos del hierro, FeO y Fe₂O₃? Con Stock o Tradicional: Stock usa número romano entre paréntesis como hierro(III), y Tradicional usa sufijos: -oso para la valencia menor y -ico para la mayor. Estos sistemas son solo para metales que pueden tener más de una valencia.'},
+  {color:'#7c3aed', summary:'Excepciones: Mn (2,3,4,6,7), Cr (2,3,6), Hg (1→Hg₂²⁺), 3 tipos de hidruros.',
    chips:['Mn: manganoso/mangánico/permangánico','Cr: cromoso/crómico → anhídrido crómico','Hg(I)→Hg₂²⁺ (ion mercurioso)','Hidruro metálico vs HX vs H₂O'],
    intro:'¡Atención! Aquí vienen los casos que más confunden en los exámenes. El manganeso tiene hasta cinco valencias, el cromo actúa a veces como no metal, y el mercurioso es el único catión diatómico del bachillerato. Prepárate para entender por qué estos metales rompen las reglas comunes, y cómo nombrarlos sin confundirte.'},
   {color:'#0f766e', summary:'La nomenclatura conecta con las ecuaciones: óxido → base → sal (metal) / anhídrido → ácido → sal (no metal).',
@@ -608,7 +608,7 @@ CONTENIDO[0] = `
     <div class="color-dot"></div>
     <div>
       <strong><span class="mayer-step-num">②</span> Azul — <span class="mayer-hl">Anión simple</span></strong>
-      <span>No metal que gana electrones. En el nombre recibe la terminación <em>-uro</em>. Forma sales binarias. Ejemplos: Cl⁻ (cloru<strong>ro</strong>), S²⁻ (sulfur<strong>o</strong>), O²⁻ (óxid<strong>o</strong>)</span>
+      <span>No metal que gana electrones. En el nombre recibe la terminación <em>-uro</em> (excepto el O²⁻, que es óxido). Ejemplos: Cl⁻ (clor<strong>uro</strong>), S²⁻ (sulf<strong>uro</strong>), O²⁻ (<strong>óxido</strong>)</span>
     </div>
   </div>
 
@@ -707,7 +707,7 @@ CONTENIDO[0] = `
       </div>
     </div>
     <div class="rw-item" role="button" tabindex="0" aria-expanded="false" onclick="toggleRwItem(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleRwItem(this);}">
-      <strong>NaHCO₃</strong>bicarbonato de sodio = levadura química
+      <strong>NaHCO₃</strong>bicarbonato de sodio = bicarbonato de cocina
       <div class="rw-detail">
         <div class="mdec-row">
           <div class="mdec-token"><span class="mdec-w ox">bicarbonato</span><span class="mdec-lbl ox">④ Verde · HCO₃⁻ (sal ácida)</span></div>
@@ -768,10 +768,10 @@ CONTENIDO[0] = `
   <div class="mq-question" id="mq-0-0">
     <p class="mq-q">¿Qué color representa al catión (metal) en el sistema MDEC?</p>
     <div class="mq-opts">
-      <button class="mq-btn" data-correct="true" onclick="checkMQ2(0,0,this)">🔴 Ámbar</button>
-      <button class="mq-btn" data-correct="false" data-why="Azul representa al anión simple (no metal que gana electrones). El catión (metal) es siempre ámbar." onclick="checkMQ2(0,0,this)">🔵 Azul</button>
-      <button class="mq-btn" data-correct="false" data-why="Rosado es el color del grupo OH⁻ (hidróxido). El metal/catión siempre va en ámbar." onclick="checkMQ2(0,0,this)">🟣 Rosado</button>
-      <button class="mq-btn" data-correct="false" data-why="Verde representa al oxoanión (SO₄²⁻, NO₃⁻…). El catión metálico siempre es ámbar." onclick="checkMQ2(0,0,this)">🟢 Verde</button>
+      <button class="mq-btn" data-correct="true" onclick="checkMQ2(0,0,this)"><span style="color:var(--cat)">●</span> Ámbar</button>
+      <button class="mq-btn" data-correct="false" data-why="Azul representa al anión simple (no metal que gana electrones). El catión (metal) es siempre ámbar." onclick="checkMQ2(0,0,this)"><span style="color:var(--an)">●</span> Azul</button>
+      <button class="mq-btn" data-correct="false" data-why="Rosado es el color del grupo OH⁻ (hidróxido). El metal/catión siempre va en ámbar." onclick="checkMQ2(0,0,this)"><span style="color:var(--oh)">●</span> Rosado</button>
+      <button class="mq-btn" data-correct="false" data-why="Verde representa al oxoanión (SO₄²⁻, NO₃⁻…). El catión metálico siempre es ámbar." onclick="checkMQ2(0,0,this)"><span style="color:var(--ox)">●</span> Verde</button>
     </div>
     <div class="mq-fb" id="mq-fb-0-0"></div>
   </div>
@@ -782,7 +782,7 @@ CONTENIDO[0] = `
 CONTENIDO[1] = `
 <div class="sect">
   <h2>Estados de oxidación (EO)</h2>
-  <p>El estado de oxidación es el número de electrones que un átomo ha perdido, ganado o compartido. Es fundamental para nombrar compuestos de metales con valencia variable.</p>
+  <p>El estado de oxidación es la carga que tendría un átomo si los electrones de cada enlace fueran del átomo más electronegativo. Es fundamental para nombrar compuestos de metales con valencia variable.</p>
 
   <h3>Reglas de asignación</h3>
   <div class="step-row">
@@ -885,7 +885,7 @@ CONTENIDO[1] = `
     <div class="step-n an">A</div>
     <div class="step-body an">
       <strong>Bloque s — Valencia FIJA</strong>
-      <p>Columnas 1 (IA) y 2 (IIA). Tienen 1 o 2 electrones en su última capa y los ceden todos. No pueden tener otro EO. Ejemplos: Na (+1), K (+1), Ca (+2), Mg (+2), Al (+3).</p>
+      <p>Columnas 1 (IA) y 2 (IIA). Tienen 1 o 2 electrones en su última capa y los ceden todos. No pueden tener otro EO. Ejemplos: Na (+1), K (+1), Ca (+2), Mg (+2). El Al (+3) también tiene un solo EO, pero es del bloque p.</p>
     </div>
   </div>
   <div class="step-row">
@@ -901,7 +901,8 @@ CONTENIDO[1] = `
     <tr><td>s (alcalinos)</td><td>IA</td><td><code>+1</code></td><td>Siempre la misma</td><td>Na, K, Li</td></tr>
     <tr><td>s (alcalinotérreos)</td><td>IIA</td><td><code>+2</code></td><td>Siempre la misma</td><td>Ca, Mg, Ba, Sr</td></tr>
     <tr><td>p (Al)</td><td>IIIA</td><td><code>+3</code></td><td>Fija</td><td>Al</td></tr>
-    <tr><td>d (transición)</td><td>III–XII</td><td>Múltiples</td><td>Depende del compuesto → calcular EO</td><td>Fe, Cu, Cr, Mn, Pb, Ni</td></tr>
+    <tr><td>d (transición)</td><td>III–XII</td><td>Múltiples</td><td>Depende del compuesto → calcular EO</td><td>Fe, Cu, Cr, Mn, Ni</td></tr>
+    <tr><td>p (Sn, Pb)</td><td>IVA</td><td><code>+2, +4</code></td><td>Depende del compuesto → calcular EO</td><td>Sn, Pb</td></tr>
   </table>
 
   <div class="ejemplo">
@@ -945,10 +946,10 @@ CONTENIDO[2] = `
   <!-- P1+P9 visual classification map -->
   <div class="compare-grid" style="margin-bottom:14px">
     <div class="compare-card" style="background:var(--cat-b);border:2px solid var(--cat)">
-      <h5 style="color:var(--cat-t)">🟡 Óxido básico</h5>
-      <div style="font-size:.8rem;color:var(--cat-t)"><strong>Metal + O</strong></div>
-      <div style="font-family:var(--mono);font-size:.78rem;color:var(--tx);margin-top:4px">Fe₂O₃, CaO, Na₂O</div>
-      <div style="font-size:.72rem;color:var(--dimmer);margin-top:4px">→ base con H₂O</div>
+      <h5 style="color:var(--tx)">Óxido básico</h5>
+      <div style="font-size:.8rem"><strong><span style="color:var(--cat-t)">Metal</span> + <span style="color:var(--an-t)">O</span></strong></div>
+      <div style="font-family:var(--mono);font-size:.78rem;margin-top:4px"><span style="color:var(--cat-t)">Na₂</span><span style="color:var(--an-t)">O</span>, <span style="color:var(--cat-t)">Ca</span><span style="color:var(--an-t)">O</span>, <span style="color:var(--cat-t)">Fe₂</span><span style="color:var(--an-t)">O₃</span></div>
+      <div style="font-size:.72rem;color:var(--dimmer);margin-top:4px">Los de Na, K, Ca y Ba dan una base con H₂O</div>
     </div>
     <div class="compare-card" style="background:var(--an-b);border:2px solid var(--an)">
       <h5 style="color:var(--an-t)">🔵 Anhídrido</h5>
@@ -957,9 +958,9 @@ CONTENIDO[2] = `
       <div style="font-size:.72rem;color:var(--dimmer);margin-top:4px">→ ácido con H₂O</div>
     </div>
     <div class="compare-card" style="background:var(--ox-b);border:2px solid var(--ox)">
-      <h5 style="color:var(--ox-t)">🟢 Sal binaria</h5>
-      <div style="font-size:.8rem;color:var(--ox-t)"><strong>Metal + No metal</strong></div>
-      <div style="font-family:var(--mono);font-size:.78rem;color:var(--tx);margin-top:4px">NaCl, CaF₂, FeCl₃</div>
+      <h5 style="color:var(--tx)">Sal binaria</h5>
+      <div style="font-size:.8rem"><strong><span style="color:var(--cat-t)">Metal</span> + <span style="color:var(--an-t)">No metal</span></strong></div>
+      <div style="font-family:var(--mono);font-size:.78rem;margin-top:4px"><span style="color:var(--cat-t)">Na</span><span style="color:var(--an-t)">Cl</span>, <span style="color:var(--cat-t)">Ca</span><span style="color:var(--an-t)">F₂</span>, <span style="color:var(--cat-t)">Fe</span><span style="color:var(--an-t)">Cl₃</span></div>
       <div style="font-size:.72rem;color:var(--dimmer);margin-top:4px">anión termina en -uro</div>
     </div>
   </div>
@@ -996,14 +997,14 @@ CONTENIDO[2] = `
     <div class="color-dot"></div>
     <div>
       <strong>Definición correcta de anhídrido</strong>
-      <span>Un anhídrido es un óxido de no metal que <strong>reacciona con agua para dar un ácido oxácido</strong>. No todos los óxidos de no metales son verdaderos anhídridos: Cl₂O (+1) reacciona débilmente; SO₃ (+6) y Cl₂O₇ (+7) sí son verdaderos anhídridos porque producen ácidos fuertes y estables.</span>
+      <span>Un anhídrido es un óxido de no metal que <strong>reacciona con agua para dar un ácido oxácido</strong>. No todos los óxidos de no metales son anhídridos: el CO, el NO y el N₂O no forman ácido con el agua (son óxidos neutros). Que el ácido sea débil no importa: el Cl₂O también es anhídrido, porque forma ácido hipocloroso.</span>
     </div>
   </div>
 
-  <h3>Comparación: fuerza de anhídridos del cloro</h3>
+  <h3>Comparación: anhídridos y la fuerza de su ácido</h3>
   <table class="tbl">
     <tr><th>Fórmula</th><th>EO del Cl</th><th>Reacción con H₂O</th><th>Ácido resultante</th><th>Clasificación</th></tr>
-    <tr><td><code>Cl₂O</code></td><td><code>+1</code></td><td>Cl₂O + H₂O → 2 HClO (débil)</td><td>HClO — ácido hipocloroso</td><td style="color:var(--dimmer);font-style:italic">débil — uso limitado</td></tr>
+    <tr><td><code>Cl₂O</code></td><td><code>+1</code></td><td>Cl₂O + H₂O → 2 HClO</td><td>HClO — ácido hipocloroso</td><td style="color:var(--dimmer);font-style:italic">ácido débil</td></tr>
     <tr><td><code>SO₃</code></td><td><code>+6</code></td><td>SO₃ + H₂O → H₂SO₄</td><td>H₂SO₄ — ácido sulfúrico</td><td style="color:var(--ox-t);font-weight:700">fuerte ✓</td></tr>
     <tr><td><code>Cl₂O₇</code></td><td><code>+7</code></td><td>Cl₂O₇ + H₂O → 2 HClO₄</td><td>HClO₄ — ácido perclórico</td><td style="color:var(--err);font-weight:700">muy fuerte ✓</td></tr>
   </table>
@@ -1064,7 +1065,7 @@ CONTENIDO[2] = `
     <div class="rw-item"><strong>Fe₂O₃</strong>Herrumbre · Yacimientos de hierro en Paz del Río, Boyacá (Acerías Paz del Río)</div>
     <div class="rw-item"><strong>CaCO₃</strong>Caliza · Explotada en Boyacá y la Sierra Nevada; base del cemento colombiano</div>
     <div class="rw-item"><strong>CaO</strong>Cal viva · Industria cementera (Cemex, Holcim en Colombia)</div>
-    <div class="rw-item"><strong>Cr₂O₃</strong>Óxido de cromo · Contaminante del Río Bogotá por curtiembres de San Benito</div>
+    <div class="rw-item"><strong>Cr₂O₃</strong>Óxido de cromo (III) · Pigmento verde de pinturas y vidrios</div>
     <div class="rw-item"><strong>KNO₃</strong>Nitrato de potasio · "Salitre"; históricamente extraído en la Sabana de Bogotá; fertilizantes</div>
     <div class="rw-item"><strong>Ca₃(PO₄)₂</strong>Fosfato tricálcico · Roca fosfórica, fertilizantes agrícolas</div>
     <div class="rw-item"><strong>BaSO₄</strong>Baritina · Mineral explotado en la minería colombiana; uso en fluidos de perforación</div>
@@ -1079,7 +1080,7 @@ CONTENIDO[2] = `
     <div class="color-dot"></div>
     <div>
       <strong>Río Bogotá y la Nomenclatura</strong>
-      <span>El Río Bogotá recibe Cr⁶⁺ (cromato, CrO₄²⁻) de curtiembres en San Benito. La nomenclatura te permite identificar el contaminante: el cromato de potasio K₂CrO₄ es diferente al dicromato K₂Cr₂O₇ — mismo metal, distinta proporción → distinta toxicidad. Conocer los nombres es conocer el problema.</span>
+      <span>El Río Bogotá recibe Cr⁶⁺ (cromato, CrO₄²⁻) de curtiembres en San Benito. La nomenclatura te permite identificar el contaminante: el cromato de potasio K₂CrO₄ es diferente al dicromato K₂Cr₂O₇ — los dos contienen Cr⁶⁺, que es tóxico, pero son sustancias distintas. Conocer los nombres es conocer el problema.</span>
     </div>
   </div>
 </div>
@@ -1120,9 +1121,9 @@ CONTENIDO[3] = `
 
   <h3>Reglas generales</h3>
   <ol class="sect ol">
-    <li>Se nombra primero el elemento menos electronegativo (el metal o el elemento de la izquierda)</li>
+    <li>En la fórmula se escribe primero el elemento menos electronegativo (el metal o el de la izquierda), pero el nombre empieza por el otro: Fe₂O₃ → tri<strong>óxido</strong> de di<strong>hierro</strong></li>
     <li>Se usa prefijo para indicar la cantidad de átomos de <em>cada</em> elemento</li>
-    <li>Si el prefijo termina en vocal y el nombre empieza en vocal, se omite la vocal del prefijo: <em>mono<del>o</del>xido</em> → <em>monóxido</em></li>
+    <li>Solo <em>mono-</em> pierde su vocal delante de óxido: <em>mono + óxido</em> → <em>monóxido</em>. Los demás la conservan: <em>pentaóxido</em>, <em>heptaóxido</em></li>
     <li>El segundo elemento termina en <strong>-uro</strong> (aniones simples) o <strong>-ido</strong> (óxidos, anhídridos)</li>
   </ol>
 
@@ -1224,10 +1225,10 @@ CONTENIDO[4] = `
     </div>
     <div class="compare-card" style="background:var(--ox-b);border:2px solid var(--ox)">
       <h5 style="color:var(--ox-t)">🔤 Tradicional</h5>
-      <div style="font-size:.82rem;color:var(--ox-t)"><strong>ferro</strong>so</div>
-      <div style="font-size:.82rem;color:var(--ox-t);margin-top:4px"><strong>fér</strong>rico</div>
-      <div style="font-size:.82rem;color:var(--ox-t);margin-top:4px"><strong>cu</strong>proso</div>
-      <div style="font-size:.82rem;color:var(--ox-t);margin-top:4px"><strong>cú</strong>prico</div>
+      <div style="font-size:.82rem;color:var(--ox-t)">ferr<strong>oso</strong></div>
+      <div style="font-size:.82rem;color:var(--ox-t);margin-top:4px">férr<strong>ico</strong></div>
+      <div style="font-size:.82rem;color:var(--ox-t);margin-top:4px">cupr<strong>oso</strong></div>
+      <div style="font-size:.82rem;color:var(--ox-t);margin-top:4px">cúpr<strong>ico</strong></div>
     </div>
   </div>
 
@@ -1263,7 +1264,7 @@ CONTENIDO[4] = `
   <p style="font-size:.83rem;color:var(--dim);margin-bottom:12px">Ejemplo: <strong>PbO₂</strong></p>
   <div class="step-row">
     <div class="step-n cat">1</div>
-    <div class="step-body cat"><strong>Identifica el tipo</strong><p>Pb (metal) + O → óxido básico.</p></div>
+    <div class="step-body cat"><strong>Identifica el tipo</strong><p>Pb (metal) + O → óxido.</p></div>
   </div>
   <div class="step-row">
     <div class="step-n cat">2</div>
@@ -1285,8 +1286,8 @@ CONTENIDO[4] = `
 
   <table class="tbl">
     <tr><th>Cuando es la valencia…</th><th>Sufijo</th><th>Ejemplo con Fe</th></tr>
-    <tr><td>Menor (la más baja)</td><td><span class="mayer-hl">-oso</span></td><td>ferroso (+2) → cloru<em>ro ferro<strong>so</strong></em></td></tr>
-    <tr><td>Mayor (la más alta)</td><td><span class="mayer-hl">-ico</span></td><td>férrico (+3) → cloru<em>ro fér<strong>rico</strong></em></td></tr>
+    <tr><td>Menor (la más baja)</td><td><span class="mayer-hl">-oso</span></td><td>ferroso (+2) → cloruro ferr<strong>oso</strong></td></tr>
+    <tr><td>Mayor (la más alta)</td><td><span class="mayer-hl">-ico</span></td><td>férrico (+3) → cloruro férr<strong>ico</strong></td></tr>
   </table>
 
   <div class="ejemplo">
@@ -1342,7 +1343,7 @@ CONTENIDO[4] = `
 
   <div class="error-box">
     <strong>❌ Error frecuente: -oso/-ico cuando hay más de 2 valencias</strong>
-    <p>La regla -oso/-ico solo funciona cuando el metal tiene <strong>exactamente 2 estados de oxidación</strong> comunes. Para Mn (+2, +3, +4) la nomenclatura Tradicional binaria falla: Mn³⁺ no tiene nombre Tradicional. Para esos casos se usa Stock obligatoriamente. Ver Sección 6 → Excepciones.</p>
+    <p>La regla -oso/-ico solo funciona cuando el metal tiene <strong>exactamente 2 estados de oxidación</strong> comunes. Para Mn (+2, +3, +4) la nomenclatura Tradicional binaria no alcanza: Mn²⁺ es manganoso y Mn³⁺ mangánico, pero al Mn⁴⁺ no le queda sufijo. Para esos casos se usa Stock obligatoriamente. Ver Sección 6 → Excepciones.</p>
   </div>
 </div>
 
@@ -1372,15 +1373,15 @@ CONTENIDO[5] = `
   <table class="tbl">
     <tr><th>EO</th><th>Fórmula ejemplo</th><th>Tradicional</th><th>Stock</th><th>Sistemática</th></tr>
     <tr><td><code>+2</code></td><td>MnO</td><td>óxido manganoso</td><td>óxido de manganeso (II)</td><td>óxido de manganeso</td></tr>
-    <tr><td><code>+3</code></td><td>Mn₂O₃</td><td style="color:var(--err);font-style:italic">— sin nombre —</td><td>óxido de manganeso (III)</td><td>trióxido de dimanganeso</td></tr>
-    <tr><td><code>+4</code></td><td>MnO₂</td><td>óxido mangánico</td><td>óxido de manganeso (IV)</td><td>dióxido de manganeso</td></tr>
+    <tr><td><code>+3</code></td><td>Mn₂O₃</td><td>óxido mangánico</td><td>óxido de manganeso (III)</td><td>trióxido de dimanganeso</td></tr>
+    <tr><td><code>+4</code></td><td>MnO₂</td><td style="color:var(--err);font-style:italic">— sin nombre con -oso/-ico —</td><td>óxido de manganeso (IV)</td><td>dióxido de manganeso</td></tr>
     <tr><td><code>+6</code></td><td>K₂MnO₄</td><td colspan="2">manganato de potasio (solo oxoanión)</td><td>tetraoxomanganato(VI) de dipotasio</td></tr>
     <tr><td><code>+7</code></td><td>KMnO₄</td><td colspan="2">permanganato de potasio (solo oxoanión)</td><td>tetraoxomanganato(VII) de potasio</td></tr>
   </table>
 
   <div class="error-box">
-    <strong>❌ Por qué falla la Tradicional con Mn en +3</strong>
-    <p>El sistema -oso/-ico asigna -oso al estado <em>menor</em> y -ico al <em>mayor</em> dentro de un par. Con Mn, hay tres estados binarios (+2, +3, +4): se asigna +2 → manganoso y +4 → mangánico, pero +3 queda sin nombre. Este es el límite del sistema Tradicional y por ello Stock es indispensable.</p>
+    <strong>❌ Por qué falla la Tradicional con Mn en +4</strong>
+    <p>El sistema -oso/-ico solo tiene dos sufijos. El Mn tiene tres óxidos frecuentes (+2, +3, +4): +2 → manganoso y +3 → mangánico, pero +4 queda sin sufijo. Por eso el MnO₂ se nombra con Stock, óxido de manganeso (IV), o con la Sistemática, dióxido de manganeso.</p>
   </div>
 </div>
 
@@ -1397,7 +1398,7 @@ CONTENIDO[5] = `
     <tr><td><code>+6</code></td><td>Cr₂O₇²⁻</td><td colspan="2">dicromato (oxoanión)</td><td>2 Cr por unidad del ion</td></tr>
   </table>
 
-  <p style="font-size:.82rem;color:var(--dimmer)"><strong>Clave:</strong> Cuando el EO es alto, el no metal/metal se vuelve ácido-formador. CrO₃ es anhídrido porque reacciona con agua para dar H₂CrO₄ (ácido crómico). Del mismo modo, SO₃ → H₂SO₄.</p>
+  <p style="font-size:.82rem;color:var(--dimmer)"><strong>Clave:</strong> Con un EO alto, el metal se comporta como un no metal: su óxido forma un ácido. CrO₃ es anhídrido porque reacciona con agua para dar H₂CrO₄ (ácido crómico). Del mismo modo, SO₃ → H₂SO₄.</p>
 </div>
 
 <div class="sect">
@@ -1504,15 +1505,15 @@ CONTENIDO[6] = `
 <div class="sect">
   <h2>Patrón 1 — Óxido básico + H₂O → Base (pH &gt; 7)</h2>
   <div class="mayer-rule">⛓️ <strong>Cadena del metal:</strong> <span class="mayer-hl">Metal → Óxido básico → Hidróxido → Sal</span></div>
-  <p>Un <strong>óxido básico</strong> (metal + O) reacciona con agua para producir una base (hidróxido). La solución resultante es alcalina.</p>
+  <p>Un <strong>óxido básico</strong> (metal + O) de un metal muy activo (Na, K, Ca, Ba) reacciona con agua y produce una base (hidróxido). La solución queda alcalina.</p>
 
   <div class="mdec-demo" style="margin-bottom:14px">
     <div class="mdec-row">
-      <div class="mdec-token"><span class="mdec-w cat">Na₂O</span><span class="mdec-lbl cat">Ámbar · óxido básico</span></div>
+      <div class="mdec-token"><span class="mdec-w neu"><span style="color:var(--cat-t)">Na₂</span><span style="color:var(--an-t)">O</span></span><span class="mdec-lbl neu">óxido básico</span></div>
       <div class="mdec-token"><span class="mdec-w neu">+</span><span class="mdec-lbl neu"></span></div>
       <div class="mdec-token"><span class="mdec-w neu">H₂O</span><span class="mdec-lbl neu">neutro</span></div>
       <div class="mdec-token"><span class="mdec-w neu">→</span><span class="mdec-lbl neu"></span></div>
-      <div class="mdec-token"><span class="mdec-w oh">2 NaOH</span><span class="mdec-lbl oh">Rosado · base</span></div>
+      <div class="mdec-token"><span class="mdec-w neu">2 <span style="color:var(--cat-t)">Na</span><span style="color:var(--oh-t)">OH</span></span><span class="mdec-lbl neu">base</span></div>
     </div>
     <div style="font-size:.78rem;color:var(--dim)">Na₂O + H₂O → 2 NaOH &nbsp;·&nbsp; pH &gt; 7 (básico)</div>
   </div>
@@ -1546,7 +1547,7 @@ CONTENIDO[6] = `
 </div>
 
 <div class="sect">
-  <h2>Patrón 3 — Ácido + Base → Sal + Agua (neutralización, pH ≈ 7)</h2>
+  <h2>Patrón 3 — Ácido + Base → Sal + Agua (neutralización)</h2>
   <p>Cuando un ácido y una base reaccionan, se produce una <strong>sal</strong> y <strong>agua</strong>. La reacción se llama neutralización porque los H⁺ del ácido se combinan con los OH⁻ de la base para formar H₂O.</p>
 
   <div class="ejemplo">
@@ -1609,7 +1610,7 @@ CONTENIDO[7] = `
     <tr><td><code>HSO₄⁻</code></td><td>bisulfato</td><td>hidrogenosulfato</td><td>H₂SO₄</td></tr>
     <tr><td><code>HSO₃⁻</code></td><td>bisulfito</td><td>hidrogenosulfito</td><td>H₂SO₃</td></tr>
     <tr><td><code>H₂PO₄⁻</code></td><td>dihidrogenofosfato</td><td>dihidrogenofosfato</td><td>H₃PO₄</td></tr>
-    <tr><td><code>HPO₄²⁻</code></td><td>fosfato ácido / hidrogenofosfato</td><td>hidrogenofosfato</td><td>H₃PO₄</td></tr>
+    <tr><td><code>HPO₄²⁻</code></td><td>fosfato monoácido</td><td>hidrogenofosfato</td><td>H₃PO₄</td></tr>
   </table>
 </div>
 
@@ -1667,7 +1668,7 @@ const PRETRAIN = [
   // 1 — Estados de Oxidación
   [{term:'Estado de oxidación (EO)', def:'número que indica cuántos electrones ganó o perdió un átomo en un compuesto'},{term:'Electroneutralidad', def:'la suma de todos los EO en un compuesto neutro siempre es igual a 0'},{term:'EO positivo (+)', def:'el átomo cedió electrones (actúa como catión)'},{term:'EO negativo (−)', def:'el átomo ganó electrones (actúa como anión)'}],
   // 2 — Tipos de compuestos
-  [{term:'Compuesto binario', def:'formado por exactamente 2 elementos (ej: NaCl, Fe₂O₃)'},{term:'Compuesto ternario', def:'formado por 3 elementos (ej: NaOH, Na₂SO₄)'},{term:'Anhídrido', def:'no metal + O₂, precursor del ácido oxácido al reaccionar con agua'},{term:'Sal', def:'catión metálico + anión no metálico (binaria) o + oxoanión (oxigenada)'}],
+  [{term:'Compuesto binario', def:'formado por exactamente 2 elementos (ej: NaCl, Fe₂O₃)'},{term:'Compuesto ternario', def:'formado por 3 elementos (ej: NaOH, Na₂SO₄)'},{term:'Anhídrido', def:'no metal + O, precursor del ácido oxácido al reaccionar con agua'},{term:'Sal', def:'catión metálico + anión no metálico (binaria) o + oxoanión (oxigenada)'}],
   // 3 — Sistemática
   [{term:'Prefijo mono-', def:'1 átomo de ese elemento (a veces omitido)'},{term:'Prefijo di-', def:'2 átomos del elemento'},{term:'Prefijo tri-', def:'3 átomos del elemento'},{term:'Prefijo tetra-', def:'4 átomos del elemento'}],
   // 4 — Stock/Tradicional
@@ -1675,7 +1676,7 @@ const PRETRAIN = [
   // 5 — Excepciones
   [{term:'Valencia variable', def:'el metal puede tener 2 o más EO (ej: Fe: +2 y +3, Mn: +2,+3,+4,+6,+7)'},{term:'Catión diatómico', def:'ion formado por dos átomos del mismo metal unidos: Hg₂²⁺'},{term:'Hidruro metálico', def:'metal + H donde H tiene EO = −1 (sólido iónico)'},{term:'Ácido hídrico', def:'no metal + H en solución acuosa: HCl(aq) = ácido clorhídrico'}],
   // 6 — Reactividad
-  [{term:'Óxido básico', def:'metal + O → reacciona con agua para dar una base (pH > 7)'},{term:'Anhídrido (óxido ácido)', def:'no metal + O → reacciona con agua para dar un ácido (pH < 7)'},{term:'Neutralización', def:'ácido + base → sal + agua (pH ≈ 7)'},{term:'Cadena de reactividad', def:'secuencia metal/no metal → óxido → base/ácido → sal, que conecta la nomenclatura con las ecuaciones químicas'}],
+  [{term:'Óxido básico', def:'metal + O → los de Na, K, Ca y Ba dan una base con agua; todos reaccionan con ácidos'},{term:'Anhídrido (óxido ácido)', def:'no metal + O → reacciona con agua para dar un ácido (pH < 7)'},{term:'Neutralización', def:'ácido + base → sal + agua (pH ≈ 7 si los dos son fuertes)'},{term:'Cadena de reactividad', def:'secuencia metal/no metal → óxido → base/ácido → sal, que conecta la nomenclatura con las ecuaciones químicas'}],
   // 7 — Sales ácidas
   [{term:'Ácido poliprótico', def:'ácido con más de un H ionizable: H₂SO₄, H₃PO₄, H₂CO₃'},{term:'Sal ácida', def:'sal formada por neutralización parcial de un ácido poliprótico'},{term:'Prefijo bi-', def:'indica que queda 1 H del ácido diprótico: bicarbonato = HCO₃⁻'},{term:'hidrogeno-', def:'prefijo IUPAC para indicar H retenido en el anión: hidrogenocarbonato'}],
 ];
