@@ -460,8 +460,9 @@ footer a{color:var(--an-t);text-decoration:none;font-weight:600}
         </div>
         <div class="canvas-wrap"><canvas id="cv-rutherford" width="800" height="420" aria-label="Simulación de la lámina de oro"></canvas></div>
         <div class="btn-row">
-          <button class="btn" id="ru-one">• Disparar 1</button>
-          <button class="btn" id="ru-burst">••• Ráfaga de 50</button>
+          <button class="btn" id="ru-guia">👀 Ver 3 casos, uno por uno</button>
+          <button class="btn ghost" id="ru-one">• Disparar 1</button>
+          <button class="btn ghost" id="ru-burst">••• Ráfaga de 50</button>
           <button class="btn ghost" id="ru-cont">▶ Haz continuo</button>
           <button class="btn ghost" id="ru-clear">↺ Reiniciar conteo</button>
         </div>
@@ -471,7 +472,7 @@ footer a{color:var(--an-t);text-decoration:none;font-weight:600}
           <div class="bar-row"><span>Desviadas (10°–90°)</span><div class="bar-bg"><div class="bar-fill" id="ru-b1" style="background:var(--cat)"></div></div><span class="n" id="ru-n1">0</span></div>
           <div class="bar-row"><span>Rebotan (&gt; 90°)</span><div class="bar-bg"><div class="bar-fill" id="ru-b2" style="background:var(--err)"></div></div><span class="n" id="ru-n2">0</span></div>
         </div>
-        <div class="info-box" id="ru-msg">Dispara una ráfaga con cada modelo y compara los conteos.</div>
+        <div class="info-box" id="ru-msg">Empieza con «Ver 3 casos» para seguir cada partícula. Después dispara una ráfaga con cada modelo y compara los conteos.</div>
         <div class="warn-box">🔎 <strong>Ojo con la escala:</strong> para que veas rebotes en pocos segundos, aquí el núcleo está dibujado miles de veces más grande de lo real. En el experimento original solo rebotaba aproximadamente <strong>1 de cada 8000</strong> partículas alfa. Por claridad solo se dibujan unos pocos electrones por átomo (el oro tiene 79).</div>
         <h3>¿Qué concluyó Rutherford?</h3>
         <ul>
@@ -1001,6 +1002,16 @@ setupPredict('ru-predict','no','Con el modelo de Thomson elegido, dispara una r�
   function spawn(){
     parts.push({x:-5,y:20+Math.random()*(H-40),vx:speed,vy:0,trail:[]});
   }
+  var TODOS=atoms, CAPA1=atoms.filter(function(a){return a.x===380;}); // en los casos guiados se ve una sola capa de átomos
+  // Tres casos guiados: se busca la altura de disparo que da cada resultado con el modelo de Rutherford
+  var guia=[], sig=null, GTXT=[['pasa lejos del núcleo:','casi recta','#166534'],['pasa cerca del núcleo:','se desvía','#8a5f00'],['casi choca con el núcleo:','rebota','#b91c1c']];
+  function prueba(y){ var p={x:-5,y:y,vx:speed,vy:0}; for(var k=0;k<900&&p.x<W+8&&p.x>-8&&p.y>-8&&p.y<H+8;k++) step(p,1.6); return {a:Math.abs(Math.atan2(p.vy,p.vx))*180/Math.PI,x:p.x,y:p.y}; }
+  function buscar(){ var c=[null,null,null], y0=190;
+    for(var d=42;d>0;d-=d>6?.5:.1){ var z=prueba(y0-d);
+      if(!c[0]&&d>=26&&z.a<4) c[0]=y0-d; if(!c[1]&&z.a>28&&z.a<62&&z.y<H*.8) c[1]=y0-d; if(!c[2]&&z.a>140) c[2]=y0-d; }
+    if(!c[2]) c[2]=y0-.02;
+    return c.map(function(y,k){ return y==null?null:{y:y,k:k}; }).filter(Boolean); }
+  function lanzarGuia(){ if(!guia.length) return; var g=guia.shift(); parts.push({x:-5,y:g.y,vx:speed,vy:0,trail:[],k:g.k}); }
   function step(p,T){
     var t=0;
     while(t<T){
@@ -1021,7 +1032,8 @@ setupPredict('ru-predict','no','Con el modelo de Thomson elegido, dispara una r�
     var ang=Math.abs(Math.atan2(p.vy,p.vx))*180/Math.PI;
     counts[ang<10?0:ang<=90?1:2]++;
     if(ang>maxAng) maxAng=ang;
-    trails.push({pts:p.trail,ang:ang}); if(trails.length>60) trails.shift();
+    trails.push({pts:p.trail,ang:ang,k:p.k});
+    if(p.k!=null){ if(guia.length) sig=performance.now()+1100; else $('ru-msg').innerHTML='👀 Las tres salieron con la misma velocidad. Lo único que cambió fue <strong>qué tan cerca del núcleo</strong> pasaron: las dos cargas son positivas y se repelen. Ahora dispara una ráfaga: ¿cuántas crees que rebotan?'; } if(trails.length>60) trails.shift();
     paintStats();
   }
   function paintStats(){
@@ -1040,50 +1052,57 @@ setupPredict('ru-predict','no','Con el modelo de Thomson elegido, dispara una r�
     }
   }
   function draw(){
-    ctx.fillStyle='#0b1622'; ctx.fillRect(0,0,W,H);
+    ctx.fillStyle='#f6f9fc'; ctx.fillRect(0,0,W,H);
     // fuente
     ctx.fillStyle='#475569'; ctx.fillRect(0,0,14,H);
-    ctx.save(); ctx.translate(9,H/2); ctx.rotate(-Math.PI/2); ctx.fillStyle='#e2e8f0'; ctx.font='bold 11px sans-serif'; ctx.textAlign='center'; ctx.fillText('FUENTE DE PARTÍCULAS α',0,0); ctx.restore();
+    ctx.save(); ctx.translate(9,H/2); ctx.rotate(-Math.PI/2); ctx.fillStyle='#e2e8f0'; ctx.font='700 13px Outfit, sans-serif'; ctx.textAlign='center'; ctx.fillText('FUENTE DE PARTÍCULAS α',0,0); ctx.restore();
     // átomos
     atoms.forEach(function(a){
       if(model==='thomson'){
         ctx.globalAlpha=.5; R3D.bola(ctx,a.x,a.y,R,'#ec4899'); ctx.globalAlpha=1;
-        ctx.fillStyle='#0b1622'; ctx.font='bold 12px sans-serif'; ctx.textAlign='center';
+        ctx.fillStyle='#0b1622'; ctx.font='700 14px Outfit, sans-serif'; ctx.textAlign='center';
         [[-18,-14],[14,-20],[0,4],[-22,16],[20,12],[2,26]].forEach(function(o){ R3D.bola(ctx,a.x+o[0],a.y+o[1],5,'#93c5fd'); ctx.fillStyle='#0b1622'; ctx.fillText('−',a.x+o[0],a.y+o[1]+4); });
       }else{
-        ctx.strokeStyle='rgba(147,197,253,.28)'; ctx.setLineDash([4,5]); ctx.lineWidth=1;
+        ctx.strokeStyle='rgba(30,58,95,.35)'; ctx.setLineDash([4,5]); ctx.lineWidth=1;
         ctx.beginPath(); ctx.arc(a.x,a.y,R,0,7); ctx.stroke(); ctx.setLineDash([]);
-        var g2=ctx.createRadialGradient(a.x,a.y,0,a.x,a.y,8);
+        var g2=ctx.createRadialGradient(a.x,a.y,0,a.x,a.y,13);
         g2.addColorStop(0,'rgba(248,113,113,1)'); g2.addColorStop(1,'rgba(248,113,113,0)');
-        ctx.fillStyle=g2; ctx.beginPath(); ctx.arc(a.x,a.y,8,0,7); ctx.fill();
-        R3D.bola(ctx,a.x,a.y,3.4,'#ef4444');
+        ctx.fillStyle=g2; ctx.beginPath(); ctx.arc(a.x,a.y,13,0,7); ctx.fill();
+        R3D.bola(ctx,a.x,a.y,6,'#dc2626'); ctx.fillStyle='#fff'; ctx.font='800 11px Outfit, sans-serif'; ctx.textAlign='center'; ctx.fillText('+',a.x,a.y+4);
         ctx.fillStyle='#93c5fd';
         var tt=performance.now()/1400;
-        for(var e=0;e<3;e++){ var an=tt*(1+e*.3)+e*2.1; R3D.bola(ctx,a.x+Math.cos(an)*R*.8,a.y+Math.sin(an)*R*.8,2.8,'#93c5fd'); }
+        for(var e=0;e<3;e++){ var an=tt*(1+e*.3)+e*2.1; R3D.bola(ctx,a.x+Math.cos(an)*R*.8,a.y+Math.sin(an)*R*.8,3.2,'#1e3a5f'); }
       }
     });
-    ctx.fillStyle='rgba(226,232,240,.75)'; ctx.font='bold 12px sans-serif'; ctx.textAlign='center';
-    ctx.fillText('Lámina de oro (átomos vistos "con lupa")',425,H-8);
     // trayectorias recientes
     trails.forEach(function(t){
-      ctx.strokeStyle=t.ang>90?'rgba(248,113,113,.8)':t.ang>=10?'rgba(251,191,36,.6)':'rgba(250,204,21,.16)';
-      ctx.lineWidth=t.ang>=10?1.6:1; ctx.beginPath();
+      ctx.strokeStyle=t.ang>90?'rgba(185,28,28,.8)':t.ang>=10?'rgba(180,110,0,.6)':t.k!=null?'rgba(22,101,52,.8)':'rgba(30,58,95,.16)';
+      ctx.lineWidth=t.k!=null?3:t.ang>=10?1.6:1; ctx.beginPath();
       t.pts.forEach(function(q,i){ if(i) ctx.lineTo(q[0],q[1]); else ctx.moveTo(q[0],q[1]); }); ctx.stroke();
     });
     // partículas en vuelo
     parts.forEach(function(p){
-      ctx.strokeStyle='rgba(250,204,21,.5)'; ctx.lineWidth=1.2; ctx.beginPath();
+      ctx.strokeStyle=p.k!=null?'rgba(180,110,0,.85)':'rgba(180,110,0,.45)'; ctx.lineWidth=p.k!=null?3:1.2; ctx.beginPath();
       p.trail.forEach(function(q,i){ if(i) ctx.lineTo(q[0],q[1]); else ctx.moveTo(q[0],q[1]); }); ctx.stroke();
-      R3D.bola(ctx,p.x,p.y,4.6,'#fde047');
+      R3D.bola(ctx,p.x,p.y,p.k!=null?9:4.6,'#f59e0b');
+      if(p.k!=null){ ctx.fillStyle='#0b1622'; ctx.font='800 11px Outfit, sans-serif'; ctx.textAlign='center'; ctx.fillText('α+',p.x,p.y+4); }
     });
+    // rótulos: van sobre franja blanca para que nunca queden encima de los átomos
+    function rot(t,x,y,col,al){ ctx.font='700 15px Outfit, sans-serif'; ctx.textAlign=al||'center'; var w=ctx.measureText(t).width, x0=al==='left'?x:al==='right'?x-w:x-w/2; ctx.fillStyle='rgba(255,255,255,.92)'; ctx.beginPath(); ctx.roundRect(x0-7,y-16,w+14,23,6); ctx.fill(); ctx.fillStyle=col; ctx.fillText(t,x,y); }
+    rot('Lámina de oro (vista con lupa)',425,20,'#0b1622');
+    if(model==='rutherford') rot('● núcleo (+)',560,H-12,'#b91c1c','left');
+    rot('partículas alfa, α (+) →',30,H-12,'#8a5f00','left');
+    var vis=trails.filter(function(t){return t.k!=null;}).map(function(t){return t.k;}).concat(parts.filter(function(p){return p.k!=null&&p.x>250;}).map(function(p){return p.k;}));
+    vis.forEach(function(k){ var g=GTXT[k]; rot((k+1)+'. '+g[0]+' '+g[1],k===2?30:530,k===0?H/2+10:k===1?60:H/2+60,g[2],'left'); });
   }
   var lastSpawn=0;
   function loop(ts){
     if(visible(cv)){
+      if(sig&&ts>sig){ sig=null; lanzarGuia(); }
       if((queue>0||cont)&&ts-lastSpawn>(cont?120:45)){ spawn(); if(queue>0) queue--; lastSpawn=ts; }
       for(var i=parts.length-1;i>=0;i--){
         var p=parts[i];
-        step(p,1.6);
+        step(p,p.k!=null?1.3:1.6);
         p.trail.push([p.x,p.y]);
         if(p.x>W+8||p.x<-8||p.y<-8||p.y>H+8){ record(p); parts.splice(i,1); }
       }
@@ -1095,7 +1114,7 @@ setupPredict('ru-predict','no','Con el modelo de Thomson elegido, dispara una r�
     b.addEventListener('click',function(){
       model=b.getAttribute('data-m');
       document.querySelectorAll('#ru-model button').forEach(function(x){ x.classList.toggle('on',x===b); });
-      parts=[]; trails=[]; counts=[0,0,0]; maxAng=0; paintStats();
+      parts=[]; guia=[]; sig=null; atoms=TODOS; trails=[]; counts=[0,0,0]; maxAng=0; paintStats();
       $('ru-msg').innerHTML=model==='thomson'?'Modelo de Thomson: carga positiva repartida en todo el átomo. Dispara una ráfaga.':'Modelo de Rutherford: la misma carga positiva, pero concentrada en un núcleo diminuto. Dispara una ráfaga y compara.';
     });
   });
@@ -1103,9 +1122,11 @@ setupPredict('ru-predict','no','Con el modelo de Thomson elegido, dispara una r�
     speed=parseFloat(this.value);
     $('ru-e-o').textContent=speed<=3.5?'baja':speed>=5.5?'alta':'media';
   });
-  $('ru-one').addEventListener('click',function(){ queue+=1; });
-  $('ru-burst').addEventListener('click',function(){ queue+=50; });
-  $('ru-cont').addEventListener('click',function(){ cont=!cont; this.textContent=cont?'⏸ Detener haz':'▶ Haz continuo'; });
+  $('ru-guia').addEventListener('click',function(){ if(cont) $('ru-cont').click(); queue=0; if(model!=='rutherford') document.querySelector('#ru-model [data-m="rutherford"]').click();
+    parts=[]; trails=[]; counts=[0,0,0]; maxAng=0; paintStats(); atoms=CAPA1; guia=buscar(); sig=null; $('ru-msg').innerHTML='Sigue cada partícula y fíjate a qué distancia del núcleo pasa.'; lanzarGuia(); });
+  $('ru-one').addEventListener('click',function(){ if(atoms!==TODOS){ atoms=TODOS; trails=[]; parts=[]; guia=[]; sig=null; } queue+=1; });
+  $('ru-burst').addEventListener('click',function(){ atoms=TODOS; guia=[]; sig=null; parts=parts.filter(function(p){return p.k==null;}); trails=trails.filter(function(t){return t.k==null;}); queue+=50; });
+  $('ru-cont').addEventListener('click',function(){ if(atoms!==TODOS){ atoms=TODOS; trails=[]; parts=[]; guia=[]; sig=null; } cont=!cont; this.textContent=cont?'⏸ Detener haz':'▶ Haz continuo'; });
   $('ru-clear').addEventListener('click',function(){ trails=[]; counts=[0,0,0]; maxAng=0; paintStats(); $('ru-msg').innerHTML='Conteo reiniciado.'; });
   paintStats(); requestAnimationFrame(loop);
 })();
@@ -1134,36 +1155,42 @@ setupPredict('ru-predict','no','Con el modelo de Thomson elegido, dispara una r�
   function eY(E){ return DY0+(DY1-DY0)*(E/-13.6); }
   var SX0=40, SX1=760, SY=388;
   function sX(l){ return SX0+(SX1-SX0)*(l-380)/(750-380); }
+  var ult=null;
+  function color(l){ return l<450?'violeta':l<500?'azul verdoso':'rojo'; }
+  function rotulo(a){ return a.from+' → '+a.to+': '+(region(a.lam)==='visible'?color(a.lam)+', '+Math.round(a.lam)+' nm':region(a.lam)+' (no se ve), '+Math.round(a.lam)+' nm'); }
   function draw(ts){
     ctx.fillStyle='#0b1622'; ctx.fillRect(0,0,W,H);
     // átomo
     for(var k=1;k<=NMAX;k++){
       ctx.strokeStyle=k===n&&!anim?'rgba(147,197,253,.85)':'rgba(147,197,253,.25)'; ctx.lineWidth=k===n?2:1;
       ctx.beginPath(); ctx.arc(AX,AY,rad(k),0,7); ctx.stroke();
-      ctx.fillStyle='rgba(203,213,225,.6)'; ctx.font='10px monospace'; ctx.textAlign='left';
+      ctx.fillStyle='rgba(203,213,225,.6)'; ctx.font='12px JetBrains Mono, monospace'; ctx.textAlign='left';
       ctx.fillText('n='+k,AX+rad(k)*.72+2,AY-rad(k)*.72);
     }
     R3D.bola(ctx,AX,AY,aEscala?2.4:8,'#ef4444');
     var r=rad(n), ang=aEscala? ts/700/(n*n*n)*4 : ts/700/Math.sqrt(n);   // a escala: ω ∝ 1/n³
     if(anim){
-      var p=Math.min(1,(ts-anim.t0)/700);
+      // A mano va despacio y por pasos: 1 baja el electrón · 2 sale el fotón · 3 el fotón llega a su línea del espectro
+      var q=Math.min(1,(ts-anim.t0)/anim.dur), lento=anim.dur>700&&anim.emit, p=lento?Math.min(1,q/.3):q;
+      anim.p=p; anim.q=q;
       r=rad(anim.from)+(rad(anim.to)-rad(anim.from))*p;
-      if(anim.photon){
-        // fotón saliendo del átomo (emisión) o llegando (absorción)
-        var dist=anim.emit?40+p*170:210-p*170;
-        var px=AX+Math.cos(anim.dir)*dist, py=AY+Math.sin(anim.dir)*dist;
-        ctx.strokeStyle=anim.col; ctx.lineWidth=2.4; ctx.beginPath();
+      if(!lento||q>.3){
+        var a2=lento?Math.min(1,(q-.3)/.25):p, dist=anim.emit?40+a2*(lento?100:170):210-p*170;
+        var px=AX+Math.cos(anim.dir)*dist, py=AY+Math.sin(anim.dir)*dist, giro=anim.dir, vis=anim.lam>=380&&anim.lam<=750;
+        if(lento&&q>.55&&vis){ var a3=(q-.55)/.45; a3=a3*a3*(3-2*a3); var tx=sX(anim.lam); giro=Math.atan2(SY-py,tx-px); px+=(tx-px)*a3; py+=(SY-20-py)*a3; }
+        else if(lento&&q>.55){ dist+=(q-.55)/.45*160; px=AX+Math.cos(anim.dir)*dist; py=AY+Math.sin(anim.dir)*dist; }
+        ctx.strokeStyle=anim.col; ctx.lineWidth=lento?4:2.4; ctx.beginPath();
         for(var s=-20;s<=20;s+=2){
           var w=Math.sin((s+ts/30)/3)*5;
-          var qx=px+Math.cos(anim.dir)*s-Math.sin(anim.dir)*w, qy=py+Math.sin(anim.dir)*s+Math.cos(anim.dir)*w;
+          var qx=px+Math.cos(giro)*s-Math.sin(giro)*w, qy=py+Math.sin(giro)*s+Math.cos(giro)*w;
           if(s===-20) ctx.moveTo(qx,qy); else ctx.lineTo(qx,qy);
         }
         ctx.stroke();
       }
-      if(p>=1){ n=anim.to; if(anim.emit) addLine(anim.lam); anim=null; }
+      if(q>=1){ n=anim.to; if(anim.emit) addLine(anim.lam); ult=lento?{t:ts,txt:rotulo(anim)}:null; anim=null; }
     }
     R3D.bola(ctx,AX+Math.cos(ang)*r,AY+Math.sin(ang)*r,7,'#60a5fa');
-    ctx.fillStyle='rgba(226,232,240,.75)'; ctx.font='bold 11px sans-serif'; ctx.textAlign='center';
+    ctx.fillStyle='rgba(226,232,240,.75)'; ctx.font='700 13px Outfit, sans-serif'; ctx.textAlign='center';
     ctx.fillText(aEscala?'Átomo de hidrógeno (radios a escala: r = n²·a₀)':'Átomo de hidrógeno (radios no a escala)',AX,AY+rad(NMAX)+18);
     // niveles de energía
     ctx.textAlign='left';
@@ -1171,24 +1198,27 @@ setupPredict('ru-predict','no','Con el modelo de Thomson elegido, dispara una r�
       var y=eY(En(k));
       ctx.strokeStyle=k===n?'#93c5fd':'rgba(148,163,184,.55)'; ctx.lineWidth=k===n?3:1.5;
       ctx.beginPath(); ctx.moveTo(DX0+60,y); ctx.lineTo(DX1-60,y); ctx.stroke();
-      if(k<=4){ ctx.fillStyle='rgba(203,213,225,.85)'; ctx.font='11px monospace';
-        ctx.fillText('n='+k,DX0+18,y+4+(k===4?-4:k===3?3:0)); ctx.fillText(fmt(En(k),2)+' eV',DX1-56,y+4+(k===4?-4:k===3?3:0)); }
+            if(k<=4){ ctx.fillStyle='rgba(203,213,225,.85)'; ctx.font='12px JetBrains Mono, monospace';
+        ctx.fillText('n='+k,DX0+18,y+4+(k===4?0:k===3?6:0)); ctx.fillText(fmt(En(k),2).replace('-','−')+' eV',DX1-56,y+4+(k===4?0:k===3?6:0)); }
     }
-    R3D.bola(ctx,(DX0+DX1)/2,eY(En(anim?anim.from:n)),6.5,'#60a5fa');
-    ctx.fillStyle='rgba(226,232,240,.75)'; ctx.font='bold 11px sans-serif'; ctx.textAlign='center';
-    ctx.fillText('Niveles de energía (a escala) · n = 5, 6… se juntan arriba',(DX0+DX1)/2,DY0-12);
+    R3D.bola(ctx,(DX0+DX1)/2,anim&&anim.dur>700?eY(En(anim.from))+(eY(En(anim.to))-eY(En(anim.from)))*(anim.p||0):eY(En(anim?anim.from:n)),6.5,'#60a5fa');
+    ctx.fillStyle='rgba(226,232,240,.75)'; ctx.font='700 13px Outfit, sans-serif'; ctx.textAlign='center';
+    ctx.fillText('Niveles de energía (a escala) · n = 5 y 6 quedan juntos arriba',(DX0+DX1)/2,DY0-12);
+    // rótulo del paso actual
+    var et=null; if(anim&&anim.dur>700&&anim.emit) et=anim.q<.3?'1. El electrón baja de n = '+anim.from+' a n = '+anim.to:anim.q<.55?'2. Sale un fotón':'3. '+rotulo(anim); else if(ult&&ts-ult.t<6000) et=ult.txt;
+    if(et){ ctx.font='700 16px Outfit, sans-serif'; ctx.textAlign='center'; ctx.fillStyle='#fde68a'; ctx.fillText(et,(DX0+DX1)/2,DY1+30); }
     // espectro
     ctx.fillStyle='#000'; ctx.fillRect(SX0,SY-18,SX1-SX0,36);
     lines.forEach(function(l){
       if(l.lam<380||l.lam>750) return;
       ctx.fillStyle=wlColor(l.lam); ctx.globalAlpha=Math.min(1,.45+l.c*.18);
       ctx.fillRect(sX(l.lam)-2,SY-18,4,36); ctx.globalAlpha=1;
-      ctx.fillStyle='rgba(226,232,240,.9)'; ctx.font='10px monospace'; ctx.fillText(Math.round(l.lam)+' nm',sX(l.lam),SY+30);
+      ctx.fillStyle='rgba(226,232,240,.9)'; ctx.font='12px JetBrains Mono, monospace'; ctx.fillText(Math.round(l.lam)+' nm',sX(l.lam),SY+30);
     });
     var grd=ctx.createLinearGradient(SX0,0,SX1,0);
     for(var lam=380;lam<=750;lam+=10) grd.addColorStop((lam-380)/370,wlColor(lam));
     ctx.fillStyle=grd; ctx.globalAlpha=.18; ctx.fillRect(SX0,SY-18,SX1-SX0,36); ctx.globalAlpha=1;
-    ctx.fillStyle='rgba(226,232,240,.75)'; ctx.font='bold 11px sans-serif';
+    ctx.fillStyle='rgba(226,232,240,.75)'; ctx.font='700 13px Outfit, sans-serif';
     ctx.fillText('Espectro de emisión observado (luz visible, 380–750 nm)',(SX0+SX1)/2,SY-24);
     var uv=lines.filter(function(l){return l.lam<380;}).length, ir=lines.filter(function(l){return l.lam>750;}).length;
     ctx.textAlign='left'; ctx.fillText('UV invisibles: '+uv,SX0,SY+44);
@@ -1202,7 +1232,7 @@ setupPredict('ru-predict','no','Con el modelo de Thomson elegido, dispara una r�
     if(anim||to===n) return;
     var from=n, lam=lambda(from,to), emit=to<from;
     var reg=region(lam), col=reg==='visible'?wlColor(lam):reg==='ultravioleta'?'#c4b5fd':'#fca5a5';
-    anim={from:from,to:to,t0:performance.now(),photon:true,emit:emit,lam:lam,col:col,dir:-Math.PI/2+(Math.random()-.5)*1.6};
+    ult=null; anim={from:from,to:to,t0:performance.now(),dur:silent?700:emit?3400:1200,photon:true,emit:emit,lam:lam,col:col,dir:silent||!emit?-Math.PI/2+(Math.random()-.5)*1.6:.5};
     paintLevels(to);
     $('bo-n').textContent='n = '+to;
     $('bo-e').textContent=fmt(En(to),2)+' eV';
