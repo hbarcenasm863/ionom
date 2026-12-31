@@ -64,7 +64,7 @@ body{background:var(--bg);color:var(--tx);font-family:var(--sans);min-height:100
 .sect ul,.sect ol{margin-left:20px;margin-bottom:12px}
 .sect li{font-size:.86rem;color:var(--tx2);line-height:1.65;margin-bottom:5px}
 .sect strong{color:var(--tx)}
-.sect code{background:var(--cat-b);padding:2px 6px;border-radius:4px;font-family:var(--mono);font-size:.82rem;color:var(--cat-t)}
+.sect code{background:var(--surf2);padding:2px 6px;border-radius:4px;font-family:var(--mono);font-size:.82rem;color:var(--tx)}
 
 .info-box{background:var(--an-b);border-left:4px solid var(--an);border-radius:var(--rs);padding:12px 16px;margin:12px 0;font-size:.84rem;color:var(--an-t)}
 .warn-box{background:var(--warn-b);border-left:4px solid var(--warn);border-radius:var(--rs);padding:12px 16px;margin:12px 0;font-size:.84rem;color:var(--warn-t)}
@@ -89,7 +89,7 @@ body{background:var(--bg);color:var(--tx);font-family:var(--sans);min-height:100
 .tbl th,.tbl td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--brd)}
 .tbl th{background:var(--an-b);font-weight:700;color:var(--an-t);font-size:.76rem;letter-spacing:.01em}
 .tbl tr:hover td{background:var(--surf2)}
-.tbl code{background:var(--cat-b);color:var(--cat-t);padding:2px 6px;border-radius:4px;font-family:var(--mono);font-size:.8rem}
+.tbl code{background:var(--surf2);color:var(--tx);padding:2px 6px;border-radius:4px;font-family:var(--mono);font-size:.8rem}
 
 /* PROGRESS (mismo patrón visual que funciones.html) */
 .progress-bar{height:6px;background:var(--brd);border-radius:3px;margin-bottom:6px;overflow:hidden}
@@ -187,6 +187,20 @@ html{font-size:var(--base-fs)}
   <a href="#practica" class="quick-practice" onclick="document.getElementById('practica').scrollIntoView({behavior:'smooth'});return false;">⬇️ Ir directo a la práctica</a>
 
   <!-- ── EL MOL ── -->
+  <!-- ── PALABRAS CLAVE (preentrenamiento) ── -->
+  <div class="sect">
+    <h2>Palabras clave de esta página</h2>
+    <p>Toca cada tarjeta para ver qué significa.</p>
+    <div class="glos claves">
+      <button type="button"><b>Mol</b><span class="hint">Toca para ver</span><span class="def">Cantidad que contiene 6,022 × 10²³ partículas.</span></button>
+      <button type="button"><b>Número de Avogadro</b><span class="hint">Toca para ver</span><span class="def">6,022 × 10²³ partículas por mol.</span></button>
+      <button type="button"><b>Masa atómica</b><span class="hint">Toca para ver</span><span class="def">Masa promedio de los átomos de un elemento, en u. Está en la tabla periódica.</span></button>
+      <button type="button"><b>Masa molar</b><span class="hint">Toca para ver</span><span class="def">Masa de un mol de una sustancia, en g/mol.</span></button>
+      <button type="button"><b>Fórmula empírica</b><span class="hint">Toca para ver</span><span class="def">La proporción más sencilla entre los átomos de un compuesto.</span></button>
+      <button type="button"><b>Fórmula molecular</b><span class="hint">Toca para ver</span><span class="def">Los átomos que tiene realmente cada molécula.</span></button>
+    </div>
+  </div>
+
   <div class="sect">
     <h2>¿Qué es el mol? <button class="tts-btn" onclick="speakText(this)" data-text="Sin el mol, la química sería imposible de hacer en el laboratorio — los átomos son demasiado pequeños para contarlos uno a uno. El mol es como una docena, pero gigantesca: 6 coma 022 por diez elevado a la veintitrés partículas. Ese número se llama constante de Avogadro y es el puente entre el mundo invisible de los átomos y la balanza que sí puedes usar en clase.">🔊 Escuchar</button></h2>
     <p>Los átomos y moléculas son tan pequeños que es imposible contarlos uno a uno. Los químicos usan una unidad llamada <strong>mol</strong> para referirse a una cantidad gigantesca pero precisa de partículas: el <strong>número de Avogadro</strong>.</p>
@@ -485,5 +499,6 @@ renderQ();
 <script src="assets/tarjetas.js?v=1"></script>
 <script src="assets/videos-datos.js"></script>
 <script src="assets/videos.js"></script>
+<script src="assets/claves.js"></script>
 </body>
 </html>

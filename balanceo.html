@@ -64,7 +64,7 @@ body{background:var(--bg);color:var(--tx);font-family:var(--sans);min-height:100
 .sect ul,.sect ol{margin-left:20px;margin-bottom:12px}
 .sect li{font-size:.86rem;color:var(--tx2);line-height:1.65;margin-bottom:5px}
 .sect strong{color:var(--tx)}
-.sect code{background:var(--cat-b);padding:2px 6px;border-radius:4px;font-family:var(--mono);font-size:.82rem;color:var(--cat-t)}
+.sect code{background:var(--surf2);padding:2px 6px;border-radius:4px;font-family:var(--mono);font-size:.82rem;color:var(--tx)}
 
 /* PROGRESS (mismo patrón visual que funciones.html) */
 .progress-bar{height:6px;background:var(--brd);border-radius:3px;margin-bottom:6px;overflow:hidden}
@@ -195,6 +195,19 @@ html{font-size:var(--base-fs)}
   <a href="#practica" class="quick-practice" onclick="document.getElementById('practica').scrollIntoView({behavior:'smooth'});return false;">⬇️ Ir directo a la práctica</a>
 
   <!-- ── POR QUÉ BALANCEAR ── -->
+  <!-- ── PALABRAS CLAVE (preentrenamiento) ── -->
+  <div class="sect">
+    <h2>Palabras clave de esta página</h2>
+    <p>Toca cada tarjeta para ver qué significa.</p>
+    <div class="glos claves">
+      <button type="button"><b>Reactivos</b><span class="hint">Toca para ver</span><span class="def">Las sustancias que hay al comienzo. Van a la izquierda de la flecha.</span></button>
+      <button type="button"><b>Productos</b><span class="hint">Toca para ver</span><span class="def">Las sustancias que se forman. Van a la derecha de la flecha.</span></button>
+      <button type="button"><b>Coeficiente</b><span class="hint">Toca para ver</span><span class="def">Número que va antes de la fórmula. Es lo único que se cambia al balancear.</span></button>
+      <button type="button"><b>Subíndice</b><span class="hint">Toca para ver</span><span class="def">Número pequeño dentro de la fórmula. No se cambia: sería otra sustancia.</span></button>
+      <button type="button"><b>Conservación de la masa</b><span class="hint">Toca para ver</span><span class="def">En una reacción los átomos no se crean ni se destruyen: solo se reorganizan.</span></button>
+    </div>
+  </div>
+
   <div class="sect">
     <h2>¿Por qué hay que balancear? <button class="tts-btn" onclick="speakText(this)" data-text="Si no balanceas una ecuación estás diciendo que los átomos aparecen o desaparecen de la nada — y eso es físicamente imposible. La Ley de Conservación de la Masa dice que los átomos que entran como reactivos son exactamente los mismos que salen como productos. Balancear es el paso que convierte una ecuación incompleta en una descripción real de la naturaleza.">🔊 Escuchar</button></h2>
     <div data-video="por-que-se-balancea"></div>
@@ -533,5 +546,6 @@ renderEj();
 <script src="assets/toc.js"></script>
 <script src="assets/ionom-ui.js"></script>
 <script src="assets/tarjetas.js?v=1"></script>
+<script src="assets/claves.js"></script>
 </body>
 </html>

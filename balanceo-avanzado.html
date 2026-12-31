@@ -75,7 +75,7 @@ body{background:var(--bg);color:var(--tx);font-family:var(--sans);min-height:100
 .sect ul,.sect ol{margin-left:20px;margin-bottom:12px}
 .sect li{font-size:.86rem;color:var(--tx2);line-height:1.65;margin-bottom:5px}
 .sect strong{color:var(--tx)}
-.sect code{background:var(--cat-b);padding:2px 6px;border-radius:4px;font-family:var(--mono);font-size:.82rem;color:var(--cat-t)}
+.sect code{background:var(--surf2);padding:2px 6px;border-radius:4px;font-family:var(--mono);font-size:.82rem;color:var(--tx)}
 
 .info-box{background:var(--an-b);border-left:4px solid var(--an);border-radius:var(--rs);padding:12px 16px;margin:12px 0;font-size:.84rem;color:var(--an-t);line-height:1.6}
 .warn-box{background:var(--warn-b);border-left:4px solid var(--warn);border-radius:var(--rs);padding:12px 16px;margin:12px 0;font-size:.84rem;color:var(--warn-t);line-height:1.6}
@@ -85,27 +85,27 @@ body{background:var(--bg);color:var(--tx);font-family:var(--sans);min-height:100
 .steps{display:flex;flex-direction:column;gap:14px;margin:16px 0}
 .step{display:grid;grid-template-columns:40px 1fr;gap:14px;align-items:start;background:var(--surf2);border:1.5px solid var(--brd);border-radius:var(--rs);padding:14px 16px}
 .step-n{width:40px;height:40px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1rem;flex-shrink:0}
-.step-n.alg{background:var(--oh-t)}
-.step-n.rdx{background:var(--ox)}
+.step-n.alg{background:#334155}
+.step-n.rdx{background:#64748b}
 .step-title{font-size:.88rem;font-weight:800;display:block;margin-bottom:4px}
-.step-title.alg{color:var(--oh-t)}
-.step-title.rdx{color:var(--ox-t)}
+.step-title.alg{color:var(--tx)}
+.step-title.rdx{color:var(--tx)}
 .step-body p{font-size:.83rem;color:var(--tx2);line-height:1.6;margin:4px 0}
 
 /* ALGEBRAIC EQUATION SYSTEM */
 .eq-sys{background:var(--surf2);border:1.5px solid var(--brd2);border-radius:var(--rs);padding:14px 18px;margin:12px 0;font-family:var(--mono);font-size:.85rem;line-height:2}
-.eq-sys .var{color:var(--oh-t);font-weight:800}
+.eq-sys .var{color:var(--tx);font-weight:800}
 .eq-sys .coef{color:var(--cat-t);font-weight:700}
 .eq-sys .eq-line{padding:2px 0;border-bottom:1px dashed var(--brd)}
 .eq-sys .eq-line:last-child{border-bottom:none}
 
 /* REDOX HALF-REACTIONS */
 .half-rx{border-radius:var(--rs);padding:14px 16px;margin:10px 0;font-family:var(--mono);font-size:.85rem;line-height:1.8;border:2px solid}
-.half-rx.oxid{background:var(--cat-b);border-color:var(--cat);color:var(--cat-t)}
-.half-rx.reduc{background:var(--an-b);border-color:var(--an);color:var(--an-t)}
+.half-rx.oxid{background:var(--surf2);border-color:#64748b;color:var(--tx)}
+.half-rx.reduc{background:var(--surf2);border-color:#334155;color:var(--tx)}
 .half-rx-label{font-size:.65rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px;display:block}
-.half-rx.oxid .half-rx-label{color:var(--cat-t)}
-.half-rx.reduc .half-rx-label{color:var(--an-t)}
+.half-rx.oxid .half-rx-label{color:var(--tx)}
+.half-rx.reduc .half-rx-label{color:var(--tx)}
 .eo-chip{display:inline-block;font-family:var(--sans);font-size:.7rem;font-weight:800;padding:1px 7px;border-radius:100px;margin:0 3px;vertical-align:middle}
 .eo-chip.up{background:var(--err);color:#fff}
 .eo-chip.dn{background:var(--ok);color:#fff}
@@ -116,8 +116,8 @@ body{background:var(--bg);color:var(--tx);font-family:var(--sans);min-height:100
 .worked-eq{font-family:var(--mono);font-size:.9rem;text-align:center;background:var(--surf2);border-radius:var(--rs);padding:10px 14px;margin:10px 0;color:var(--an-t);font-weight:700;border:1.5px dashed var(--brd2)}
 .ws{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;margin:10px 0}
 .ws-n{width:28px;height:28px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.8rem;flex-shrink:0}
-.ws-n.alg{background:var(--oh-t)}
-.ws-n.rdx{background:var(--ox)}
+.ws-n.alg{background:#334155}
+.ws-n.rdx{background:#64748b}
 .ws-body{font-size:.83rem;color:var(--tx2);line-height:1.6}
 .ws-body strong{color:var(--tx)}
 

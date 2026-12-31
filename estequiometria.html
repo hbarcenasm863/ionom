@@ -63,7 +63,7 @@ body{background:var(--bg);color:var(--tx);font-family:var(--sans);min-height:100
 .sect ul,.sect ol{margin-left:20px;margin-bottom:12px}
 .sect li{font-size:.86rem;color:var(--tx2);line-height:1.65;margin-bottom:5px}
 .sect strong{color:var(--tx)}
-.sect code{background:var(--cat-b);padding:2px 6px;border-radius:4px;font-family:var(--mono);font-size:.82rem;color:var(--cat-t)}
+.sect code{background:var(--surf2);padding:2px 6px;border-radius:4px;font-family:var(--mono);font-size:.82rem;color:var(--tx)}
 
 /* SIGNAL BOXES — Mayer P4 Signaling */
 .info-box{background:var(--an-b);border-left:4px solid var(--an);border-radius:var(--rs);padding:12px 16px;margin:12px 0;font-size:.84rem;color:var(--an-t);line-height:1.6}
@@ -229,6 +229,21 @@ html{font-size:var(--base-fs)}
 
 
   <a href="#practica" class="quick-practice" onclick="document.getElementById('practica').scrollIntoView({behavior:'smooth'});return false;">⬇️ Ir directo a la práctica</a>
+
+  <!-- ── PALABRAS CLAVE (preentrenamiento) ── -->
+  <div class="sect">
+    <h2>Palabras clave de esta página</h2>
+    <p>Toca cada tarjeta para ver qué significa.</p>
+    <div class="glos claves">
+      <button type="button"><b>Mol</b><span class="hint">Toca para ver</span><span class="def">Cantidad que contiene 6,022 × 10²³ partículas.</span></button>
+      <button type="button"><b>Masa molar</b><span class="hint">Toca para ver</span><span class="def">Masa de un mol de una sustancia, en g/mol.</span></button>
+      <button type="button"><b>Coeficiente</b><span class="hint">Toca para ver</span><span class="def">Número que va antes de cada fórmula en una ecuación balanceada.</span></button>
+      <button type="button"><b>Relación molar</b><span class="hint">Toca para ver</span><span class="def">Cociente entre coeficientes: cuántos moles de una sustancia hay por cada mol de otra.</span></button>
+      <button type="button"><b>Reactivo limitante</b><span class="hint">Toca para ver</span><span class="def">El que se acaba primero: decide cuánto producto se forma.</span></button>
+      <button type="button"><b>Reactivo en exceso</b><span class="hint">Toca para ver</span><span class="def">El que sobra al terminar la reacción.</span></button>
+      <button type="button"><b>Rendimiento</b><span class="hint">Toca para ver</span><span class="def">Producto real ÷ producto teórico × 100.</span></button>
+    </div>
+  </div>
 
   <!-- ── PRE-ENTRENAMIENTO — Mayer P9 Pre-training ── -->
   <div class="sect" style="border-left:4px solid var(--gold)">
@@ -734,5 +749,6 @@ renderQ();
 <script src="assets/tarjetas.js?v=1"></script>
 <script src="assets/videos-datos.js"></script>
 <script src="assets/videos.js"></script>
+<script src="assets/claves.js"></script>
 </body>
 </html>

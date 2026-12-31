@@ -124,7 +124,7 @@ body::after{content:'';position:fixed;inset:0;background-image:url("data:image/s
 .sect ul,.sect ol{margin-left:20px;margin-bottom:12px}
 .sect li{font-size:.86rem;color:var(--dim);line-height:1.65;margin-bottom:6px}
 .sect strong{color:var(--tx)}
-.sect code{background:var(--cat-b);padding:2px 6px;border-radius:4px;font-family:var(--mono);font-size:.82rem;color:var(--cat-t)}
+.sect code{background:var(--surf2);padding:2px 6px;border-radius:4px;font-family:var(--mono);font-size:.82rem;color:var(--tx)}
 
 /* TABLE */
 .tbl{width:100%;border-collapse:collapse;margin-bottom:16px;font-size:.84rem}
@@ -167,7 +167,7 @@ body::after{content:'';position:fixed;inset:0;background-image:url("data:image/s
 .pw-next-btn:hover{background:var(--cat-t)}
 
 /* Exercise */
-.ex-formula-disp{font-family:var(--mono);font-size:1.7rem;font-weight:700;color:var(--cat-t);text-align:center;padding:14px;background:var(--cat-b);border:2px solid var(--cat);border-radius:var(--rs);margin-bottom:16px;letter-spacing:.04em}
+.ex-formula-disp{font-family:var(--mono);font-size:1.7rem;font-weight:700;color:var(--tx);text-align:center;padding:14px;background:var(--surf2);border:2px solid var(--brd);border-radius:var(--rs);margin-bottom:16px;letter-spacing:.04em}
 .ex-step{border:1.5px solid var(--brd);border-radius:var(--rs);padding:14px 16px;margin-bottom:10px;transition:all .3s}
 .ex-step.locked{opacity:.38;pointer-events:none}
 .ex-step.active{border-color:var(--an);background:var(--an-b);box-shadow:0 0 0 3px rgba(3,105,161,.12)}
@@ -227,7 +227,7 @@ footer a:hover{text-decoration:underline}
 /* ══════════ MAPA DE REACTIVIDAD ══════════ */
 .react-map-section{margin:0 0 32px;padding:24px;background:var(--dp);border:1px solid var(--dp-brd);border-radius:var(--r);box-shadow:var(--sh2)}
 .react-map-section h2{font-family:var(--serif);font-size:1.1rem;font-style:italic;color:var(--dp-tx);margin-bottom:20px;text-align:center;letter-spacing:-.02em}
-.react-map-section h2 span{color:#b45309}
+.react-map-section h2 span{color:inherit}
 
 /* map two-column vertical layout */
 .rmap{display:grid;grid-template-columns:1fr 1fr;gap:0;width:100%;max-width:560px;margin:0 auto}
@@ -250,16 +250,16 @@ footer a:hover{text-decoration:underline}
 .rnode-label{font-size:.65rem;color:var(--dp-dim2);margin-top:3px;text-align:center}
 
 /* color variants */
-.rn-metal .rnode-box{background:#fef3c7;border-color:#d97706;color:#78350f}
-.rn-nometal .rnode-box{background:#dbeafe;border-color:var(--dp-accent);color:var(--dp-lo)}
-.rn-oxbas .rnode-box{background:#ffedd5;border-color:#ea580c;color:#7c2d12}
-.rn-anhid .rnode-box{background:#e0f2fe;border-color:#60a5fa;color:#1e3a5f}
-.rn-base .rnode-box{background:#ede9fe;border-color:#7c3aed;color:#4c1d95}
-.rn-acox .rnode-box{background:#cffafe;border-color:#06b6d4;color:#164e63}
-.rn-salox .rnode-box{background:#f3e8ff;border-color:#a855f7;color:#3b0764;font-size:.82rem}
-.rn-hidru .rnode-box{background:#fef9c3;border-color:#ca8a04;color:#713f12}
-.rn-achid .rnode-box{background:#dbeafe;border-color:#2563eb;color:#0f3460}
-.rn-salbin .rnode-box{background:#ccfbf1;border-color:#0d9488;color:#134e4a}
+.rn-metal .rnode-box{background:var(--cat-b);border-color:var(--cat);color:var(--cat-t)}
+.rn-nometal .rnode-box{background:var(--an-b);border-color:var(--an);color:var(--an-t)}
+.rn-oxbas .rnode-box{background:#fff;border-color:#64748b;color:#1e293b}
+.rn-anhid .rnode-box{background:#fff;border-color:#64748b;color:#1e293b}
+.rn-base .rnode-box{background:#fff;border-color:#64748b;color:#1e293b}
+.rn-acox .rnode-box{background:#fff;border-color:#64748b;color:#1e293b}
+.rn-salox .rnode-box{background:#fff;border-color:#64748b;color:#1e293b;font-size:.82rem}
+.rn-hidru .rnode-box{background:#fff;border-color:#64748b;color:#1e293b}
+.rn-achid .rnode-box{background:#fff;border-color:#64748b;color:#1e293b}
+.rn-salbin .rnode-box{background:#fff;border-color:#64748b;color:#1e293b}
 
 /* bottom row */
 .rmap-bottom{display:flex;align-items:flex-start;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:16px;padding-top:16px;border-top:1px solid var(--dp-brd);width:100%}
@@ -728,7 +728,7 @@ html{font-size:var(--base-fs)}
         </div>
       </div>
       <h2>Descripción e identificación <button class="tts-btn" onclick="speakText(this)" data-text="Los anhídridos, también llamados óxidos ácidos en Colombia, son compuestos binarios de no metal con oxígeno. Al disolverse en agua generan un ácido oxácido. Se nombran con el adjetivo del ácido correspondiente: por ejemplo, el SO tres es el anhídrido sulfúrico porque proviene del ácido sulfúrico.">🔊</button></h2>
-      <p>Compuesto binario formado por un <strong>no metal</strong> y <strong>oxígeno</strong>. El no metal actúa como ácido-formador: al disolverse en agua genera un ácido oxácido.</p>
+      <p>Compuesto binario formado por un <strong>no metal</strong> y <strong>oxígeno</strong>. Es un óxido ácido: al reaccionar con el agua forma un ácido oxácido.</p>
       <ul>
         <li>Solo 2 elementos en la fórmula.</li>
         <li>El primer (o único) elemento es un <strong>no metal</strong> (S, N, P, Cl, C…).</li>
@@ -1531,7 +1531,7 @@ html{font-size:var(--base-fs)}
           <div class="func-pattern">Metal + Oxoanión</div>
         </div>
       </div>
-      <h2>Descripción e identificación <button class="tts-btn" onclick="speakText(this)" data-text="Las sales oxigenadas se forman por la combinación de un catión metálico con un oxoanión, es decir, un anión que contiene oxígeno. Los oxoaniones más comunes son el sulfato, el nitrato, el carbonato y el fosfato. El nombre de la sal es el nombre del oxoanión seguido de de y el nombre del metal.">🔊</button></h2>
+      <h2>Descripción e identificación <button class="tts-btn" onclick="speakText(this)" data-text="Las sales oxigenadas se forman por la combinación de un catión metálico con un oxoanión, es decir, un anión que contiene oxígeno. Los oxoaniones más comunes son el sulfato, el nitrato, el carbonato y el fosfato. El nombre de la sal es el nombre del oxoanión seguido de la palabra «de» y el nombre del metal.">🔊</button></h2>
       <p>Compuesto formado por un <strong>metal</strong> y un <strong>oxoanión</strong> (anión que contiene oxígeno). El oxoanión tiene nombre propio que hay que memorizar.</p>
       <ul>
         <li>Contiene metal + anión con O (sulfato, nitrato, fosfato…).</li>

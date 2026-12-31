@@ -312,7 +312,21 @@ footer a{color:var(--an-t);text-decoration:none;font-weight:600}
 
   <!-- ═══════════ CONCEPTOS ═══════════ -->
   <section class="panel on" id="p-conceptos" role="tabpanel">
-    <div class="sect">
+    <!-- ── PALABRAS CLAVE (preentrenamiento) ── -->
+  <div class="sect">
+    <h2>Palabras clave de esta página</h2>
+    <p>Toca cada tarjeta para ver qué significa.</p>
+    <div class="glos claves">
+      <button type="button"><b>Nivel de energía (n)</b><span class="hint">Toca para ver</span><span class="def">Capa principal del átomo: 1, 2, 3… Entre mayor es n, más lejos del núcleo suelen estar los electrones.</span></button>
+      <button type="button"><b>Subnivel</b><span class="hint">Toca para ver</span><span class="def">Parte de un nivel: s, p, d o f.</span></button>
+      <button type="button"><b>Orbital</b><span class="hint">Toca para ver</span><span class="def">Zona donde es más probable hallar un electrón. Caben máximo dos.</span></button>
+      <button type="button"><b>Espín</b><span class="hint">Toca para ver</span><span class="def">Propiedad del electrón que se dibuja con ↑ o ↓.</span></button>
+      <button type="button"><b>Configuración electrónica</b><span class="hint">Toca para ver</span><span class="def">Lista de los subniveles ocupados y cuántos electrones tiene cada uno: 1s² 2s² 2p⁴.</span></button>
+      <button type="button"><b>Electrones de valencia</b><span class="hint">Toca para ver</span><span class="def">Los que participan en los enlaces. En los grupos principales son los del último nivel.</span></button>
+    </div>
+  </div>
+
+  <div class="sect">
       <h2>🪐 De las órbitas de Bohr a los orbitales</h2>
       <p>En la <a href="atomo.html">página de Teoría Atómica</a> viste que Bohr ubicó los electrones en <strong>niveles de energía</strong> (n = 1, 2, 3…). El modelo mecánico-cuántico conserva esos niveles, pero dice que cada uno se divide en <strong>subniveles</strong> (s, p, d, f) y cada subnivel en <strong>orbitales</strong>: regiones donde es muy probable encontrar al electrón. En cada orbital caben como máximo <strong>2 electrones</strong>.</p>
       <div class="tbl-wrap"><table class="tbl">
@@ -1394,5 +1408,6 @@ if(h) showTab(h,false);
 <script src="assets/videos-datos.js"></script>
 <script src="assets/videos.js"></script>
 <script src="assets/pantalla.js"></script>
+<script src="assets/claves.js"></script>
 </body>
 </html>

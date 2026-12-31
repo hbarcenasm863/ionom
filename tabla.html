@@ -48,10 +48,10 @@
 
   /* ═══ Paleta "metales / no metales / metaloides" ═══
      Realineada con MDEC: Metal→ambar (catión), No metal→azul (anión),
-     Metaloide→violeta (tono neutro reusado, sin relación con OH⁻ aquí) */
+     Metaloide→gris (neutro: el rosado es solo del OH⁻) */
   --mn-metal:var(--cat);     --mn-metal-b:var(--cat-b);     --mn-metal-t:var(--cat-t);
   --mn-nonmetal:var(--an);   --mn-nonmetal-b:var(--an-b);   --mn-nonmetal-t:var(--an-t);
-  --mn-metalloid:var(--oh);  --mn-metalloid-b:var(--oh-b);  --mn-metalloid-t:var(--oh-t);
+  --mn-metalloid:#475569;    --mn-metalloid-b:#e2e8f0;    --mn-metalloid-t:#1e293b;
 
   /* ═══ Paleta "bloques s/p/d/f" ═══ */
   --blk-s:#e11d48; --blk-s-b:#ffe4e6; --blk-s-t:#881337;
@@ -76,7 +76,7 @@
   --el-act:#374151;     --el-act-b:#f3f4f6; --el-act-t:#111827;
   --mn-metal:var(--cat);     --mn-metal-b:var(--cat-b);     --mn-metal-t:var(--cat-t);
   --mn-nonmetal:var(--an);   --mn-nonmetal-b:var(--an-b);   --mn-nonmetal-t:var(--an-t);
-  --mn-metalloid:var(--oh);  --mn-metalloid-b:var(--oh-b);  --mn-metalloid-t:var(--oh-t);
+  --mn-metalloid:#94a3b8;    --mn-metalloid-b:#334155;    --mn-metalloid-t:#e2e8f0;
   --blk-s:#e11d48; --blk-s-b:#ffe4e6; --blk-s-t:#881337;
   --blk-p:#d97706; --blk-p-b:#fef3c7; --blk-p-t:#78350f;
   --blk-d:#2563eb; --blk-d-b:#dbeafe; --blk-d-t:#1e3a8a;
@@ -197,7 +197,7 @@ body::after{content:'';position:fixed;inset:0;background-image:url("data:image/s
 .el-tile.actinide  {background:var(--el-act-b);border-color:var(--el-act);color:var(--el-act-t)}
 
 /* ═══ PALETA "METALES / NO METALES / METALOIDES" (modo por defecto)
-   Reusa la paleta MDEC: metal→ambar (--cat), no metal→azul (--an), metaloide→violeta (--oh) ═══ */
+   Reusa la paleta MDEC: metal→ambar (--cat), no metal→azul (--an), metaloide→gris ═══ */
 .el-tile.mn-metal    {background:var(--mn-metal-b);border-color:var(--mn-metal);color:var(--mn-metal-t)}
 .el-tile.mn-nonmetal {background:var(--mn-nonmetal-b);border-color:var(--mn-nonmetal);color:var(--mn-nonmetal-t)}
 .el-tile.mn-metalloid{background:var(--mn-metalloid-b);border-color:var(--mn-metalloid);color:var(--mn-metalloid-t)}
@@ -650,6 +650,20 @@ html{font-size:var(--base-fs)}
   <!-- ═══════════ TABLA ═══════════ -->
   <section class="panel on" id="p-tabla" role="tabpanel">
 
+  <!-- ── PALABRAS CLAVE (preentrenamiento) ── -->
+  <div class="sect">
+    <h2>Palabras clave de esta página</h2>
+    <p>Toca cada tarjeta para ver qué significa.</p>
+    <div class="glos claves">
+      <button type="button"><b>Número atómico (Z)</b><span class="hint">Toca para ver</span><span class="def">Número de protones. Ordena los elementos en la tabla.</span></button>
+      <button type="button"><b>Periodo</b><span class="hint">Toca para ver</span><span class="def">Fila horizontal: dice cuál es el último nivel de energía ocupado.</span></button>
+      <button type="button"><b>Grupo</b><span class="hint">Toca para ver</span><span class="def">Columna vertical: reúne elementos con propiedades parecidas.</span></button>
+      <button type="button"><b>Radio atómico</b><span class="hint">Toca para ver</span><span class="def">Medida del tamaño del átomo.</span></button>
+      <button type="button"><b>Energía de ionización</b><span class="hint">Toca para ver</span><span class="def">Energía que se necesita para quitarle un electrón a un átomo en estado gaseoso.</span></button>
+      <button type="button"><b>Electronegatividad</b><span class="hint">Toca para ver</span><span class="def">Qué tanto atrae un átomo los electrones de un enlace.</span></button>
+    </div>
+  </div>
+
   <!-- ── PRETRAIN BOX: qué información tiene cada celda ── -->
   <div class="pretrain-box" role="note" aria-label="Orientación: información en cada celda">
     <h4>¿Qué muestra cada celda?</h4>
@@ -663,7 +677,7 @@ html{font-size:var(--base-fs)}
 
   <!-- ── Aviso de paleta independiente ── -->
   <div class="paleta-aviso" role="note">
-    <strong>Nota sobre los colores:</strong> en la vista <strong>⚙️ Metales / No metales</strong> reusamos los mismos colores de nomenclatura: <strong>ambar = metal</strong> (forma cationes), <strong>azul = no metal</strong> (forma aniones simples) y <strong>rosado = metaloide</strong> (color neutro, no significa OH⁻ aquí). Las vistas <strong>🧪 Familias</strong> y <strong>🔲 Bloques s·p·d·f</strong> usan en cambio una <em>paleta geológica independiente</em> del sistema MDEC — <strong>no</strong> tienen relación con los colores de nomenclatura (ej. aquí púrpura = transición, teal = halógenos). La leyenda debajo explica cada categoría según la vista activa.
+    <strong>Nota sobre los colores:</strong> en la vista <strong>⚙️ Metales / No metales</strong> reusamos los mismos colores de nomenclatura: <strong>ámbar = metal</strong> (forma cationes), <strong>azul = no metal</strong> (forma aniones simples) y <strong>gris = metaloide</strong>.<br><br>Las vistas <strong>🧪 Familias</strong> y <strong>🔲 Bloques s·p·d·f</strong> usan en cambio una <em>paleta geológica independiente</em> del sistema MDEC — <strong>no</strong> tienen relación con los colores de nomenclatura (ej. aquí púrpura = transición, teal = halógenos). La leyenda debajo explica cada categoría según la vista activa.
   </div>
 
   <!-- ── Selector de modo de color ── -->
@@ -673,7 +687,7 @@ html{font-size:var(--base-fs)}
     <button type="button" class="color-mode-btn active" data-mode="metal" onclick="setColorMode('metal')">⚙️ Metales / No metales</button>
     <button type="button" class="color-mode-btn" data-mode="block" onclick="setColorMode('block')">🔲 Bloques s·p·d·f</button>
   </div>
-  <p style="font-size:.7rem;color:var(--dimmer);margin:-8px 0 16px;max-width:780px">🧪 Familias y 🔲 Bloques s·p·d·f: clasifican elementos con colores propios (no tienen relación con los colores ambar/azul/rosado/verde de nomenclatura).</p>
+  <p style="font-size:.7rem;color:var(--dimmer);margin:-8px 0 16px;max-width:780px">🧪 Familias y 🔲 Bloques s·p·d·f: clasifican elementos con colores propios (no tienen relación con los colores ámbar/azul/rosado/verde de nomenclatura).</p>
 
   <div class="tabla-scroll">
     <!-- MAIN TABLE -->
@@ -851,7 +865,7 @@ html{font-size:var(--base-fs)}
       <div style="font-size:1.2rem;font-weight:800;color:var(--an-t);font-family:Georgia,serif;font-style:italic">¿Cómo usar la tabla?</div>
     </div>
     <div style="display:flex;flex-direction:column;gap:9px;margin-bottom:18px;font-size:.82rem;color:var(--dim)">
-      <div style="padding:10px 12px;background:var(--an-b);border-radius:8px;border-left:3px solid var(--an)"><strong style="color:var(--an-t)">🎨 Colores por categoría:</strong> por defecto, ámbar = metal, azul = no metal y rosado = metaloide (los mismos colores de nomenclatura). También puedes ver la tabla por familias o por bloques s·p·d·f: esos dos modos usan una paleta propia, distinta al sistema MDEC. La leyenda debajo de la tabla explica cada color.</div>
+      <div style="padding:10px 12px;background:var(--an-b);border-radius:8px;border-left:3px solid var(--an)"><strong style="color:var(--an-t)">🎨 Colores por categoría:</strong> por defecto, ámbar = metal, azul = no metal (los mismos colores de nomenclatura) y gris = metaloide. También puedes ver la tabla por familias o por bloques s·p·d·f: esos dos modos usan una paleta propia, distinta al sistema MDEC. La leyenda debajo de la tabla explica cada color.</div>
       <div style="padding:10px 12px;background:var(--cat-b);border-radius:8px;border-left:3px solid var(--cat)"><strong style="color:var(--cat-t)">👆 Toca o haz clic:</strong> selecciona cualquier elemento para ver su número atómico, masa, estados de oxidación (en etiquetas ámbar y azul), electronegatividad y contexto colombiano.</div>
       <div style="padding:10px 12px;background:var(--ox-b);border-radius:8px;border-left:3px solid var(--ox)"><strong style="color:var(--ox-t)">🔊 Narración de voz:</strong> al abrir un elemento, pulsa el botón "Escuchar información" para oírla en voz alta.</div>
     </div>
@@ -1111,7 +1125,7 @@ const LEGEND_TITLE = {
   block: 'Bloques s, p, d y f'
 };
 
-// Default: Metales/No metales/Metaloides (realineado con MDEC: ambar/azul/violeta)
+// Default: Metales/No metales/Metaloides (realineado con MDEC: ámbar/azul/gris)
 let currentColorMode = 'metal';
 
 function setColorMode(mode){
@@ -1273,7 +1287,7 @@ function openTablaIntro() {
 
 function speakTablaIntro() {
   speak('¡Bienvenido a la tabla periódica de IonNom! Toca o haz clic en cualquier elemento para escuchar su información. ' +
-    'Al comienzo ves tres colores: ámbar para los metales, azul para los no metales y rosado para los metaloides. ' +
+    'Al comienzo ves tres colores: ámbar para los metales, azul para los no metales y gris para los metaloides. ' +
     'Con los botones puedes cambiar a la vista de familias o a la de bloques. ' +
     'La leyenda debajo te explica cada color. ¡Explora!');
 }
@@ -2310,5 +2324,6 @@ if(h) showTab(h,false);
 <script src="assets/pantalla.js"></script>
 <script src="assets/videos-datos.js"></script>
 <script src="assets/videos.js"></script>
+<script src="assets/claves.js"></script>
 </body>
 </html>
