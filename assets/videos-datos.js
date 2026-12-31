@@ -403,5 +403,117 @@ window.VIDEOS_DATOS={
   ["El puente salino", "Iones que se mueven por el puente; al quitarlo, el bombillo se apaga. En pantalla: Pasan iones, no electrones · Sin puente salino, la pila se detiene.", "Por el puente salino pasan iones, no electrones. Evitan que se acumule carga en los vasos. Sin él, la pila se detiene."],
   ["Electrólisis", "Una fuente conectada a dos láminas de cobre: una adelgaza y la otra engrosa. En pantalla: Necesita una fuente · Ánodo (+): adelgaza · Cátodo (−): engrosa.", "La electrólisis es al revés: una fuente de corriente obliga a ocurrir una reacción que no pasa sola. Así se purifica el cobre."],
   ["Comparación", "Dos recuadros. En pantalla: Pila: energía química → eléctrica, ocurre sola · Electrólisis: energía eléctrica → química, necesita una fuente · En las dos: ánodo = oxidación, cátodo = reducción.", "Compara: la pila convierte energía química en eléctrica; la electrólisis, eléctrica en química. En las dos, en el ánodo hay oxidación y en el cátodo, reducción."],
-  ["Ahora tú", "Zinc en sulfato de hierro, que se cubre de hierro, y una reja de hierro cubierta de zinc y rayada, junto al mar. En pantalla: ¿Cuál metal se gasta primero?", "Ahora tú: una lámina de zinc en sulfato de hierro se cubre de hierro. Si una reja de hierro cubierta de zinc se raya junto al mar, ¿cuál metal se gasta primero?"]]}
+  ["Ahora tú", "Zinc en sulfato de hierro, que se cubre de hierro, y una reja de hierro cubierta de zinc y rayada, junto al mar. En pantalla: ¿Cuál metal se gasta primero?", "Ahora tú: una lámina de zinc en sulfato de hierro se cubre de hierro. Si una reja de hierro cubierta de zinc se raya junto al mar, ¿cuál metal se gasta primero?"]]},
+'como-se-nombra-un-oxido':{tit:"¿Cómo se nombra un óxido?",src:'assets/video/como-se-nombra-un-oxido.mp4',sub:'assets/video/como-se-nombra-un-oxido.vtt',img:'assets/video/como-se-nombra-un-oxido.webp',seg:101.0,
+ saltos:[["Qué es un óxido", 11.3], ["Estado de oxidación", 23.0], ["Tradicional", 36.1], ["Stock", 48.2], ["Sistemática", 60.5], ["Anhídridos", 73.2]],
+ antes:{q:"en el nombre «óxido de hierro",o:["III)», ¿qué indica el III? (Que hay tres hierros.", "Que hay tres oxígenos.", "Que cada hierro es +3.", "No lo sé todavía."]},
+ chk:[
+  {q:"¿Cuáles son los tres nombres de Cu₂O?",o:[
+   ["Óxido cuproso, óxido de cobre (I) y óxido de dicobre.", "Correcto: 2x − 2 = 0, así que x = +1, el menor del cobre."],
+   ["Óxido cúprico, óxido de cobre (II) y óxido de cobre.", "No: esos son los nombres de CuO, donde el cobre es +2."],
+   ["Óxido cuproso, óxido de cobre (II) y óxido de dicobre.", "No: el 2 de la fórmula es un subíndice. El romano es el EO, que aquí es +1."],
+   ["Óxido cúprico, óxido de cobre (I) y dióxido de cobre.", "No: +1 es el menor, así que termina en -oso; y hay dos cobres, no dos oxígenos."]]},
+  {q:"Un frasco dice «óxido de plomo (IV)». ¿Cuál es su fórmula?",o:[
+   ["PbO₂", "Correcto: un plomo +4 necesita dos oxígenos −2."],
+   ["Pb₄O", "No: el romano no es la cantidad de átomos de plomo."],
+   ["PbO₄", "No: cuatro oxígenos sumarían −8."],
+   ["PbO", "No: ahí el plomo es +2: óxido de plomo (II)."]]},
+  {q:"Un estudiante llamó a Fe₂O₃ «trióxido de hierro (III)». ¿Cuál es el error?",o:[
+   ["Mezcló dos sistemas de nomenclatura.", "Correcto: el prefijo tri- es de la sistemática y el romano es de la Stock."],
+   ["Calculó mal el estado de oxidación.", "No: 2x − 6 = 0 da x = +3. El cálculo está bien."],
+   ["Contó mal los átomos de oxígeno.", "No: son tres, como dice tri-."],
+   ["Le faltó la terminación -oso.", "No: -oso es de la tradicional y corresponde al hierro +2."]]}],
+ trans:[
+  ["La pregunta", "Un clavo con herrumbre y su fórmula en colores. En pantalla: Herrumbre: contiene Fe₂O₃ · ¿Cómo se nombra? · Estado de oxidación (EO): carga que se le asigna a un átomo en un compuesto.", "La herrumbre contiene este óxido de hierro. ¿Cómo se nombra? Todo empieza con el estado de oxidación: la carga que se le asigna al hierro."],
+  ["Qué es un óxido", "La fórmula se separa en una ficha ámbar (hierro) y una azul (oxígeno). En pantalla: EO del oxígeno en los óxidos: −2 · Metal + oxígeno → casi siempre óxido básico.", "Un óxido tiene dos elementos, y uno es el oxígeno. En los óxidos, el oxígeno es menos dos. Si el otro es un metal, suele ser un óxido básico."],
+  ["Estado de oxidación", "Dos bloques ámbar de los hierros miden lo mismo que tres bloques azules de los oxígenos. En pantalla: Suma: 0 · 2(x) + 3(−2) = 0 · 2x = +6 · x = +3.", "Al hierro lo llamamos equis. En un compuesto neutro, todo suma cero. Tres oxígenos dan menos seis; entonces, los dos hierros dan más seis. Cada hierro es más tres."],
+  ["Tradicional", "Dos peldaños del hierro. En pantalla: +2, menor, -oso: FeO, óxido ferroso · +3, mayor, -ico: Fe₂O₃, óxido férrico · Esta regla sirve cuando el metal tiene dos EO.", "Primer sistema, la tradicional. El hierro puede ser más dos o más tres. El menor termina en -oso: óxido ferroso. El mayor, en -ico: óxido férrico."],
+  ["Stock", "El +3 pasa a número romano. En pantalla: Óxido de hierro (III) · El romano es el EO, no el subíndice · CaO, calcio solo +2: óxido de calcio.", "Segundo, la Stock. El estado de oxidación va en número romano: óxido de hierro (III). Si el metal tiene uno solo, como el calcio, no se escribe."],
+  ["Sistemática", "Se cuentan las fichas de cada elemento. En pantalla: 3: tri- · 2: di- · Trióxido de dihierro · 4 tetra- · 5 penta- · mono- casi siempre se omite: FeO, óxido de hierro · Prefijos y romanos no se mezclan.", "Tercero, la sistemática. Cuenta los átomos con prefijos: tres oxígenos y dos hierros. Se llama trióxido de dihierro."],
+  ["Anhídridos", "La fórmula SO₃ en gris, porque es covalente, con sus bloques. En pantalla: S: +6, como en H₂SO₄, ácido sulfúrico · Tradicional: anhídrido (u óxido) sulfúrico · Stock: óxido de azufre (VI) · Sistemática: trióxido de azufre.", "Con un no metal suele ser un anhídrido, u óxido ácido. Aquí el azufre es más seis, como en el ácido sulfúrico. Se llama anhídrido sulfúrico, óxido de azufre (VI) o trióxido de azufre."],
+  ["Ahora tú", "La fórmula Cu₂O y cuatro renglones vacíos. En pantalla: Cobre: +1 y +2 · EO del cobre · Tradicional · Stock · Sistemática.", "Ahora tú: el cobre puede ser más uno o más dos. ¿Cuál es aquí? Nombra este óxido en los tres sistemas."]]},
+'como-se-nombra-un-hidroxido':{tit:"¿Cómo se nombra un hidróxido?",src:'assets/video/como-se-nombra-un-hidroxido.mp4',sub:'assets/video/como-se-nombra-un-hidroxido.vtt',img:'assets/video/como-se-nombra-un-hidroxido.webp',seg:92.9,
+ saltos:[["El grupo OH", 10.7], ["La fórmula", 22.0], ["Estado de oxidación", 34.2], ["Tradicional", 43.8], ["Stock", 56.6], ["Sistemática", 66.9]],
+ antes:{q:"en Ca(OH)₂, ¿qué multiplica el 2?",o:["Solo al hidrógeno.", "A todo el grupo OH.", "Solo al calcio.", "No lo sé todavía."]},
+ chk:[
+  {q:"¿Cuáles son los tres nombres de Cu(OH)₂?",o:[
+   ["Hidróxido cúprico, hidróxido de cobre (II) y dihidróxido de cobre.", "Correcto: x − 2 = 0, así que x = +2, el mayor del cobre."],
+   ["Hidróxido cuproso, hidróxido de cobre (I) e hidróxido de cobre.", "No: esos son los nombres de CuOH, donde el cobre es +1."],
+   ["Hidróxido cuproso, hidróxido de cobre (II) y dihidróxido de cobre.", "No: +2 es el mayor del cobre y termina en -ico."],
+   ["Hidróxido cúprico, dihidróxido de cobre (II) e hidróxido de cobre.", "No: el prefijo di- va en la sistemática, no en la Stock."]]},
+  {q:"El aluminio solo tiene el estado de oxidación +3. ¿Cuál es la fórmula de su hidróxido?",o:[
+   ["Al(OH)₃", "Correcto: un aluminio +3 necesita tres grupos OH⁻."],
+   ["AlOH₃", "No: sin paréntesis, el 3 multiplica solo al hidrógeno."],
+   ["Al₃OH", "No: tres aluminios sumarían +9 y un solo grupo OH⁻, −1."],
+   ["Al(OH)₂", "No: dos grupos OH⁻ suman −2; esa fórmula sirve para un metal +2, como el calcio."]]},
+  {q:"Un estudiante escribió «hidróxido de sodio (I)». ¿Por qué sobra el romano?",o:[
+   ["Porque el sodio solo tiene el estado +1.", "Correcto: no hay otro con el cual confundirlo."],
+   ["Porque los hidróxidos no se nombran con la Stock.", "No: hidróxido de hierro (III) es un nombre Stock."],
+   ["Porque el romano debe indicar los grupos OH.", "No: el romano indica el estado de oxidación del metal."],
+   ["Porque el sodio es −1 en los hidróxidos.", "No: el sodio es +1; el grupo OH es −1."]]}],
+ trans:[
+  ["La pregunta", "Un bulto de cal y un frasco de soda junto a un jabón; el grupo OH queda enmarcado en las dos fórmulas. En pantalla: Cal apagada, Ca(OH)₂ · Soda cáustica, NaOH.", "La cal apagada corrige suelos ácidos. La soda cáustica sirve para hacer jabón. Las dos tienen el grupo OH. ¿Cómo se nombran?"],
+  ["El grupo OH", "Ficha ámbar del metal y ficha rosada del OH⁻, con sus bloques. En pantalla: Hidróxido = metal + grupo OH⁻ · O: −2 · H: +1 · −2 + 1 = −1.", "Un hidróxido une un metal con el grupo OH. En ese grupo, el oxígeno es menos dos y el hidrógeno, más uno. Por eso su carga es menos uno."],
+  ["La fórmula", "Un bloque ámbar de calcio mide lo mismo que dos bloques rosados. En pantalla: Ca²⁺: +2 · OH⁻: −1, dos veces · Suma: 0 · Ca²⁺ + 2 OH⁻ → Ca(OH)₂ · 1 Ca, 2 O, 2 H · El 2 multiplica a todo el grupo.", "El calcio es más dos: necesita dos grupos OH para sumar cero. El paréntesis dice que ese dos multiplica a todo el grupo, no solo al hidrógeno."],
+  ["Estado de oxidación", "Un bloque de hierro frente a tres bloques rosados. En pantalla: Fe(OH)₃ · x + 3(−1) = 0 · x = +3.", "Ahora, de la fórmula al estado de oxidación. Tres grupos OH dan menos tres. Entonces, este hierro es más tres."],
+  ["Tradicional", "Dos peldaños del hierro. En pantalla: +2, menor, -oso: Fe(OH)₂, hidróxido ferroso · +3, mayor, -ico: Fe(OH)₃, hidróxido férrico · Ca(OH)₂, calcio solo +2: hidróxido de calcio.", "En la tradicional, el más dos es hidróxido ferroso y el más tres, hidróxido férrico. Si el metal tiene uno solo, se dice su nombre: hidróxido de calcio."],
+  ["Stock", "El +3 pasa a número romano. En pantalla: Hidróxido de hierro (III) · Ca(OH)₂, calcio solo +2, sin romano: hidróxido de calcio.", "En la Stock, el estado de oxidación del metal va en número romano: hidróxido de hierro (III). Con el calcio no hace falta."],
+  ["Sistemática", "Se cuentan las fichas rosadas. En pantalla: 3: tri-, trihidróxido de hierro · 2: di-, dihidróxido de calcio · Un solo OH, sin prefijo: NaOH, hidróxido de sodio en los tres sistemas.", "En la sistemática se cuentan los grupos OH. Tres grupos: trihidróxido de hierro. Dos grupos: dihidróxido de calcio."],
+  ["Ahora tú", "La fórmula Cu(OH)₂ y cuatro renglones vacíos. En pantalla: Cobre: +1 y +2 · EO del cobre · Tradicional · Stock · Sistemática.", "Ahora tú: el cobre puede ser más uno o más dos. ¿Cuál es en este hidróxido? Nómbralo en los tres sistemas."]]},
+'como-se-nombra-un-acido':{tit:"¿Cómo se nombra un ácido?",src:'assets/video/como-se-nombra-un-acido.mp4',sub:'assets/video/como-se-nombra-un-acido.vtt',img:'assets/video/como-se-nombra-un-acido.webp',seg:103.1,
+ saltos:[["Dos familias", 9.7], ["Ácidos hídricos", 19.7], ["Estado de oxidación", 33.6], ["-oso, -ico", 46.0], ["Hipo- y per-", 58.1], ["El oxoanión", 73.1]],
+ antes:{q:"¿todos los ácidos tienen oxígeno?",o:["Sí, todos.", "No, algunos no tienen.", "Ninguno tiene.", "No lo sé todavía."]},
+ chk:[
+  {q:"¿Cómo se llama HNO₂ y cuál es el estado de oxidación del nitrógeno?",o:[
+   ["Ácido nitroso, +3.", "Correcto: 1 + x − 4 = 0, así que x = +3, el menor de los dos."],
+   ["Ácido nítrico, +5.", "No: ese es HNO₃, que tiene un oxígeno más."],
+   ["Ácido nítrico, +3.", "No: el cálculo está bien, pero el menor termina en -oso."],
+   ["Ácido nitroso, +4.", "No: falta contar el +1 del hidrógeno: 1 + x − 4 = 0."]]},
+  {q:"El ion BrO₃⁻ se llama bromato. ¿Cómo se llama HBrO₃?",o:[
+   ["Ácido brómico.", "Correcto: -ato viene de un ácido terminado en -ico."],
+   ["Ácido bromoso.", "No: de ese ácido sale el bromito, BrO₂⁻."],
+   ["Ácido bromhídrico.", "No: ese es HBr disuelto en agua, sin oxígeno."],
+   ["Ácido perbrómico.", "No: de ese ácido sale el perbromato, BrO₄⁻."]]},
+  {q:"Un cilindro contiene HCl puro, como gas y sin agua. ¿Qué nombre debe llevar la etiqueta?",o:[
+   ["Cloruro de hidrógeno.", "Correcto: es el nombre del gas. Disuelto en agua se llama ácido clorhídrico."],
+   ["Ácido clorhídrico.", "No: ese nombre es para el HCl disuelto en agua."],
+   ["Ácido clórico.", "No: ese es HClO₃, un oxácido."],
+   ["Hidruro de cloro.", "No: en HCl, el cloro es −1; por eso toma el -uro: cloruro."]]}],
+ trans:[
+  ["La pregunta", "Un estómago y una batería de carro con sus fórmulas. En pantalla: HCl, ácido clorhídrico · H₂SO₄, ácido sulfúrico · ¿Por qué uno lleva -hídrico y el otro no?", "En el estómago hay ácido clorhídrico. En la batería de un carro, ácido sulfúrico. ¿Por qué uno lleva -hídrico y el otro no?"],
+  ["Dos familias", "Cada fórmula se separa en fichas: H⁺ ámbar, Cl⁻ azul, SO₄²⁻ verde. En pantalla: H: +1 · Sin oxígeno: ácido hídrico · Con oxígeno: ácido oxácido.", "Los dos empiezan con hidrógeno, que aquí es más uno. Sin oxígeno, es un ácido hídrico. Con oxígeno, es un ácido oxácido."],
+  ["Ácidos hídricos", "A un lado, moléculas de HCl como gas; al otro, sus iones en el agua. En pantalla: +1 + x = 0, cloro: −1 · HCl(g): cloruro de hidrógeno · HCl(aq): ácido clorhídrico · H₂S(g): sulfuro de hidrógeno · H₂S(aq): ácido sulfhídrico.", "El mismo compuesto cambia de nombre. Como gas, usa -uro: cloruro de hidrógeno. Disuelto en agua, usa -hídrico: ácido clorhídrico."],
+  ["Estado de oxidación", "Bloques de dos hidrógenos y un azufre frente a cuatro oxígenos. En pantalla: H₂SO₄ · 2(+1) + x + 4(−2) = 0 · x = +6.", "En un oxácido, busca el estado de oxidación del no metal. Los oxígenos dan menos ocho y los hidrógenos, más dos. Para llegar a cero, el azufre es más seis."],
+  ["-oso, -ico", "Dos peldaños del azufre. En pantalla: +4, menor, -oso: H₂SO₃, ácido sulfuroso · +6, mayor, -ico: H₂SO₄, ácido sulfúrico · Compara el estado de oxidación, no la cantidad de hidrógenos.", "En estos oxácidos, el azufre puede ser más cuatro o más seis. El menor termina en -oso: ácido sulfuroso. El mayor, en -ico: ácido sulfúrico."],
+  ["Hipo- y per-", "Cuatro peldaños del cloro. En pantalla: +1: HClO, ácido hipocloroso · +3: HClO₂, ácido cloroso · +5: HClO₃, ácido clórico · +7: HClO₄, ácido perclórico.", "El cloro tiene cuatro estados en sus oxácidos, y se agregan dos prefijos. De menor a mayor: ácido hipocloroso, cloroso, clórico y perclórico."],
+  ["El oxoanión", "Los hidrógenos se apartan y queda el ion verde. En pantalla: -oso → -ito: ácido sulfuroso → sulfito, SO₃²⁻ · -ico → -ato: ácido sulfúrico → sulfato, SO₄²⁻ · Nombres tradicionales, aceptados por la IUPAC.", "Sin sus hidrógenos queda el oxoanión. La terminación -oso pasa a -ito, y la terminación -ico pasa a -ato. El ácido sulfúrico da el sulfato. Estos nombres son tradicionales, y la IUPAC los acepta."],
+  ["Ahora tú", "La fórmula HNO₂ y dos renglones vacíos. En pantalla: Nitrógeno en sus oxácidos comunes: +3 y +5 · EO del nitrógeno · Nombre del ácido.", "Ahora tú: en sus oxácidos comunes, el nitrógeno puede ser más tres o más cinco. ¿Cuál es aquí? ¿Cómo se llama este ácido?"]]},
+'como-se-nombra-una-sal':{tit:"¿Cómo se nombra una sal?",src:'assets/video/como-se-nombra-una-sal.mp4',sub:'assets/video/como-se-nombra-una-sal.vtt',img:'assets/video/como-se-nombra-una-sal.webp',seg:105.6,
+ saltos:[["Catión y anión", 8.1], ["El anión sale del ácido", 21.4], ["Estado de oxidación", 37.5], ["Sal binaria", 50.3], ["Sal oxigenada", 61.8], ["Sal ácida", 77.9]],
+ antes:{q:"¿de dónde sale la palabra «sulfato»?",o:["Del ácido sulfúrico.", "Del ácido sulfhídrico.", "Del ácido sulfuroso.", "No lo sé todavía."]},
+ chk:[
+  {q:"¿Cómo se nombra Cu(NO₃)₂ en la tradicional y en la Stock?",o:[
+   ["Nitrato cúprico y nitrato de cobre (II).", "Correcto: dos nitratos dan −2, así que el cobre es +2, el mayor."],
+   ["Nitrato cuproso y nitrato de cobre (I).", "No: con cobre +1 bastaría un nitrato: CuNO₃."],
+   ["Nitrito cúprico y nitrito de cobre (II).", "No: el nitrito es NO₂⁻; aquí el ion es NO₃⁻."],
+   ["Nitrato cúprico y dinitrato de cobre (II).", "No: el prefijo di- es de la sistemática, no de la Stock."]]},
+  {q:"¿Cuál es la fórmula del sulfuro de hierro (III)?",o:[
+   ["Fe₂S₃", "Correcto: el sulfuro es S²⁻. Dos hierros dan +6 y tres sulfuros, −6."],
+   ["Fe₂(SO₃)₃", "No: SO₃²⁻ es el sulfito, que tiene oxígeno."],
+   ["Fe₂(SO₄)₃", "No: SO₄²⁻ es el sulfato."],
+   ["FeS", "No: ahí el hierro es +2: sulfuro de hierro (II)."]]},
+  {q:"¿Cuál de estas fórmulas es la de una sal ácida?",o:[
+   ["NaHSO₄", "Correcto: el anión HSO₄⁻ conserva un hidrógeno del ácido sulfúrico."],
+   ["Na₂SO₄", "No: el ácido perdió sus dos hidrógenos; su anión, SO₄²⁻, ya no conserva hidrógeno."],
+   ["H₂SO₄", "No: es el ácido; todavía no tiene un catión metálico."],
+   ["NaOH", "No: es un hidróxido; su hidrógeno está en el grupo OH."]]}],
+ trans:[
+  ["La pregunta", "Un salero, un tablero de yeso y una caja de bicarbonato con sus fórmulas en colores. En pantalla: NaCl · CaSO₄ (con agua en su cristal) · NaHCO₃ · ¿Qué tienen en común?", "La sal de cocina, el yeso y el bicarbonato son sales. ¿Qué tienen en común? ¿Y cómo se nombran?"],
+  ["Catión y anión", "Fichas ámbar de los cationes; azul del anión simple y verde del oxoanión. En pantalla: NaCl, anión de un solo elemento, sin oxígeno: sal binaria · CaSO₄, con oxoanión: sal oxigenada.", "Una sal une un catión, aquí un metal, con el anión de un ácido. Si el anión es de un solo elemento, es una sal binaria. Si es un oxoanión, es una sal oxigenada."],
+  ["El anión sale del ácido", "Tres renglones con el nombre del ácido y el del anión. En pantalla: ácido clorhídrico → cloruro, Cl⁻ · ácido sulfuroso → sulfito, SO₃²⁻ · ácido sulfúrico → sulfato, SO₄²⁻ · sulfhídrico → sulfuro, S²⁻ · nítrico → nitrato, NO₃⁻.", "El nombre del anión sale del ácido. La terminación -hídrico cambia a -uro: cloruro. La terminación -oso, a -ito: sulfito. Y la terminación -ico, a -ato: sulfato."],
+  ["Estado de oxidación", "Dos bloques ámbar de hierro miden lo mismo que tres bloques verdes de sulfato. En pantalla: Fe₂(SO₄)₃ · Cada sulfato aporta −2 · 2(x) + 3(−2) = 0 · x = +3.", "Para el estado de oxidación del metal, usa la carga de todo el anión. Tres sulfatos dan menos seis. Los dos hierros dan más seis: cada uno es más tres."],
+  ["Sal binaria", "La fórmula FeCl₃ y sus tres nombres en colores. En pantalla: x + 3(−1) = 0, x = +3 · Tradicional: cloruro férrico · Stock: cloruro de hierro (III) · Sistemática: tricloruro de hierro.", "Una sal binaria en los tres sistemas. Tradicional: cloruro férrico. Stock: cloruro de hierro (III). Sistemática: tricloruro de hierro."],
+  ["Sal oxigenada", "La fórmula Fe₂(SO₄)₃ y sus tres nombres en colores. En pantalla: Tradicional: sulfato férrico · Stock: sulfato de hierro (III) · Sistemática: trisulfato de dihierro · Na₂SO₄, tradicional y Stock: sulfato de sodio.", "Una sal oxigenada. Tradicional: sulfato férrico. Stock: sulfato de hierro (III). Sistemática: trisulfato de dihierro. Con sodio, siempre más uno, la Stock va sin romano: sulfato de sodio."],
+  ["Sal ácida", "Del ácido carbónico sale un solo H⁺ y queda el ion HCO₃⁻, que se une con el sodio. En pantalla: NaHCO₃ · Tradicional: bicarbonato de sodio · Stock y sistemática: hidrogenocarbonato de sodio.", "Si el anión conserva hidrógeno del ácido, es una sal ácida. En la tradicional, bicarbonato de sodio. En la Stock y en la sistemática, hidrogenocarbonato de sodio."],
+  ["Ahora tú", "La fórmula Cu(NO₃)₂ y tres renglones vacíos. En pantalla: Cobre: +1 y +2 · Nitrato: NO₃⁻ · EO del cobre · Tradicional · Stock.", "Ahora tú: el cobre puede ser más uno o más dos. ¿Cuál es en esta sal? Nómbrala en la tradicional y en la Stock."]]}
 };

@@ -4,6 +4,30 @@ Resumen de todo lo trabajado entre el **14 y el 21 de septiembre de 2026**, agru
 
 ---
 
+## 31 de diciembre (88) — Cuatro videos de nomenclatura: óxidos, hidróxidos, ácidos y sales
+
+**Contexto.** El docente pidió cuatro videos que expliquen la nomenclatura inorgánica por grupo, «desde el estado de oxidación hasta las reglas de cada forma de nomenclatura, de acuerdo con lo que tiene IonNom en sus páginas de explicación».
+
+**Cambios en `funciones.html`.**
+- «¿Cómo se nombra un óxido?»: en Óxidos básicos y en Anhídridos.
+- «¿Cómo se nombra un hidróxido?»: en Bases.
+- «¿Cómo se nombra un ácido?»: en Ácidos hídricos y en Ácidos oxácidos.
+- «¿Cómo se nombra una sal?»: en Sales binarias, oxigenadas y ácidas.
+- El estado de oxidación se calcula con bloques de carga del mismo largo: los de arriba y los de abajo suman cero. Luego vienen la tradicional, la Stock y la sistemática. En los oxácidos se usan los nombres tradicionales, como en la página.
+- Fórmulas y nombres llevan los colores del MDEC. Los anhídridos van en gris porque son covalentes.
+- Cada video lleva pregunta previa, saltos por parte, tres chequeos, subtítulos y transcripción.
+- El video se pausa al cambiar de sección, y las flechas del teclado ya no cambian de sección cuando se está en un video o en una casilla de texto.
+
+**Auditoría.** Dos agentes expertos revisaron los guiones antes de grabar (química inorgánica; Icfes, currículo del MEN y didáctica). Resolvieron a ciegas los 12 chequeos: todas las claves son correctas y únicas. Sus ajustes: «suele ser un óxido básico», porque hay óxidos de metales anfóteros o ácidos; el nombre del anhídrido sale del ácido; -oso e -ico solo sirven cuando el metal tiene dos estados; se muestra el ion sulfuro antes de preguntarlo; y ninguna clave se delata por su forma. Otro agente revisó los cuatro videos cuadro a cuadro: ninguna fórmula, carga ni nombre errado, pero en el de ácidos «per-…-ico, perclórico» no alcanzaba a aparecer y varias notas duraban muy poco. Se corrigió: cada terminación y nombre sale cuando la voz los dice, y las escenas con más texto duran de 1 a 3 segundos más. Un cuarto agente revisó la versión corregida y confirmó los arreglos; solo dejó observaciones leves de espacio y de tiempo.
+
+**Currículo.** DBA 10.3. El método MDEC no se enlaza a ningún DBA.
+
+**Voz.** Un programa transcribe cada frase y la compara con el guion. Se repitieron las que sonaban mal (herrumbre, anhídrido, dihidróxido, dihierro).
+
+**Por decidir con el docente.** La auditoría encontró errores en el texto de `funciones.html` y `teoria.html` (por ejemplo, dice que los tres sistemas coinciden en Na₂SO₄, y ubica el plomo entre los metales de transición). No se han cambiado.
+
+**Pasos manuales.** Ninguno. `sw.js` pasa a `ionom-v159`. **Publicación.** Pendiente del visto bueno del docente.
+
 ## 31 de diciembre (87) — Auditoría completa y simulaciones por pasos
 
 **Contexto.** El docente pidió una auditoría química, didáctica y de redacción de los tres sitios, teniendo siempre en cuenta el MDEC y los principios de Mayer, y rediseñar las animaciones que hiciera falta para que se entendieran mejor, al estilo de los videos.

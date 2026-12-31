@@ -603,6 +603,10 @@ html{font-size:var(--base-fs)}
       </ul>
     </div>
     <div class="sect">
+      <h2>🎬 ¿Cómo se nombra un óxido?</h2>
+      <div data-video="como-se-nombra-un-oxido"></div>
+    </div>
+    <div class="sect">
       <h2>Reglas de nomenclatura</h2>
       <table class="tbl">
         <tr><th>Sistema</th><th>Regla</th><th>Ejemplo (CuO)</th></tr>
@@ -744,6 +748,10 @@ html{font-size:var(--base-fs)}
         </ul>
         <p style="margin:6px 0 0;font-size:.84rem;color:var(--cat-t)">La denominación <em>anhídrido</em> (sistema Tradicional internacional) y <em>óxido ácido</em> (denominación colombiana) son equivalentes y ambas aceptadas. El nombre del óxido ácido se forma igual que el del anhídrido: <strong>óxido + adjetivo del ácido padre</strong>.</p>
       </div>
+    </div>
+    <div class="sect">
+      <h2>🎬 ¿Cómo se nombra un óxido? Básicos y anhídridos</h2>
+      <div data-video="como-se-nombra-un-oxido"></div>
     </div>
     <div class="sect">
       <h2>Reglas de nomenclatura</h2>
@@ -1016,6 +1024,10 @@ html{font-size:var(--base-fs)}
       </ul>
     </div>
     <div class="sect">
+      <h2>🎬 ¿Cómo se nombra un ácido?</h2>
+      <div data-video="como-se-nombra-un-acido"></div>
+    </div>
+    <div class="sect">
       <h2>Reglas de nomenclatura</h2>
       <table class="tbl">
         <tr><th>Estado</th><th>Nomenclatura</th><th>Ejemplo HCl</th></tr>
@@ -1145,6 +1157,10 @@ html{font-size:var(--base-fs)}
       </ul>
     </div>
     <div class="sect">
+      <h2>🎬 ¿Cómo se nombra un hidróxido?</h2>
+      <div data-video="como-se-nombra-un-hidroxido"></div>
+    </div>
+    <div class="sect">
       <h2>Reglas de nomenclatura</h2>
       <table class="tbl">
         <tr><th>Sistema</th><th>Regla</th><th>Ejemplo (NaOH)</th></tr>
@@ -1270,6 +1286,10 @@ html{font-size:var(--base-fs)}
         <li>El nombre del oxoanión determina el del ácido: <strong>-ato → ácido -ico</strong>; <strong>-ito → ácido -oso</strong>.</li>
         <li>Prefijo <em>per-</em> para el EO más alto; <em>hipo-</em> para el más bajo.</li>
       </ul>
+    </div>
+    <div class="sect">
+      <h2>🎬 ¿Cómo se nombra un ácido? Hídricos y oxácidos</h2>
+      <div data-video="como-se-nombra-un-acido"></div>
     </div>
     <div class="sect">
       <h2>Reglas de nomenclatura (oxoanión → ácido)</h2>
@@ -1407,6 +1427,10 @@ html{font-size:var(--base-fs)}
       </ul>
     </div>
     <div class="sect">
+      <h2>🎬 ¿Cómo se nombra una sal?</h2>
+      <div data-video="como-se-nombra-una-sal"></div>
+    </div>
+    <div class="sect">
       <h2>Reglas de nomenclatura</h2>
       <table class="tbl">
         <tr><th>Sistema</th><th>Regla</th><th>Ejemplo (FeCl₂)</th></tr>
@@ -1537,6 +1561,10 @@ html{font-size:var(--base-fs)}
         <li>Contiene metal + anión con O (sulfato, nitrato, fosfato…).</li>
         <li>Los 3 sistemas coinciden en la forma básica; solo Stock añade EO en paréntesis si el metal tiene valencia variable.</li>
       </ul>
+    </div>
+    <div class="sect">
+      <h2>🎬 ¿Cómo se nombra una sal? Binaria, oxigenada y ácida</h2>
+      <div data-video="como-se-nombra-una-sal"></div>
     </div>
     <div class="sect">
       <h2>Oxoaniones comunes</h2>
@@ -1684,6 +1712,10 @@ html{font-size:var(--base-fs)}
       </ul>
     </div>
     <div class="sect">
+      <h2>🎬 ¿Cómo se nombra una sal? Binaria, oxigenada y ácida</h2>
+      <div data-video="como-se-nombra-una-sal"></div>
+    </div>
+    <div class="sect">
       <h2>Aniones característicos</h2>
       <table class="tbl">
         <tr><th>Anión</th><th>Nombre tradicional</th><th>Nombre Stock / IUPAC</th><th>Ácido origen</th></tr>
@@ -1800,7 +1832,10 @@ var TITULOS = [
 var EX_IDS  = ['ox-bas','anhid','hidru','acid-hid','base','oxac','sal-bin','sal-ox','sal-ac'];
 var EX_TOTS = [5,5,4,4,5,4,5,5,3];
 
+function pausarVideos(){ document.querySelectorAll('.vd video').forEach(function(v){ v.pause(); }); }
+
 function goToSection(idx){
+  pausarVideos();
   seccionActual = idx;
   document.querySelectorAll('.sec-panel').forEach(function(p,i){
     p.style.display = (i === idx) ? '' : 'none';
@@ -1819,6 +1854,7 @@ function goToSection(idx){
 }
 
 function volverAlMenu(){
+  pausarVideos();
   localStorage.removeItem('funciones-seccion');
   document.getElementById('contenido-seccion').classList.remove('active');
   document.getElementById('menu-principal').classList.add('active');
@@ -1836,6 +1872,8 @@ function navSiguiente(){
 document.addEventListener('keydown', function(e){
   var s = document.getElementById('contenido-seccion');
   if(!s.classList.contains('active')) return;
+  // En un video o una casilla de texto, las flechas son del video o del cursor
+  if(/^(VIDEO|INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
   if(e.key === 'ArrowRight') navSiguiente();
   else if(e.key === 'ArrowLeft') navAnterior();
   else if(e.key === 'Escape') volverAlMenu();
