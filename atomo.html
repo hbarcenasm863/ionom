@@ -1692,7 +1692,7 @@ if(h) showTab(h,false);
   function js(s){return new Promise(function(ok,mal){var t=document.createElement('script');t.src=s;t.onload=ok;t.onerror=mal;document.head.appendChild(t);});}
   var hecho=false,m=document.getElementById('atomo3d-msg');
   function cargar(){if(hecho)return;hecho=true;m.hidden=false;m.textContent='Cargando los modelos 3D… (se descargan una sola vez)';
-    js('assets/three.min.js?v=1').then(function(){return js('assets/orbitales-datos.js?v=1');}).then(function(){return js('assets/atomo3d.js?v=1');})
+    js('assets/three.min.js?v=1').then(function(){return js('assets/orbitales-datos.js?v=1');}).then(function(){return js('assets/atomo3d.js?v=2');})
       .then(function(){m.hidden=true;ATOMO3D.montar(box);}).catch(function(){m.textContent='No se pudieron cargar los modelos 3D; usa las figuras.';});}
   var ahorro=navigator.connection&&navigator.connection.saveData;
   if(window.IntersectionObserver&&!ahorro){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();cargar();}},{rootMargin:'500px'});io.observe(box);}

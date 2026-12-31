@@ -4,6 +4,28 @@ Resumen de todo lo trabajado entre el **14 y el 21 de septiembre de 2026**, agru
 
 ---
 
+## 31 de diciembre (87) — Auditoría completa y simulaciones por pasos
+
+**Contexto.** El docente pidió una auditoría química, didáctica y de redacción de los tres sitios, teniendo siempre en cuenta el MDEC y los principios de Mayer, y rediseñar las animaciones que hiciera falta para que se entendieran mejor, al estilo de los videos.
+
+**Simulaciones rehechas por pasos** (`assets/sim10.js`, `assets/simx.js`): preparar soluciones, titulación, pila, vaso de pH, choques efectivos, síntesis de Haber con reactivo limitante, electrólisis y gases (seis leyes). Un cambio por cuadro, «Anterior» y «Siguiente», y nada avanza solo. Conservan sus controles y la exploración libre.
+
+**Páginas.**
+- Recuadro «Palabras clave» (`assets/claves.js`) en estequiometría, moles, balanceo, reacciones, configuración y tabla periódica.
+- `atomo.html`: la lámina de oro muestra los tres casos y el modelo de Bohr va por pasos; en el átomo 3D, la explicación queda junto al dibujo.
+- Los colores del MDEC ya no se usan para otras cosas. Se corrigieron química, nomenclatura, cálculos y redacción en páginas y juegos, y se regeneraron las guías en PDF.
+
+**Auditoría.** Agentes expertos revisaron las páginas, los juegos, la didáctica y la redacción; otro, que no hizo las simulaciones, las revisó cuadro por cuadro. Errores importantes que se corrigieron:
+- Vaso de pH: el vinagre a medio neutralizar marcaba 7,0; ahora da cerca de 4,8.
+- Gases y cilindro: la presión medida salía siempre corrida frente a la calculada. Una nota explica por qué oscila.
+- Pila: el voltímetro estaba en serie. Ahora hay un bombillo en el circuito y el voltímetro se conecta en paralelo.
+- Azul de bromotimol: a pH 7 se veía gris; ahora, verde. Choques: el producto aparecía antes de pasar la barrera de energía.
+- Preparar soluciones: decía «todo disuelto» con sólido en el fondo. El reto ya no muestra la molaridad antes de revisar.
+
+**Pruebas.** Todas las páginas abiertas a 390 y 1280 px, sin errores ni desbordes; `datos.js` y `revisar-sitio.js` en orden. No se probó en un teléfono real.
+
+**Pendiente.** Dos preguntas Saber tienen la opción correcta bastante más larga que las demás. **Pasos manuales.** Ninguno. `sw.js` pasa a `ionom-v158`.
+
 ## 29 de diciembre (86) — Cinco videos nuevos y corrección de la voz de «pH»
 
 **Contexto.** El docente avisó que en el video del pH la voz no decía bien «pH». Además se terminaron los otros cinco videos de IonNom de la lista que aprobó.
