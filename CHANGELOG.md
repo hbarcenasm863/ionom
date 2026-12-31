@@ -39,7 +39,7 @@ Resumen de todo lo trabajado entre el **14 y el 21 de septiembre de 2026**, agru
 
 **Por decidir.** Conviven heptóxido y heptaóxido, y estañoso y estannoso.
 
-**Pasos manuales.** Ninguno. `sw.js` pasa a `ionom-v159`. **Publicación.** Pendiente del visto bueno del docente.
+**Pasos manuales.** Ninguno. `sw.js` pasa a `ionom-v159`. **Publicación.** Aprobada por el docente y publicada en `main` el 31-12-2026.
 
 ## 31 de diciembre (87) — Auditoría completa y simulaciones por pasos
 
