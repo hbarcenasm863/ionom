@@ -15,7 +15,7 @@ Resumen de todo lo trabajado entre el **14 y el 21 de septiembre de 2026**, agru
 - `atomo.html`: la lámina de oro muestra los tres casos y el modelo de Bohr va por pasos; en el átomo 3D, la explicación queda junto al dibujo.
 - Los colores del MDEC ya no se usan para otras cosas. Se corrigieron química, nomenclatura, cálculos y redacción en páginas y juegos, y se regeneraron las guías en PDF.
 
-**Auditoría.** Agentes expertos revisaron las páginas, los juegos, la didáctica y la redacción; otro, que no hizo las simulaciones, las revisó cuadro por cuadro. Errores importantes que se corrigieron:
+**Auditoría.** Participaron cinco agentes: dos expertos en química inorgánica y fisicoquímica, uno en didáctica, MDEC y redacción (para los tres sitios), uno que rehízo las simulaciones y otro, que no las hizo, que las revisó cuadro por cuadro. Errores importantes que se corrigieron:
 - Vaso de pH: el vinagre a medio neutralizar marcaba 7,0; ahora da cerca de 4,8.
 - Gases y cilindro: la presión medida salía siempre corrida frente a la calculada. Una nota explica por qué oscila.
 - Pila: el voltímetro estaba en serie. Ahora hay un bombillo en el circuito y el voltímetro se conecta en paralelo.
