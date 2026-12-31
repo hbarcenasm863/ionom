@@ -35,7 +35,9 @@ Resumen de todo lo trabajado entre el **14 y el 21 de septiembre de 2026**, agru
 - `generador.html`: la Stock muestra primero el número romano entre paréntesis.
 - Banco (`datos/saber/` y `banco.js`): cuatro preguntas tenían como «incorrecto» un nombre que también es válido (óxido sulfuroso, óxido sulfúrico, bromuro alumínico, cloruro argéntico) y se cambió esa opción; fosfito es HPO₃²⁻ e hipofosfito H₂PO₂⁻; el mercurio (I) es Hg₂²⁺, así que la pregunta del «HgOH» pasó a Ni(OH)₂; óxido titanoso es Ti₂O₃.
 
-**Por decidir con el docente.** El nombre sistemático de Fe₂(SO₄)₃ aparece de dos formas: «trisulfato de dihierro» (teoría, funciones, videos) y «tris(tetraoxosulfato) de dihierro» (guía y nomenClash). También conviven heptóxido y heptaóxido, y estañoso y estannoso.
+**Decidido por el docente (31-12-2026).** El nombre sistemático de Fe₂(SO₄)₃ es «trisulfato de dihierro» en todo el sitio. Para que no se contradiga, las demás sales oxigenadas siguen la misma forma en `guia.html` (y su PDF), `nomenClash.html`, `generador.html` y la tabla del manganeso de `teoria.html` (dinitrato de calcio, difosfato de tricalcio). El juego sigue aceptando los nombres con «oxo». Las sales ácidas conservan bis- y tris-. Los ácidos no cambian. Un séptimo agente comprobó los 87 nombres contra sus subíndices: todos correctos; pidió completar el hipoclorito de potasio y rotular la forma «con oxo» en nomenClash, y se hizo.
+
+**Por decidir.** Conviven heptóxido y heptaóxido, y estañoso y estannoso.
 
 **Pasos manuales.** Ninguno. `sw.js` pasa a `ionom-v159`. **Publicación.** Pendiente del visto bueno del docente.
 

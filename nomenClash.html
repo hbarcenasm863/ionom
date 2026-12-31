@@ -1190,7 +1190,7 @@ html{font-size:var(--base-fs)}
           <td class="tcell tcell-formula">Fe₂(SO₄)₃</td>
           <td class="tcell">Oxoanión+sufijo(B) metal+sufijo(A)<br><span class="eg">Sulfato férrico</span></td>
           <td class="tcell">Oxoanión <strong>de</strong> metal <strong>(val)</strong><br><span class="eg">Sulfato de hierro(III)</span></td>
-          <td class="tcell">Pref+oxo+elem+<strong>ato</strong> de metal<br><span class="eg">Tris[tetraoxosulfato] de dihierro</span></td>
+          <td class="tcell">Prefijo+<strong>oxoanión</strong> de prefijo+metal<br><span class="eg">Trisulfato de dihierro</span></td>
         </tr>
         <tr class="trow-a">
           <td class="tcell tcell-type">Hidrácidos</td>
@@ -1410,7 +1410,7 @@ html{font-size:var(--base-fs)}
     <ul>
       <li>✅ <strong>Tradicional:</strong> Óxido férrico · Sulfato cálcico · Cloruro cuproso</li>
       <li>✅ <strong>Stock:</strong> Óxido de hierro(III) · Sulfato de calcio · Cloruro de cobre(I)</li>
-      <li>✅ <strong>Sistemática:</strong> Trióxido de dihierro · Tetraoxosulfato de calcio</li>
+      <li>✅ <strong>Sistemática:</strong> Trióxido de dihierro · Trisulfato de dihierro</li>
     </ul>
     <p style="color:var(--text-light); font-size:0.85rem; margin-top:6px;">
       💡 Cationes de <strong>una sola valencia</strong> (H, Na, K, Li, NH₄, Mg, Ca, Ba, Zn, Ag, Al) <strong>no llevan número romano</strong> en Stock.<br>
@@ -1857,67 +1857,67 @@ const NOMENCLATURE = {
   'Cu2S': ['sulfuro cuproso','sulfuro de cobre(i)','monosulfuro de dicobre'],
   
   // NITRATOS
-  'NaNO3': ['nitrato de sodio','nitrato de sodio','trioxonitrato de sodio','nitrato sódico'],
-  'Ca(NO3)2': ['nitrato de calcio','nitrato de calcio','bis(trioxonitrato) de calcio','nitrato cálcico'],
-  'KNO3': ['nitrato de potasio','nitrato de potasio','trioxonitrato de potasio','nitrato potásico'],
-  'LiNO3': ['nitrato de litio','nitrato de litio','trioxonitrato de litio','nitrato lítico'],
-  'Mg(NO3)2': ['nitrato de magnesio','nitrato de magnesio','bis(trioxonitrato) de magnesio','nitrato magnésico'],
-  'Fe(NO3)3': ['nitrato férrico',     'nitrato de hierro(iii)', 'tris(trioxonitrato) de hierro'],
-  'Fe(NO3)2': ['nitrato ferroso',     'nitrato de hierro(ii)',  'bis(trioxonitrato) de hierro'],
-  'Al(NO3)3': ['nitrato de aluminio','nitrato de aluminio','tris(trioxonitrato) de aluminio','nitrato alumínico'],
-  'AgNO3': ['nitrato de plata','nitrato de plata','trioxonitrato de plata','nitrato argéntico'],
+  'NaNO3': ['nitrato de sodio','nitrato de sodio','nitrato de sodio','nitrato sódico','trioxonitrato de sodio'],
+  'Ca(NO3)2': ['nitrato de calcio','nitrato de calcio','dinitrato de calcio','nitrato cálcico','bis(trioxonitrato) de calcio'],
+  'KNO3': ['nitrato de potasio','nitrato de potasio','nitrato de potasio','nitrato potásico','trioxonitrato de potasio'],
+  'LiNO3': ['nitrato de litio','nitrato de litio','nitrato de litio','nitrato lítico','trioxonitrato de litio'],
+  'Mg(NO3)2': ['nitrato de magnesio','nitrato de magnesio','dinitrato de magnesio','nitrato magnésico','bis(trioxonitrato) de magnesio'],
+  'Fe(NO3)3': ['nitrato férrico','nitrato de hierro(iii)','trinitrato de hierro','tris(trioxonitrato) de hierro'],
+  'Fe(NO3)2': ['nitrato ferroso','nitrato de hierro(ii)','dinitrato de hierro','bis(trioxonitrato) de hierro'],
+  'Al(NO3)3': ['nitrato de aluminio','nitrato de aluminio','trinitrato de aluminio','nitrato alumínico','tris(trioxonitrato) de aluminio'],
+  'AgNO3': ['nitrato de plata','nitrato de plata','nitrato de plata','nitrato argéntico','trioxonitrato de plata'],
   
   // CARBONATOS
-  'Na2CO3': ['carbonato de sodio','carbonato de sodio','trioxocarbonato de disodio','carbonato sódico'],
-  'CaCO3': ['carbonato de calcio','carbonato de calcio','trioxocarbonato de calcio','carbonato cálcico'],
-  'K2CO3': ['carbonato de potasio','carbonato de potasio','trioxocarbonato de dipotasio','carbonato potásico'],
-  'MgCO3': ['carbonato de magnesio','carbonato de magnesio','trioxocarbonato de magnesio','carbonato magnésico'],
-  'FeCO3': ['carbonato ferroso','carbonato de hierro(ii)','trioxocarbonato de hierro'],
-  'CuCO3': ['carbonato cúprico','carbonato de cobre(ii)','trioxocarbonato de cobre'],
+  'Na2CO3': ['carbonato de sodio','carbonato de sodio','carbonato de disodio','carbonato sódico','trioxocarbonato de disodio'],
+  'CaCO3': ['carbonato de calcio','carbonato de calcio','carbonato de calcio','carbonato cálcico','trioxocarbonato de calcio'],
+  'K2CO3': ['carbonato de potasio','carbonato de potasio','carbonato de dipotasio','carbonato potásico','trioxocarbonato de dipotasio'],
+  'MgCO3': ['carbonato de magnesio','carbonato de magnesio','carbonato de magnesio','carbonato magnésico','trioxocarbonato de magnesio'],
+  'FeCO3': ['carbonato ferroso','carbonato de hierro(ii)','carbonato de hierro','trioxocarbonato de hierro'],
+  'CuCO3': ['carbonato cúprico','carbonato de cobre(ii)','carbonato de cobre','trioxocarbonato de cobre'],
   
   // SULFATOS
-  'Na2SO4': ['sulfato de sodio','sulfato de sodio','tetraoxosulfato de disodio','sulfato sódico'],
-  'CaSO4': ['sulfato de calcio','sulfato de calcio','tetraoxosulfato de calcio','sulfato cálcico'],
-  'K2SO4': ['sulfato de potasio','sulfato de potasio','tetraoxosulfato de dipotasio','sulfato potásico'],
-  'MgSO4': ['sulfato de magnesio','sulfato de magnesio','tetraoxosulfato de magnesio','sulfato magnésico'],
-  'FeSO4': ['sulfato ferroso','sulfato de hierro(ii)','tetraoxosulfato de hierro'],
-  'Fe2(SO4)3': ['sulfato férrico','sulfato de hierro(iii)','tris(tetraoxosulfato) de dihierro'],
-  'CuSO4': ['sulfato cúprico','sulfato de cobre(ii)','tetraoxosulfato de cobre'],
-  'Al2(SO4)3': ['sulfato de aluminio','sulfato de aluminio','tris(tetraoxosulfato) de dialuminio','sulfato alumínico'],
-  'ZnSO4': ['sulfato de zinc','sulfato de zinc','tetraoxosulfato de zinc','sulfato zíncico'],
+  'Na2SO4': ['sulfato de sodio','sulfato de sodio','sulfato de disodio','sulfato sódico','tetraoxosulfato de disodio'],
+  'CaSO4': ['sulfato de calcio','sulfato de calcio','sulfato de calcio','sulfato cálcico','tetraoxosulfato de calcio'],
+  'K2SO4': ['sulfato de potasio','sulfato de potasio','sulfato de dipotasio','sulfato potásico','tetraoxosulfato de dipotasio'],
+  'MgSO4': ['sulfato de magnesio','sulfato de magnesio','sulfato de magnesio','sulfato magnésico','tetraoxosulfato de magnesio'],
+  'FeSO4': ['sulfato ferroso','sulfato de hierro(ii)','sulfato de hierro','tetraoxosulfato de hierro'],
+  'Fe2(SO4)3': ['sulfato férrico','sulfato de hierro(iii)','trisulfato de dihierro','tris(tetraoxosulfato) de dihierro'],
+  'CuSO4': ['sulfato cúprico','sulfato de cobre(ii)','sulfato de cobre','tetraoxosulfato de cobre'],
+  'Al2(SO4)3': ['sulfato de aluminio','sulfato de aluminio','trisulfato de dialuminio','sulfato alumínico','tris(tetraoxosulfato) de dialuminio'],
+  'ZnSO4': ['sulfato de zinc','sulfato de zinc','sulfato de zinc','sulfato zíncico','tetraoxosulfato de zinc'],
   
   // NITRITOS (menores)
-  'NaNO2': ['nitrito de sodio','nitrito de sodio','dioxonitrato de sodio','nitrito sódico'],
-  'KNO2': ['nitrito de potasio','nitrito de potasio','dioxonitrato de potasio','nitrito potásico'],
-  'LiNO2': ['nitrito de litio','nitrito de litio','dioxonitrato de litio','nitrito lítico'],
-  'Ca(NO2)2': ['nitrito de calcio','nitrito de calcio','bis(dioxonitrato) de calcio','nitrito cálcico'],
-  'Mg(NO2)2': ['nitrito de magnesio','nitrito de magnesio','bis(dioxonitrato) de magnesio','nitrito magnésico'],
-  'Ba(NO2)2': ['nitrito de bario','nitrito de bario','bis(dioxonitrato) de bario','nitrito bárico'],
-  'Fe(NO2)2': ['nitrito ferroso',      'nitrito de hierro(ii)',  'bis(dioxonitrato) de hierro'],
-  'Fe(NO2)3': ['nitrito férrico',      'nitrito de hierro(iii)', 'tris(dioxonitrato) de hierro'],
-  'Al(NO2)3': ['nitrito de aluminio','nitrito de aluminio','tris(dioxonitrato) de aluminio','nitrito alumínico'],
-  'AgNO2': ['nitrito de plata','nitrito de plata','dioxonitrato de plata','nitrito argéntico'],
+  'NaNO2': ['nitrito de sodio','nitrito de sodio','nitrito de sodio','nitrito sódico','dioxonitrato de sodio'],
+  'KNO2': ['nitrito de potasio','nitrito de potasio','nitrito de potasio','nitrito potásico','dioxonitrato de potasio'],
+  'LiNO2': ['nitrito de litio','nitrito de litio','nitrito de litio','nitrito lítico','dioxonitrato de litio'],
+  'Ca(NO2)2': ['nitrito de calcio','nitrito de calcio','dinitrito de calcio','nitrito cálcico','bis(dioxonitrato) de calcio'],
+  'Mg(NO2)2': ['nitrito de magnesio','nitrito de magnesio','dinitrito de magnesio','nitrito magnésico','bis(dioxonitrato) de magnesio'],
+  'Ba(NO2)2': ['nitrito de bario','nitrito de bario','dinitrito de bario','nitrito bárico','bis(dioxonitrato) de bario'],
+  'Fe(NO2)2': ['nitrito ferroso','nitrito de hierro(ii)','dinitrito de hierro','bis(dioxonitrato) de hierro'],
+  'Fe(NO2)3': ['nitrito férrico','nitrito de hierro(iii)','trinitrito de hierro','tris(dioxonitrato) de hierro'],
+  'Al(NO2)3': ['nitrito de aluminio','nitrito de aluminio','trinitrito de aluminio','nitrito alumínico','tris(dioxonitrato) de aluminio'],
+  'AgNO2': ['nitrito de plata','nitrito de plata','nitrito de plata','nitrito argéntico','dioxonitrato de plata'],
 
   // FOSFATOS (con PO4 3-)
-  'Na3PO4': ['fosfato de sodio','fosfato de sodio','tetraoxofosfato de trisodio','fosfato trisódico'],
-  'Ca3(PO4)2': ['fosfato de calcio','fosfato de calcio','bis(tetraoxofosfato) de tricalcio','fosfato tricálcico'],
-  'K3PO4': ['fosfato de potasio','fosfato de potasio','tetraoxofosfato de tripotasio','fosfato tripotásico'],
-  'AlPO4': ['fosfato de aluminio','fosfato de aluminio','tetraoxofosfato de aluminio','fosfato alumínico'],
-  'FePO4': ['fosfato férrico','fosfato de hierro(iii)','tetraoxofosfato de hierro'],
-  'Li3PO4': ['fosfato de litio','fosfato de litio','tetraoxofosfato de trilitio','fosfato trilítico'],
-  'Mg3(PO4)2': ['fosfato de magnesio','fosfato de magnesio','bis(tetraoxofosfato) de trimagnesio','fosfato magnésico'],
+  'Na3PO4': ['fosfato de sodio','fosfato de sodio','fosfato de trisodio','fosfato trisódico','tetraoxofosfato de trisodio'],
+  'Ca3(PO4)2': ['fosfato de calcio','fosfato de calcio','difosfato de tricalcio','fosfato tricálcico','bis(tetraoxofosfato) de tricalcio'],
+  'K3PO4': ['fosfato de potasio','fosfato de potasio','fosfato de tripotasio','fosfato tripotásico','tetraoxofosfato de tripotasio'],
+  'AlPO4': ['fosfato de aluminio','fosfato de aluminio','fosfato de aluminio','fosfato alumínico','tetraoxofosfato de aluminio'],
+  'FePO4': ['fosfato férrico','fosfato de hierro(iii)','fosfato de hierro','tetraoxofosfato de hierro'],
+  'Li3PO4': ['fosfato de litio','fosfato de litio','fosfato de trilitio','fosfato trilítico','tetraoxofosfato de trilitio'],
+  'Mg3(PO4)2': ['fosfato de magnesio','fosfato de magnesio','difosfato de trimagnesio','fosfato magnésico','bis(tetraoxofosfato) de trimagnesio'],
 
   // ── AMONIO (NH4+) ───────────────────────────────────────────────────────────
   // Nota: el amonio NO forma óxidos. Con O2- forma agua → caso especial
   'NH4OH': ['hidróxido de amonio','hidróxido de amonio','monohidróxido de amonio','hidróxido amónico'],
   'NH4Cl': ['cloruro de amonio','cloruro de amonio','monocloruro de amonio','cloruro amónico'],
   'NH4Br': ['bromuro de amonio','bromuro de amonio','monobromuro de amonio','bromuro amónico'],
-  'NH4NO3': ['nitrato de amonio','nitrato de amonio','trioxonitrato de amonio','nitrato amónico'],
+  'NH4NO3': ['nitrato de amonio','nitrato de amonio','nitrato de amonio','nitrato amónico','trioxonitrato de amonio'],
   'NH4HSO4':    ['bisulfato de amonio','hidrogenosulfato de amonio','hidrogenosulfato de amonio'],
   '(NH4)2S': ['sulfuro de amonio','sulfuro de amonio','monosulfuro de diamonio','sulfuro amónico'],
-  '(NH4)2CO3': ['carbonato de amonio','carbonato de amonio','trioxocarbonato de diamonio','carbonato amónico'],
-  '(NH4)2SO4': ['sulfato de amonio','sulfato de amonio','tetraoxosulfato de diamonio','sulfato amónico'],
-  '(NH4)3PO4': ['fosfato de amonio','fosfato de amonio','tetraoxofosfato de triamonio','fosfato amónico'],
+  '(NH4)2CO3': ['carbonato de amonio','carbonato de amonio','carbonato de diamonio','carbonato amónico','trioxocarbonato de diamonio'],
+  '(NH4)2SO4': ['sulfato de amonio','sulfato de amonio','sulfato de diamonio','sulfato amónico','tetraoxosulfato de diamonio'],
+  '(NH4)3PO4': ['fosfato de amonio','fosfato de amonio','fosfato de triamonio','fosfato amónico','tetraoxofosfato de triamonio'],
 
   // ── ESTAÑO (Sn2+ y Sn4+) ───────────────────────────────────────────────────
   // Óxidos
@@ -1935,15 +1935,15 @@ const NOMENCLATURE = {
   'SnS':        ['sulfuro estannoso','sulfuro de estaño(ii)','monosulfuro de estaño'],
   'SnS2':       ['sulfuro estánnico','sulfuro de estaño(iv)','disulfuro de estaño'],
   // Nitratos
-  'Sn(NO3)2':   ['nitrato estannoso','nitrato de estaño(ii)','bis(trioxonitrato) de estaño'],
-  'Sn(NO3)4':   ['nitrato estánnico','nitrato de estaño(iv)','tetrakis(trioxonitrato) de estaño'],
+  'Sn(NO3)2':   ['nitrato estannoso','nitrato de estaño(ii)','dinitrato de estaño','bis(trioxonitrato) de estaño'],
+  'Sn(NO3)4':   ['nitrato estánnico','nitrato de estaño(iv)','tetranitrato de estaño','tetrakis(trioxonitrato) de estaño'],
   // Carbonatos
-  'SnCO3':      ['carbonato estannoso','carbonato de estaño(ii)','trioxocarbonato de estaño'],
+  'SnCO3':      ['carbonato estannoso','carbonato de estaño(ii)','carbonato de estaño','trioxocarbonato de estaño'],
   // Sulfatos
-  'SnSO4':      ['sulfato estannoso','sulfato de estaño(ii)','tetraoxosulfato de estaño'],
-  'Sn(SO4)2':   ['sulfato estánnico','sulfato de estaño(iv)','bis(tetraoxosulfato) de estaño'],
+  'SnSO4':      ['sulfato estannoso','sulfato de estaño(ii)','sulfato de estaño','tetraoxosulfato de estaño'],
+  'Sn(SO4)2':   ['sulfato estánnico','sulfato de estaño(iv)','disulfato de estaño','bis(tetraoxosulfato) de estaño'],
   // Fosfatos
-  'Sn3(PO4)2':  ['fosfato estannoso','fosfato de estaño(ii)','bis(tetraoxofosfato) de triestaño'],
+  'Sn3(PO4)2':  ['fosfato estannoso','fosfato de estaño(ii)','difosfato de triestaño','bis(tetraoxofosfato) de triestaño'],
 
   // ── PLOMO (Pb2+ y Pb4+) ────────────────────────────────────────────────────
   // Óxidos
@@ -1961,14 +1961,14 @@ const NOMENCLATURE = {
   'PbS':        ['sulfuro plumboso','sulfuro de plomo(ii)','monosulfuro de plomo'],
   'PbS2':       ['sulfuro plúmbico','sulfuro de plomo(iv)','disulfuro de plomo'],
   // Nitratos
-  'Pb(NO3)2':   ['nitrato plumboso','nitrato de plomo(ii)','bis(trioxonitrato) de plomo'],
+  'Pb(NO3)2':   ['nitrato plumboso','nitrato de plomo(ii)','dinitrato de plomo','bis(trioxonitrato) de plomo'],
   // Carbonatos
-  'PbCO3':      ['carbonato plumboso','carbonato de plomo(ii)','trioxocarbonato de plomo'],
+  'PbCO3':      ['carbonato plumboso','carbonato de plomo(ii)','carbonato de plomo','trioxocarbonato de plomo'],
   // Sulfatos
-  'PbSO4':      ['sulfato plumboso','sulfato de plomo(ii)','tetraoxosulfato de plomo'],
-  'Pb(SO4)2':   ['sulfato plúmbico','sulfato de plomo(iv)','bis(tetraoxosulfato) de plomo'],
+  'PbSO4':      ['sulfato plumboso','sulfato de plomo(ii)','sulfato de plomo','tetraoxosulfato de plomo'],
+  'Pb(SO4)2':   ['sulfato plúmbico','sulfato de plomo(iv)','disulfato de plomo','bis(tetraoxosulfato) de plomo'],
   // Fosfatos
-  'Pb3(PO4)2':  ['fosfato plumboso','fosfato de plomo(ii)','bis(tetraoxofosfato) de triplomo'],
+  'Pb3(PO4)2':  ['fosfato plumboso','fosfato de plomo(ii)','difosfato de triplomo','bis(tetraoxofosfato) de triplomo'],
   
   // ÁCIDOS (con H⁺)
   'H2O': ['agua','hidróxido de hidrógeno','óxido de dihidrógeno'],
@@ -1982,45 +1982,45 @@ const NOMENCLATURE = {
   // ── PLATA ──────────────────────────────────────────────────────────────────
   'AgCl': ['cloruro de plata','cloruro de plata','monocloruro de plata','cloruro argéntico'],
   'AgBr': ['bromuro de plata','bromuro de plata','monobromuro de plata','bromuro argéntico'],
-  'Ag2CO3': ['carbonato de plata','carbonato de plata','trioxocarbonato de diplata','carbonato argéntico'],
+  'Ag2CO3': ['carbonato de plata','carbonato de plata','carbonato de diplata','carbonato argéntico','trioxocarbonato de diplata'],
   'Ag2S': ['sulfuro de plata','sulfuro de plata','monosulfuro de diplata','sulfuro argéntico'],
-  'Ag2SO4': ['sulfato de plata','sulfato de plata','tetraoxosulfato de diplata','sulfato argéntico'],
-  'Ag3PO4': ['fosfato de plata','fosfato de plata','tetraoxofosfato de triplata','fosfato argéntico'],
+  'Ag2SO4': ['sulfato de plata','sulfato de plata','sulfato de diplata','sulfato argéntico','tetraoxosulfato de diplata'],
+  'Ag3PO4': ['fosfato de plata','fosfato de plata','fosfato de triplata','fosfato argéntico','tetraoxofosfato de triplata'],
   'AgHSO4': ['bisulfato de plata','hidrogenosulfato de plata','hidrogenosulfato de plata','bisulfato argéntico'],
   // ── ALUMINIO ───────────────────────────────────────────────────────────────
   'AlCl3': ['cloruro de aluminio','cloruro de aluminio','tricloruro de aluminio','cloruro alumínico'],
   'AlBr3': ['bromuro de aluminio','bromuro de aluminio','tribromuro de aluminio','bromuro alumínico'],
   'Al2S3': ['sulfuro de aluminio','sulfuro de aluminio','trisulfuro de dialuminio','sulfuro alumínico'],
-  'Al2(CO3)3': ['carbonato de aluminio','carbonato de aluminio','tris(trioxocarbonato) de dialuminio','carbonato alumínico'], // ⚠ inestable: se hidroliza en agua → no existe como sólido aislable
+  'Al2(CO3)3': ['carbonato de aluminio','carbonato de aluminio','tricarbonato de dialuminio','carbonato alumínico','tris(trioxocarbonato) de dialuminio'], // ⚠ inestable: se hidroliza en agua → no existe como sólido aislable
   'Al(HSO4)3': ['bisulfato de aluminio','hidrogenosulfato de aluminio','tris(hidrogenosulfato) de aluminio','bisulfato alumínico'],
   // ── BARIO ──────────────────────────────────────────────────────────────────
   'BaCl2': ['cloruro de bario','cloruro de bario','dicloruro de bario','cloruro bárico'],
   'BaBr2': ['bromuro de bario','bromuro de bario','dibromuro de bario','bromuro bárico'],
-  'Ba(NO3)2': ['nitrato de bario','nitrato de bario','bis(trioxonitrato) de bario','nitrato bárico'],
-  'BaCO3': ['carbonato de bario','carbonato de bario','trioxocarbonato de bario','carbonato bárico'],
+  'Ba(NO3)2': ['nitrato de bario','nitrato de bario','dinitrato de bario','nitrato bárico','bis(trioxonitrato) de bario'],
+  'BaCO3': ['carbonato de bario','carbonato de bario','carbonato de bario','carbonato bárico','trioxocarbonato de bario'],
   'BaS': ['sulfuro de bario','sulfuro de bario','monosulfuro de bario','sulfuro bárico'],
-  'BaSO4': ['sulfato de bario','sulfato de bario','tetraoxosulfato de bario','sulfato bárico'],
-  'Ba3(PO4)2': ['fosfato de bario','fosfato de bario','bis(tetraoxofosfato) de tribario','fosfato bárico'],
+  'BaSO4': ['sulfato de bario','sulfato de bario','sulfato de bario','sulfato bárico','tetraoxosulfato de bario'],
+  'Ba3(PO4)2': ['fosfato de bario','fosfato de bario','difosfato de tribario','fosfato bárico','bis(tetraoxofosfato) de tribario'],
   'Ba(HSO4)2': ['bisulfato de bario','hidrogenosulfato de bario','bis(hidrogenosulfato) de bario','bisulfato bárico'],
   // ── CALCIO ─────────────────────────────────────────────────────────────────
   'Ca(HSO4)2': ['bisulfato de calcio','hidrogenosulfato de calcio','bis(hidrogenosulfato) de calcio','bisulfato cálcico'],
   // ── COBRE ──────────────────────────────────────────────────────────────────
   'CuBr': ['bromuro cuproso','bromuro de cobre(i)','monobromuro de cobre'],
-  'Cu2CO3': ['carbonato cuproso','carbonato de cobre(i)','trioxocarbonato de dicobre'], // ⚠ inestable: el estable real es el carbonato básico Cu₂(OH)₂CO₃
-  'Cu2SO4': ['sulfato cuproso','sulfato de cobre(i)','tetraoxosulfato de dicobre'],
-  'CuNO3': ['nitrato cuproso','nitrato de cobre(i)','trioxonitrato de cobre'],
-  'Cu3PO4': ['fosfato cuproso','fosfato de cobre(i)','tetraoxofosfato de tricobre'],
+  'Cu2CO3': ['carbonato cuproso','carbonato de cobre(i)','carbonato de dicobre','trioxocarbonato de dicobre'], // ⚠ inestable: el estable real es el carbonato básico Cu₂(OH)₂CO₃
+  'Cu2SO4': ['sulfato cuproso','sulfato de cobre(i)','sulfato de dicobre','tetraoxosulfato de dicobre'],
+  'CuNO3': ['nitrato cuproso','nitrato de cobre(i)','nitrato de cobre','trioxonitrato de cobre'],
+  'Cu3PO4': ['fosfato cuproso','fosfato de cobre(i)','fosfato de tricobre','tetraoxofosfato de tricobre'],
   'CuHSO4': ['bisulfato cuproso','hidrogenosulfato de cobre(i)','hidrogenosulfato de cobre','bisulfato de cobre(i)'],
   'CuBr2': ['bromuro cúprico','bromuro de cobre(ii)','dibromuro de cobre'],
-  'Cu(NO3)2': ['nitrato cúprico','nitrato de cobre(ii)','bis(trioxonitrato) de cobre'],
-  'Cu3(PO4)2': ['fosfato cúprico','fosfato de cobre(ii)','bis(tetraoxofosfato) de tricobre'],
+  'Cu(NO3)2': ['nitrato cúprico','nitrato de cobre(ii)','dinitrato de cobre','bis(trioxonitrato) de cobre'],
+  'Cu3(PO4)2': ['fosfato cúprico','fosfato de cobre(ii)','difosfato de tricobre','bis(tetraoxofosfato) de tricobre'],
   'Cu(HSO4)2': ['bisulfato cúprico','hidrogenosulfato de cobre(ii)','bis(hidrogenosulfato) de cobre','bisulfato de cobre(ii)'],
   // ── HIERRO ─────────────────────────────────────────────────────────────────
   'FeBr2': ['bromuro ferroso','bromuro de hierro(ii)','dibromuro de hierro'],
-  'Fe3(PO4)2': ['fosfato ferroso','fosfato de hierro(ii)','bis(tetraoxofosfato) de trihierro'],
+  'Fe3(PO4)2': ['fosfato ferroso','fosfato de hierro(ii)','difosfato de trihierro','bis(tetraoxofosfato) de trihierro'],
   'Fe(HSO4)2': ['bisulfato ferroso','hidrogenosulfato de hierro(ii)','bis(hidrogenosulfato) de hierro','bisulfato de hierro(ii)'],
   'FeBr3': ['bromuro férrico','bromuro de hierro(iii)','tribromuro de hierro'],
-  'Fe2(CO3)3': ['carbonato férrico','carbonato de hierro(iii)','tris(trioxocarbonato) de dihierro'], // ⚠ inestable: se hidroliza fácilmente en agua
+  'Fe2(CO3)3': ['carbonato férrico','carbonato de hierro(iii)','tricarbonato de dihierro','tris(trioxocarbonato) de dihierro'], // ⚠ inestable: se hidroliza fácilmente en agua
   'Fe(HSO4)3': ['bisulfato férrico','hidrogenosulfato de hierro(iii)','tris(hidrogenosulfato) de hierro','bisulfato de hierro(iii)'],
   // ── POTASIO ────────────────────────────────────────────────────────────────
   'KBr': ['bromuro de potasio','bromuro de potasio','monobromuro de potasio','bromuro potásico'],
@@ -2028,9 +2028,9 @@ const NOMENCLATURE = {
   'KHSO4': ['bisulfato de potasio','hidrogenosulfato de potasio','hidrogenosulfato de potasio','bisulfato potásico'],
   // ── LITIO ──────────────────────────────────────────────────────────────────
   'LiBr': ['bromuro de litio','bromuro de litio','monobromuro de litio','bromuro lítico'],
-  'Li2CO3': ['carbonato de litio','carbonato de litio','trioxocarbonato de dilitio','carbonato lítico'],
+  'Li2CO3': ['carbonato de litio','carbonato de litio','carbonato de dilitio','carbonato lítico','trioxocarbonato de dilitio'],
   'Li2S': ['sulfuro de litio','sulfuro de litio','monosulfuro de dilitio','sulfuro lítico'],
-  'Li2SO4': ['sulfato de litio','sulfato de litio','tetraoxosulfato de dilitio','sulfato lítico'],
+  'Li2SO4': ['sulfato de litio','sulfato de litio','sulfato de dilitio','sulfato lítico','tetraoxosulfato de dilitio'],
   'LiHSO4': ['bisulfato de litio','hidrogenosulfato de litio','hidrogenosulfato de litio','bisulfato lítico'],
   // ── MAGNESIO ───────────────────────────────────────────────────────────────
   'MgBr2': ['bromuro de magnesio','bromuro de magnesio','dibromuro de magnesio','bromuro magnésico'],
@@ -2040,22 +2040,22 @@ const NOMENCLATURE = {
   'NaHSO4': ['bisulfato de sodio','hidrogenosulfato de sodio','hidrogenosulfato de sodio','bisulfato sódico'],
   // ── PLOMO ──────────────────────────────────────────────────────────────────
   'Pb(HSO4)2': ['bisulfato plumboso','hidrogenosulfato de plomo(ii)','bis(hidrogenosulfato) de plomo','bisulfato de plomo(ii)'],
-  'Pb(CO3)2': ['carbonato plúmbico','carbonato de plomo(iv)','bis(trioxocarbonato) de plomo'],
-  'Pb(NO3)4': ['nitrato plúmbico','nitrato de plomo(iv)','tetrakis(trioxonitrato) de plomo'],
-  'Pb3(PO4)4': ['fosfato plúmbico','fosfato de plomo(iv)','tetrakis(tetraoxofosfato) de triplomo'],
+  'Pb(CO3)2': ['carbonato plúmbico','carbonato de plomo(iv)','dicarbonato de plomo','bis(trioxocarbonato) de plomo'],
+  'Pb(NO3)4': ['nitrato plúmbico','nitrato de plomo(iv)','tetranitrato de plomo','tetrakis(trioxonitrato) de plomo'],
+  'Pb3(PO4)4': ['fosfato plúmbico','fosfato de plomo(iv)','tetrafosfato de triplomo','tetrakis(tetraoxofosfato) de triplomo'],
   'Pb(HSO4)4': ['bisulfato plúmbico','hidrogenosulfato de plomo(iv)','tetrakis(hidrogenosulfato) de plomo','bisulfato de plomo(iv)'],
   // ── ESTAÑO ─────────────────────────────────────────────────────────────────
   'Sn(HSO4)2': ['bisulfato estannoso','hidrogenosulfato de estaño(ii)','bis(hidrogenosulfato) de estaño','bisulfato de estaño(ii)'],
-  'Sn(CO3)2': ['carbonato estánnico','carbonato de estaño(iv)','bis(trioxocarbonato) de estaño'],
-  'Sn3(PO4)4': ['fosfato estánnico','fosfato de estaño(iv)','tetrakis(tetraoxofosfato) de triestaño'],
+  'Sn(CO3)2': ['carbonato estánnico','carbonato de estaño(iv)','dicarbonato de estaño','bis(trioxocarbonato) de estaño'],
+  'Sn3(PO4)4': ['fosfato estánnico','fosfato de estaño(iv)','tetrafosfato de triestaño','tetrakis(tetraoxofosfato) de triestaño'],
   'Sn(HSO4)4': ['bisulfato estánnico','hidrogenosulfato de estaño(iv)','tetrakis(hidrogenosulfato) de estaño','bisulfato de estaño(iv)'],
   // ── ZINC ───────────────────────────────────────────────────────────────────
   'ZnCl2': ['cloruro de zinc','cloruro de zinc','dicloruro de zinc','cloruro zíncico'],
   'ZnBr2': ['bromuro de zinc','bromuro de zinc','dibromuro de zinc','bromuro zíncico'],
-  'Zn(NO3)2': ['nitrato de zinc','nitrato de zinc','bis(trioxonitrato) de zinc','nitrato zíncico'],
-  'ZnCO3': ['carbonato de zinc','carbonato de zinc','trioxocarbonato de zinc','carbonato zíncico'],
+  'Zn(NO3)2': ['nitrato de zinc','nitrato de zinc','dinitrato de zinc','nitrato zíncico','bis(trioxonitrato) de zinc'],
+  'ZnCO3': ['carbonato de zinc','carbonato de zinc','carbonato de zinc','carbonato zíncico','trioxocarbonato de zinc'],
   'ZnS': ['sulfuro de zinc','sulfuro de zinc','monosulfuro de zinc','sulfuro zíncico'],
-  'Zn3(PO4)2': ['fosfato de zinc','fosfato de zinc','bis(tetraoxofosfato) de trizinc','fosfato zíncico'],
+  'Zn3(PO4)2': ['fosfato de zinc','fosfato de zinc','difosfato de trizinc','fosfato zíncico','bis(tetraoxofosfato) de trizinc'],
   'Zn(HSO4)2': ['bisulfato de zinc','hidrogenosulfato de zinc','bis(hidrogenosulfato) de zinc','bisulfato zíncico'],
 
   // ── ÁCIDOS ADICIONALES ─────────────────────────────────────────────────────
@@ -3005,7 +3005,7 @@ function detectSistema(normInput, alternatives){
   };
   const sistemas=['Nomenclatura Tradicional','Nomenclatura Stock','Nomenclatura Sistemática'];
   for(let i=0;i<alternatives.length;i++){
-    if(normInput===normAlt(alternatives[i])) return sistemas[i]||'Correcta';
+    if(normInput===normAlt(alternatives[i])) return i>2&&/oxo[a-z]+ato/.test(alternatives[i])?'Nomenclatura Sistemática (con «oxo»)':(sistemas[i]||'Correcta');
   }
   return 'Correcta';
 }
@@ -3058,7 +3058,7 @@ function showFeedbackModal(input, correcto, alternatives, explicacion, formula){
     ? '<ul style="margin:8px 0 0 16px; line-height:1.8;">' +
       alternatives.map((a,i)=>{
         const sistemas=['Tradicional','Stock','Sistemática'];
-        return `<li><strong>${sistemas[i]||''}:</strong> ${a}</li>`;
+        return `<li><strong>${i>2&&/oxo[a-z]+ato/.test(a)?'Con «oxo»':(sistemas[i]||'También')}:</strong> ${a}</li>`;
       }).join('') + '</ul>'
     : `<p style="margin:8px 0;"><strong>${correcto}</strong></p>`;
 
@@ -3256,7 +3256,7 @@ function showCompoundModal(cation, anion, comp, formula, extraTurn){
         ${alts.map((n,i)=>`
           <div style="display:flex;align-items:baseline;gap:6px;margin-bottom:5px;">
             <span style="font-size:0.65rem;color:var(--gold-dark);white-space:nowrap;
-                         font-family:var(--sans);min-width:90px;">${labels[i]||''}:</span>
+                         font-family:var(--sans);min-width:90px;">${/oxo[a-z]+ato/.test(n)&&i>2?'🔢 Con «oxo»':(labels[i]||'También')}:</span>
             <span style="font-size:0.82rem;color:var(--parchment);
                          font-family:var(--serif);">${n}</span>
           </div>`).join('')}
