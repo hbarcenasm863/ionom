@@ -60,7 +60,7 @@ function montar(el){
   var plano=new T.Plane(new T.Vector3(0,-1,0),0);    // corte: se quita y>0
 
   function fila(cls){var d=document.createElement('div');d.className=cls;ctl.appendChild(d);return d;}
-  var fVista=fila('a3-seg'),fSel=fila('a3-seg'),fOpc=fila('a3-opc'),msg=fila('a3-msg');msg.setAttribute('aria-live','polite');
+  var msg=fila('a3-msg'),fVista=fila('a3-seg'),fSel=fila('a3-seg'),fOpc=fila('a3-opc'); /* el texto va primero, pegado al dibujo que explica */msg.setAttribute('aria-live','polite');
   function chip(padre,txt,fn){var b=document.createElement('button');b.type='button';b.textContent=txt;b.addEventListener('click',fn);padre.appendChild(b);return b;}
   var bVm=chip(fVista,'Modelos atómicos',function(){est.vista='modelos';armar();});
   var bVo=chip(fVista,'Orbitales exactos',function(){est.vista='orbitales';armar();});

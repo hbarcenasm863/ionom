@@ -1,7 +1,8 @@
-const CACHE_NAME = 'ionom-v157';
+const CACHE_NAME = 'ionom-v158';
 const SCOPE = '/ionom/';
 const ASSETS_TO_CACHE = [
   '/ionom/index.html',
+  '/ionom/assets/claves.js',
   '/ionom/atomo.html',
   '/ionom/configuracion.html',
   '/ionom/enlace.html',
