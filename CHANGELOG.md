@@ -13,7 +13,8 @@ Resumen de todo lo trabajado entre el **14 y el 21 de septiembre de 2026**, agru
 - «¿Cómo se nombra un hidróxido?»: en Bases.
 - «¿Cómo se nombra un ácido?»: en Ácidos hídricos y en Ácidos oxácidos.
 - «¿Cómo se nombra una sal?»: en Sales binarias, oxigenadas y ácidas.
-- El estado de oxidación se calcula con bloques de carga del mismo largo: los de arriba y los de abajo suman cero. Luego vienen la tradicional, la Stock y la sistemática. En los oxácidos se usan los nombres tradicionales, como en la página.
+- **El estado de oxidación va siempre encima de su átomo** y se calcula en pasos cortos sobre la misma fórmula, sin ecuación con x: se escribe el valor conocido, se multiplica por el subíndice, se completa a cero y se reparte entre los átomos. Lo pidió el docente al revisar la primera versión. En la tradicional y en la Stock el número sigue encima del metal (o del no metal, en los oxácidos). La carga de un grupo (OH, sulfato, nitrato) va encima de un corchete que abarca todo el grupo.
+- Luego vienen la tradicional, la Stock y la sistemática. En los oxácidos se usan los nombres tradicionales, como en la página.
 - Fórmulas y nombres llevan los colores del MDEC. Los anhídridos van en gris porque son covalentes.
 - Cada video lleva pregunta previa, saltos por parte, tres chequeos, subtítulos y transcripción.
 - El video se pausa al cambiar de sección, y las flechas del teclado ya no cambian de sección cuando se está en un video o en una casilla de texto.
@@ -24,7 +25,17 @@ Resumen de todo lo trabajado entre el **14 y el 21 de septiembre de 2026**, agru
 
 **Voz.** Un programa transcribe cada frase y la compara con el guion. Se repitieron las que sonaban mal (herrumbre, anhídrido, dihidróxido, dihierro).
 
-**Por decidir con el docente.** La auditoría encontró errores en el texto de `funciones.html` y `teoria.html` (por ejemplo, dice que los tres sistemas coinciden en Na₂SO₄, y ubica el plomo entre los metales de transición). No se han cambiado.
+**Segunda versión (pedido del docente).** Se regrabó la voz de seis escenas y se rehízo el dibujo del cálculo y de los nombres. Un agente experto en química y didáctica la revisó cuadro a cuadro: el número está sobre su átomo en todas las escenas y no hay errores de sumas, nombres ni colores. Solo pidió acomodar un rótulo en la primera escena de óxidos.
+
+**Correcciones en las páginas y en el banco (autorizadas por el docente).** Otro agente recorrió el sitio buscando errores de nomenclatura; el agente del párrafo anterior verificó los cambios. En total, la entrega tuvo seis agentes. Lo corregido:
+- `teoria.html`: Al, Sn y Pb son del bloque p, no metales de transición; Zn y Ag son excepciones de valencia fija; un óxido básico se define por reaccionar con ácidos (solo los de metales muy activos dan base con el agua); definición de estado de oxidación válida también en compuestos covalentes; H₂PO₄⁻ es fosfato diácido.
+- `funciones.html`: Al₂O₃ es anfótero; la sistemática del Na₂SO₄ es sulfato de disodio y la del H₂S gaseoso, sulfuro de dihidrógeno; el OH⁻ es un ion de carga −1; la voz ya no dice que el óxido de hierro forma el hidróxido con agua; razones de por qué coinciden algunos nombres.
+- `guia.html` (y su PDF de nomenclatura): tetraoxosulfato de dihidrógeno, sin número romano; Cr₂O₃ anfótero; EO −1 del oxígeno en peróxidos; hidrogenofosfato de disodio en la sistemática.
+- `nomenClash.html`: la Stock de las sales ácidas es «hidrogenosulfato de…» (se sigue aceptando «bisulfato de…»); los sulfatos sistemáticos ya no llevan número romano; «estróncico» en lugar de «estronciano».
+- `generador.html`: la Stock muestra primero el número romano entre paréntesis.
+- Banco (`datos/saber/` y `banco.js`): cuatro preguntas tenían como «incorrecto» un nombre que también es válido (óxido sulfuroso, óxido sulfúrico, bromuro alumínico, cloruro argéntico) y se cambió esa opción; fosfito es HPO₃²⁻ e hipofosfito H₂PO₂⁻; el mercurio (I) es Hg₂²⁺, así que la pregunta del «HgOH» pasó a Ni(OH)₂; óxido titanoso es Ti₂O₃.
+
+**Por decidir con el docente.** El nombre sistemático de Fe₂(SO₄)₃ aparece de dos formas: «trisulfato de dihierro» (teoría, funciones, videos) y «tris(tetraoxosulfato) de dihierro» (guía y nomenClash). También conviven heptóxido y heptaóxido, y estañoso y estannoso.
 
 **Pasos manuales.** Ninguno. `sw.js` pasa a `ionom-v159`. **Publicación.** Pendiente del visto bueno del docente.
 

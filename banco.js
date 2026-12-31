@@ -251,7 +251,7 @@ const BANCO = [
     trad: ['óxido mercúrico'],
     stock: ['óxido de mercurio (II)'],
     sist: ['óxido de mercurio'],
-    hint: 'Hg²⁺ (mercúrico) es el EO mayor del mercurio. Hg⁺ (mercurioso) forma Hg₂²⁺.'
+    hint: 'Hg²⁺ (mercúrico) es el EO mayor del mercurio. El mercurio (I), mercurioso, existe como Hg₂²⁺.'
   },
   {
     formula: 'Au₂O',
@@ -1838,7 +1838,7 @@ const BANCO = [
     trad: ['óxido mercurioso'],
     stock: ['óxido de mercurio (I)'],
     sist: ['monóxido de dimercurio'],
-    hint: 'Hg⁺ (EO menor) → mercurioso. 2Hg⁺ + O²⁻ → Hg₂O.'
+    hint: 'El mercurio (I) existe como ion Hg₂²⁺ (EO +1 en cada Hg, el menor) → mercurioso. Hg₂²⁺ + O²⁻ → Hg₂O.'
   },
   {
     formula: 'PtO',
@@ -3049,7 +3049,7 @@ const BANCO = [
   {formula:'Be(OH)₂', group:'base',level:'easy', trad:['hidróxido de berilio'], stock:[], sist:["dihidróxido de berilio"], hint:'Be²⁺ (valencia fija +2) + 2OH⁻ → Be(OH)₂. Mismo patrón que el hidróxido de magnesio.'},
 
   // ── Ácidos oxácidos: los 2 miembros que faltaban en familias ya vistas ──
-  {formula:'H₃PO₂', group:'ac-ox',level:'medium', trad:['ácido hipofosforoso'], stock:[], sist: [], hint:"P con EO=+1 → hipo-…-oso → hipofosforoso (fórmula formal H₃ + PO₂³⁻; en la realidad solo 1 H es ácido). Mismo patrón hipo-/-oso/-ico que el azufre."},
+  {formula:'H₃PO₂', group:'ac-ox',level:'medium', trad:['ácido hipofosforoso'], stock:[], sist: [], hint:"P con EO=+1 → hipo-…-oso → hipofosforoso (solo 1 de sus 3 H es ácido: H⁺ + H₂PO₂⁻). Mismo patrón hipo-/-oso/-ico que el azufre."},
   {formula:'H₂MnO₄', group:'ac-ox',level:'hard', trad:['ácido mangánico'], stock:[], sist: [], hint:'H₂ + MnO₄²⁻ (manganato). Mn con EO=+6 → -ico → mangánico (EO+7 → per-ico → permangánico, ya visto).'},
 
   // ── Sales binarias: completar la parrilla alcalinos/alcalinotérreos × halógeno/azufre ──

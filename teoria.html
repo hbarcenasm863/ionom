@@ -746,7 +746,7 @@ CONTENIDO[0] = `
   </div>
 
   <h3>Valencias fijas y variables</h3>
-  <p>Los metales del <strong>bloque s</strong> (Na, K, Ca, Mg, Al) tienen valencia fija — siempre la misma. Los metales de <strong>transición</strong> (Fe, Cu, Pb, Mn, Cr) tienen <em>valencia variable</em> y necesitan un sistema que indique cuál se usa.</p>
+  <p>Los metales del <strong>bloque s</strong> (Na, K, Ca, Mg) y el aluminio (Al, bloque p) tienen valencia fija — siempre la misma. Muchos metales de <strong>transición</strong> (Fe, Cu, Mn, Cr) y algunos del bloque p (Sn, Pb) tienen <em>valencia variable</em> y necesitan un sistema que indique cuál se usa.</p>
 
   <table class="tbl">
     <tr><th>Metal</th><th>Valencias</th><th>Tipo</th></tr>
@@ -917,7 +917,7 @@ CONTENIDO[1] = `
 
   <div class="error-box">
     <strong>❌ Error frecuente: "memorizo las valencias de todos los metales"</strong>
-    <p>No necesitas memorizar una lista infinita. Aplica la regla: si está en bloque s → valencia fija = número de columna. Si está en bloque d → variable, calcula el EO con la fórmula. El cálculo siempre supera la memoria.</p>
+    <p>No necesitas memorizar una lista infinita. Aplica la regla: si está en bloque s → valencia fija = número de columna. Si está en bloque d → casi siempre variable: calcula el EO con la fórmula (excepciones comunes: Zn siempre +2 y Ag casi siempre +1). El cálculo siempre supera la memoria.</p>
   </div>
 </div>
 
@@ -1003,7 +1003,7 @@ CONTENIDO[2] = `
 
   <h3>Comparación: anhídridos y la fuerza de su ácido</h3>
   <table class="tbl">
-    <tr><th>Fórmula</th><th>EO del Cl</th><th>Reacción con H₂O</th><th>Ácido resultante</th><th>Clasificación</th></tr>
+    <tr><th>Fórmula</th><th>EO del no metal</th><th>Reacción con H₂O</th><th>Ácido resultante</th><th>Clasificación</th></tr>
     <tr><td><code>Cl₂O</code></td><td><code>+1</code></td><td>Cl₂O + H₂O → 2 HClO</td><td>HClO — ácido hipocloroso</td><td style="color:var(--dimmer);font-style:italic">ácido débil</td></tr>
     <tr><td><code>SO₃</code></td><td><code>+6</code></td><td>SO₃ + H₂O → H₂SO₄</td><td>H₂SO₄ — ácido sulfúrico</td><td style="color:var(--ox-t);font-weight:700">fuerte ✓</td></tr>
     <tr><td><code>Cl₂O₇</code></td><td><code>+7</code></td><td>Cl₂O₇ + H₂O → 2 HClO₄</td><td>HClO₄ — ácido perclórico</td><td style="color:var(--err);font-weight:700">muy fuerte ✓</td></tr>
@@ -1357,7 +1357,7 @@ CONTENIDO[4] = `
       <button class="mq-btn" data-correct="true" onclick="checkMQ2(4,0,this)">óxido férrico</button>
       <button class="mq-btn" data-correct="false" data-why="Ferroso = EO +2 (menor). En Fe₂O₃ el EO del Fe es +3 (mayor) → sufijo -ico → férrico. Truco: -oso siempre es el menor." onclick="checkMQ2(4,0,this)">óxido ferroso</button>
       <button class="mq-btn" data-correct="false" data-why="'Óxido de hierro' es incompleto en Tradicional — falta el sufijo que indica el EO. Sí sirve así en Stock solo si agregas (III)." onclick="checkMQ2(4,0,this)">óxido de hierro</button>
-      <button class="mq-btn" data-correct="false" data-why="'Dióxido de dihierro' es sistemática/IUPAC (contando átomos con prefijos). En Tradicional se usan sufijos -oso/-ico." onclick="checkMQ2(4,0,this)">dióxido de dihierro</button>
+      <button class="mq-btn" data-correct="false" data-why="Los prefijos (di-, tri-) son de la Sistemática, no de la Tradicional. Además, Fe₂O₃ tiene 3 O: en Sistemática es trióxido de dihierro." onclick="checkMQ2(4,0,this)">dióxido de dihierro</button>
     </div>
     <div class="mq-fb" id="mq-fb-4-0"></div>
   </div>
@@ -1562,7 +1562,7 @@ CONTENIDO[6] = `
   <h2>¿Cómo sé qué tipo de compuesto tengo?</h2>
   <table class="tbl">
     <tr><th>Nombre / estructura</th><th>Indica</th><th>Patrón de reactividad</th></tr>
-    <tr><td>óxido de <em>metal</em></td><td>óxido básico</td><td>+ H₂O → Base (pH &gt; 7)</td></tr>
+    <tr><td>óxido de <em>metal</em></td><td>óxido básico (casi siempre)</td><td>+ Ácido → Sal + H₂O. Con metales muy activos: + H₂O → Base</td></tr>
     <tr><td>óxido de <em>no metal</em> / anhídrido</td><td>óxido ácido</td><td>+ H₂O → Ácido (pH &lt; 7)</td></tr>
     <tr><td>hidróxido / base</td><td>fuente de OH⁻</td><td>+ Ácido → Sal + H₂O</td></tr>
     <tr><td>ácido (empieza con H)</td><td>fuente de H⁺</td><td>+ Base → Sal + H₂O</td></tr>
@@ -1571,7 +1571,7 @@ CONTENIDO[6] = `
 
   <div class="error-box">
     <strong>❌ Error frecuente: "óxido básico" ≠ básico por llamarse así</strong>
-    <p>Un óxido básico se llama así porque <strong>reacciona con agua para dar una base</strong> (pH &gt; 7), no por tener "básico" en el nombre. Del mismo modo, un "anhídrido" no es ácido por sí solo — lo es al disolverse en agua. El nombre describe el comportamiento químico, no una propiedad intrínseca del sólido.</p>
+    <p>Un óxido básico se llama así porque <strong>reacciona con ácidos para dar sal y agua</strong>. Los de metales muy activos (Na, K, Ca, Ba) también dan una base con el agua (pH &gt; 7). Del mismo modo, un "anhídrido" no es ácido por sí solo — lo es al disolverse en agua. El nombre describe el comportamiento químico, no una propiedad intrínseca del sólido.</p>
   </div>
 </div>
 
@@ -1609,7 +1609,7 @@ CONTENIDO[7] = `
     <tr><td><code>HCO₃⁻</code></td><td>bicarbonato</td><td>hidrogenocarbonato</td><td>H₂CO₃</td></tr>
     <tr><td><code>HSO₄⁻</code></td><td>bisulfato</td><td>hidrogenosulfato</td><td>H₂SO₄</td></tr>
     <tr><td><code>HSO₃⁻</code></td><td>bisulfito</td><td>hidrogenosulfito</td><td>H₂SO₃</td></tr>
-    <tr><td><code>H₂PO₄⁻</code></td><td>dihidrogenofosfato</td><td>dihidrogenofosfato</td><td>H₃PO₄</td></tr>
+    <tr><td><code>H₂PO₄⁻</code></td><td>fosfato diácido</td><td>dihidrogenofosfato</td><td>H₃PO₄</td></tr>
     <tr><td><code>HPO₄²⁻</code></td><td>fosfato monoácido</td><td>hidrogenofosfato</td><td>H₃PO₄</td></tr>
   </table>
 </div>
@@ -1666,7 +1666,7 @@ const PRETRAIN = [
   // 0 — Conceptos Base
   [{term:'Ión', def:'átomo o grupo de átomos con carga eléctrica (+ o −)'},{term:'Catión', def:'ion con carga positiva: el metal perdió electrones'},{term:'Anión', def:'ion con carga negativa: el no metal ganó electrones'},{term:'Oxoanión', def:'anión que contiene oxígeno: sulfato, nitrato, fosfato…'}],
   // 1 — Estados de Oxidación
-  [{term:'Estado de oxidación (EO)', def:'número que indica cuántos electrones ganó o perdió un átomo en un compuesto'},{term:'Electroneutralidad', def:'la suma de todos los EO en un compuesto neutro siempre es igual a 0'},{term:'EO positivo (+)', def:'el átomo cedió electrones (actúa como catión)'},{term:'EO negativo (−)', def:'el átomo ganó electrones (actúa como anión)'}],
+  [{term:'Estado de oxidación (EO)', def:'carga que tendría un átomo si los electrones de cada enlace fueran del átomo más electronegativo'},{term:'Electroneutralidad', def:'la suma de todos los EO en un compuesto neutro siempre es igual a 0'},{term:'EO positivo (+)', def:'al átomo se le asignan menos electrones que al átomo neutro (por ejemplo, un catión o el S en SO₃)'},{term:'EO negativo (−)', def:'al átomo se le asignan más electrones que al átomo neutro (por ejemplo, un anión o el O en SO₃)'}],
   // 2 — Tipos de compuestos
   [{term:'Compuesto binario', def:'formado por exactamente 2 elementos (ej: NaCl, Fe₂O₃)'},{term:'Compuesto ternario', def:'formado por 3 elementos (ej: NaOH, Na₂SO₄)'},{term:'Anhídrido', def:'no metal + O, precursor del ácido oxácido al reaccionar con agua'},{term:'Sal', def:'catión metálico + anión no metálico (binaria) o + oxoanión (oxigenada)'}],
   // 3 — Sistemática
