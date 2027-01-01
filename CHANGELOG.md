@@ -4,6 +4,33 @@ Resumen de todo lo trabajado entre el **14 y el 21 de septiembre de 2026**, agru
 
 ---
 
+## 1 de enero de 2027 (89) — Ocho videos nuevos
+
+**Contexto.** El docente preguntó qué videos faltaban en los tres sitios y pidió hacerlos todos (18). Estos son los ocho de IonNom. Los revisó antes de publicarlos.
+
+**Videos.**
+- `funciones.html`, Hidruros: «¿Cómo se nombra un hidruro?».
+- `reacciones.html`: «¿Qué tipo de reacción es?».
+- `soluciones.html`: «¿Cuánta sal hay en el suero?» (% m/v, molaridad, preparar y diluir).
+- `estequiometria.html`: «¿Cuántos gramos de producto se forman?» (ruta de gramos a gramos, con el amoniaco).
+- `velocidad.html`: «¿Hacia dónde se desplaza un equilibrio?» (principio de Le Châtelier).
+- `termoquimica.html`: «¿Por qué una reacción calienta y otra enfría?».
+- `materia.html`: «¿Cómo se limpia el agua de un río?» (separar mezclas).
+- `enlace.html`: «¿Por qué el agua es angular y el CO₂ es recto?».
+- `reacciones.html`, `termoquimica.html` y `materia.html` cargan ahora `videos.js` y `videos-datos.js`. `sw.js` pasa a `ionom-v160`.
+
+**Cómo son.** Duran entre 92 y 104 segundos y llevan pregunta previa, saltos por parte, tres chequeos con la explicación de cada error, subtítulos y transcripción. Una idea por escena y lo que no actúa, atenuado. La voz fue generada con inteligencia artificial (Supertonic, voz masculina elegida por el docente).
+
+**Auditoría.** Participaron nueve agentes expertos en los 18 videos de los tres sitios: cinco revisaron los guiones antes de grabar y cuatro los videos terminados, cuadro a cuadro. Resolvieron a ciegas todos los chequeos y las preguntas finales: las claves son correctas y únicas. En los de IonNom se corrigió, entre otras cosas:
+- Le Châtelier: un recuadro dejaba ver la respuesta de la pregunta final; no se mostraba qué pasa al enfriar; el tubo cerrado ya no se calienta a la llama sino en agua caliente.
+- Separar mezclas: se aclara que «transparente» no significa potable, y el vapor ya no se sale del equipo de destilación.
+- Concentración: «misma cantidad de azúcar» en lugar de «mismo azúcar».
+- Calor de reacción: la pregunta final ahora pide decir de dónde salió la energía.
+
+**Currículo.** Hidruros, tipos de reacción y ruta estequiométrica, DBA 10.3; concentración, DBA 9.3; separar mezclas, DBA 6.2 y 6.3 (repaso en 10.°). Le Châtelier, calor de reacción y forma de las moléculas van con el estándar de 10.° y 11.°, sin DBA propio.
+
+**Voz.** Desde aquí no se puede oír el audio: un programa lo transcribe y se compara con el guion. El docente da el visto bueno a la pronunciación. Las versiones verticales para TikTok, con código QR al final, no van en el sitio: están en el Drive del docente.
+
 ## 31 de diciembre (88) — Cuatro videos de nomenclatura: óxidos, hidróxidos, ácidos y sales
 
 **Contexto.** El docente pidió cuatro videos que expliquen la nomenclatura inorgánica por grupo, «desde el estado de oxidación hasta las reglas de cada forma de nomenclatura, de acuerdo con lo que tiene IonNom en sus páginas de explicación».

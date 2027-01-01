@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ionom-v159';
+const CACHE_NAME = 'ionom-v160';
 const SCOPE = '/ionom/';
 const ASSETS_TO_CACHE = [
   '/ionom/index.html',
@@ -115,6 +115,14 @@ const ASSETS_TO_CACHE = [
   '/ionom/assets/pantalla.js',
   '/ionom/assets/videos.js',
   '/ionom/assets/videos-datos.js',
+  '/ionom/assets/video/nomenclatura-hidruros.webp',
+  '/ionom/assets/video/tipos-de-reaccion.webp',
+  '/ionom/assets/video/concentracion-soluciones.webp',
+  '/ionom/assets/video/ruta-estequiometrica.webp',
+  '/ionom/assets/video/principio-le-chatelier.webp',
+  '/ionom/assets/video/calor-de-reaccion.webp',
+  '/ionom/assets/video/separar-mezclas.webp',
+  '/ionom/assets/video/forma-del-agua-lewis.webp',
   '/ionom/assets/video/disolucion-sal.webp',
   '/ionom/assets/video/disolucion-azucar.webp',
   '/ionom/assets/video/reactivo-limitante.webp',
